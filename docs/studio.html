@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paid Discovery &amp; COA Studio | Universal Hands, LLC</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+    .field-group { margin-bottom: 14px; }
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--accent-mint);
+      margin-bottom: 5px;
+    }
+    .field-group input, .field-group select {
+      width: 100%;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-teal);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-size: 14px;
+    }
+    .mod-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-teal);
+      border-radius: 9px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .mod-item input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--accent-mint);
+      width: 16px;
+      height: 16px;
+    }
+    .coa-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+    .coa-table th {
+      text-align: left;
+      padding: 10px 12px;
+      background-color: var(--bg-panel);
+      color: var(--accent-mint);
+      border-bottom: 1px solid var(--border-teal);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .coa-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-teal);
+      color: var(--text-body);
+    }
+    .qa-pill {
+      background-color: var(--bg-panel);
+      border-left: 3px solid var(--accent-mint);
+      padding: 9px 12px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .qa-pill strong { color: var(--accent-mint); display: block; font-size: 12px; }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">UNI</span>
+        <span>Paid Discovery &amp; COA Studio</span>
+      </a>
+      <nav class="nav-links">
+        <span class="eyebrow" style="margin: 0;">Internal Advisor Workspace</span>
+        <a href="index.html">Public Hub</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="studio-grid">
+
+        <!-- Left Sidebar: Client Profile & Diagnostic Modifiers -->
+        <div class="card">
+          <div class="card-tag">1. Client &amp; Ledger Profile</div>
+          <div class="field-group">
+            <label for="clientName">Client / Business Name</label>
+            <input type="text" id="clientName" placeholder="Loaded from diagnostic..." />
+          </div>
+          <div class="field-group">
+            <label for="clientEmail">Client Email</label>
+            <input type="email" id="clientEmail" placeholder="client@domain.com" />
+          </div>
+          <div class="field-group">
+            <label for="platformSelect">Recommended General Ledger</label>
+            <select id="platformSelect" onchange="renderCOA()">
+              <option value="Xero">Xero</option>
+              <option value="Zoho Books">Zoho Books</option>
+              <option value="QuickBooks Online">QuickBooks Online</option>
+              <option value="FreshBooks">FreshBooks</option>
+              <option value="Wave Accounting">Wave Accounting</option>
+            </select>
+          </div>
+
+          <div class="card-tag" style="margin-top: 20px;">2. Diagnostic Modifiers</div>
+
+          <label class="mod-item">
+            <input type="checkbox" id="modClasses" checked onchange="renderCOA()" />
+            <div>
+              <strong style="color: #fff; font-size: 13.5px;">Multi-Division Class Tracking</strong>
+              <div style="font-size: 12px; color: var(--text-muted);">Segments P&amp;L across operating divisions or entities</div>
+            </div>
+          </label>
+
+          <label class="mod-item">
+            <input type="checkbox" id="modPaymentRails" checked onchange="renderCOA()" />
+            <div>
+              <strong style="color: #fff; font-size: 13.5px;">Payment Rails &amp; Clearing</strong>
+              <div style="font-size: 12px; color: var(--text-muted);">Adds Stripe / Square / Merchant Undeposited Clearing</div>
+            </div>
+          </label>
+
+          <label class="mod-item">
+            <input type="checkbox" id="modReserve" onchange="renderCOA()" />
+            <div>
+              <strong style="color: #fff; font-size: 13.5px;">Tax &amp; Reserve Sub-Accounts</strong>
+              <div style="font-size: 12px; color: var(--text-muted);">Adds Operating Reserve &amp; Estimated Tax Set-Aside</div>
+            </div>
+          </label>
+
+          <label class="mod-item">
+            <input type="checkbox" id="modPayroll" onchange="renderCOA()" />
+            <div>
+              <strong style="color: #fff; font-size: 13.5px;">Remote Team &amp; Contractor Split</strong>
+              <div style="font-size: 12px; color: var(--text-muted);">Separates W-2 Payroll from 1099 / International Contractors</div>
+            </div>
+          </label>
+
+          <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="copyScopeSummary()">
+            Copy Discovery Scope &amp; COA
+          </button>
+          <div id="copyStatus" style="font-size: 12px; color: var(--accent-mint); margin-top: 8px; text-align: center;"></div>
+        </div>
+
+        <!-- Right Panel: Pre-Filled Diagnostic Answers & Generated COA -->
+        <div>
+          <div class="card" style="margin-bottom: 22px;">
+            <div class="card-tag">Submitted Diagnostic Responses</div>
+            <div id="responsesContainer">
+              <p style="font-size: 13.5px; color: var(--text-muted);">
+                Open this page via your advisor notification email link to auto-load client responses, or configure modifiers on the left.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+              <div>
+                <div class="card-tag">Custom Chart of Accounts Blueprint</div>
+                <h3 id="coaHeading" style="margin-bottom: 0;">Recommended Structure</h3>
+              </div>
+              <span class="eyebrow" style="margin: 0;">100% Discovery Credit Eligible</span>
+            </div>
+
+            <table class="coa-table" id="coaTable">
+              <thead>
+                <tr>
+                  <th style="width: 90px;">Code</th>
+                  <th>Account Name</th>
+                  <th style="width: 160px;">Account Type</th>
+                  <th>Scope Purpose</th>
+                </tr>
+              </thead>
+              <tbody id="coaBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const baseAccounts = [
+      { code: "1000", name: "Primary Operating Checking", type: "Bank / Asset", note: "Core daily inflows & outflows" },
+      { code: "1200", name: "Accounts Receivable (A/R)", type: "Asset", note: "Open client invoices & retainers" },
+      { code: "2000", name: "Accounts Payable (A/P)", type: "Liability", note: "Unpaid vendor & software bills" },
+      { code: "3000", name: "Owner Equity & Distributions", type: "Equity", note: "Capital contributions & owner draws" },
+      { code: "4000", name: "Core Service & Advisory Revenue", type: "Income", note: "Primary operating revenue" },
+      { code: "6100", name: "Cloud Software & Subscriptions", type: "Expense", note: "SaaS, hosting & tech stack tools" },
+      { code: "6200", name: "Professional & Legal Fees", type: "Expense", note: "Accounting, compliance & legal" }
+    ];
+
+    function loadFromQueryParams() {
+      const params = new URLSearchParams(window.location.search);
+      const client = params.get("client") || "";
+      const email = params.get("email") || "";
+      const platform = params.get("platform") || "";
+      const rawData = params.get("data") || "";
+
+      if (client) document.getElementById("clientName").value = client;
+      if (email) document.getElementById("clientEmail").value = email;
+
+      if (platform) {
+        const select = document.getElementById("platformSelect");
+        for (let opt of select.options) {
+          if (opt.value.toLowerCase() === platform.toLowerCase()) {
+            select.value = opt.value;
+            break;
+          }
+        }
+      }
+
+      if (rawData) {
+        try {
+          const parsed = JSON.parse(rawData);
+          const container = document.getElementById("responsesContainer");
+          const entries = Object.entries(parsed).filter(([k, v]) => !/timestamp|email/i.test(k) && v);
+
+          if (entries.length > 0) {
+            container.innerHTML = entries.map(([q, a]) => `
+              <div class="qa-pill">
+                <strong>${escapeHtml(q)}</strong>
+                <span>${escapeHtml(a)}</span>
+              </div>
+            `).join("");
+
+            const joined = entries.map(([, a]) => String(a).toLowerCase()).join(" ");
+            if (/stripe|square|shopify|ecommerce|pos|card/.test(joined)) {
+              document.getElementById("modPaymentRails").checked = true;
+            }
+            if (/team|payroll|contractor|5–20|20\+/.test(joined)) {
+              document.getElementById("modPayroll").checked = true;
+            }
+            if (/division|entity|multi|class|branch/.test(joined)) {
+              document.getElementById("modClasses").checked = true;
+            }
+          }
+        } catch (err) {
+          console.warn("Could not parse diagnostic data:", err);
+        }
+      }
+      renderCOA();
+    }
+
+    function renderCOA() {
+      const platform = document.getElementById("platformSelect").value;
+      document.getElementById("coaHeading").textContent = `${platform} — Chart of Accounts Blueprint`;
+
+      const accounts = [...baseAccounts];
+
+      if (document.getElementById("modPaymentRails").checked) {
+        accounts.push(
+          { code: "1050", name: "Merchant Clearing (Stripe / Square)", type: "Bank / Clearing", note: "Bridges gross sales to net bank deposits" },
+          { code: "6350", name: "Merchant Processing Fees", type: "Expense", note: "Tracks payment gateway transaction fees" }
+        );
+      }
+      if (document.getElementById("modReserve").checked) {
+        accounts.push(
+          { code: "1020", name: "Tax & Operating Reserve Savings", type: "Bank / Asset", note: "Dedicated tax & runway set-aside" }
+        );
+      }
+      if (document.getElementById("modPayroll").checked) {
+        accounts.push(
+          { code: "6400", name: "Remote Contractors & Virtual Staff", type: "Expense", note: "1099 & international remote talent" },
+          { code: "6450", name: "Payroll Wages & Employer Taxes", type: "Expense", note: "W-2 compensation & payroll liabilities" }
+        );
+      }
+      if (document.getElementById("modClasses").checked) {
+        accounts.push(
+          { code: "CLASS", name: "Division / Entity Class Dimension", type: "Tag / Class", note: "Tracks independent P&L per business pillar" }
+        );
+      }
+
+      accounts.sort((a, b) => a.code.localeCompare(b.code));
+
+      document.getElementById("coaBody").innerHTML = accounts.map(acc => `
+        <tr>
+          <td style="font-weight: 700; color: var(--accent-mint);">${acc.code}</td>
+          <td style="font-weight: 600; color: #fff;">${acc.name}</td>
+          <td>${acc.type}</td>
+          <td>${acc.note}</td>
+        </tr>
+      `).join("");
+    }
+
+    function copyScopeSummary() {
+      const client = document.getElementById("clientName").value || "Client";
+      const platform = document.getElementById("platformSelect").value;
+      const rows = Array.from(document.querySelectorAll("#coaBody tr"))
+        .map(tr => Array.from(tr.children).map(td => td.textContent.trim()).join(" | "))
+        .join("\n");
+
+      const text = `PAID DISCOVERY & COA SCOPE — ${client}\nTarget Platform: ${platform}\n\n${rows}`;
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById("copyStatus").textContent = "Copied Chart of Accounts & Scope to clipboard!";
+        setTimeout(() => { document.getElementById("copyStatus").textContent = ""; }, 3000);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.addEventListener("DOMContentLoaded", loadFromQueryParams);
+  </script>
+</body>
+</html>
