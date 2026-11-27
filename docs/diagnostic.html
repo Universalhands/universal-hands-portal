@@ -1,34 +1,57 @@
-/* =========================================================
-   Responsive Google Form Embed (Desktop, Tablet & Mobile)
-   Eliminates double scrollbars across screen sizes
-   ========================================================= */
-.form-embed-card {
-  padding: 12px;
-  overflow: hidden;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business & Accounting Tech Stack Diagnostic | Covenant Finance & Advisory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link">
+        <div class="uni-badge" aria-hidden="true">UNI</div>
+        <div>
+          <div class="brand-title">Universal Hands, LLC</div>
+          <div class="brand-sub">Covenant Finance &amp; Advisory</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">&larr; Back to Ecosystem Hub</a>
+      </nav>
+    </div>
+  </header>
 
-.responsive-google-form {
-  display: block;
-  width: 100%;
-  height: 1520px; /* Desktop */
-  border: none;
-  border-radius: 10px;
-  background: #ffffff;
-}
+  <main class="container section">
+    <div class="eyebrow">Covenant Finance &amp; Advisory &bull; Free Diagnostic</div>
+    <h1>Business &amp; Accounting Tech Stack Diagnostic</h1>
+    <p class="lead">
+      Answer a few quick questions about how your business operates. You will immediately receive a custom
+      accounting &amp; workflow roadmap by email&mdash;plus a 100% fee credit if you book a Paid Discovery &amp; Custom
+      Chart of Accounts build within 30 days.
+    </p>
 
-/* Tablet */
-@media (max-width: 900px) {
-  .responsive-google-form {
-    height: 1680px;
-  }
-}
+    <div class="card form-embed-card">
+      <iframe
+        class="responsive-google-form"
+        src="https://docs.google.com/forms/d/e/1FAIpQLSd49NIDAzIkiconxS5GZq5q_qZfd5-BPYuw7aFR7uVrsxIGPw/viewform?embedded=true"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        scrolling="no">
+        Loading diagnostic...
+      </iframe>
+    </div>
+  </main>
 
-/* Mobile */
-@media (max-width: 600px) {
-  .form-embed-card {
-    padding: 8px;
-  }
-  .responsive-google-form {
-    height: 1920px;
-  }
-}
+  <footer class="site-footer">
+    <div class="container">
+      &copy; 2026 Universal Hands, LLC &bull; Covenant Finance &amp; Advisory &bull;
+      <a href="index.html">Return to Portal</a>
+    </div>
+  </footer>
+</body>
+</html>
