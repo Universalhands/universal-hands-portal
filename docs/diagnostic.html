@@ -3,773 +3,574 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paid Discovery &amp; COA Studio | Universal Hands, LLC</title>
+  <title>Free Tech Stack Diagnostic | Covenant Finance &amp; Advisory</title>
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    .blueprint-card-wrap {
-      position: relative;
-      overflow: hidden;
+    :root {
+      --card-bg: rgba(14, 12, 34, 0.82);
+      --card-border: rgba(139, 92, 246, 0.38);
+      --accent: #8b5cf6;
+      --accent-cyan: #38bdf8;
+      --accent-soft: #c4b5fd;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
     }
 
-    .coa-blurred {
-      filter: blur(8px);
-      pointer-events: none;
-      user-select: none;
-      opacity: 0.4;
-      transition: filter 0.3s ease, opacity 0.3s ease;
-    }
+    * { box-sizing: border-box; }
 
-    .coa-gate-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 20;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 32px 24px 24px;
-      background: rgba(11, 10, 23, 0.78);
-      backdrop-filter: blur(4px);
-    }
-
-    .gate-card {
+    html, body {
+      margin: 0;
+      padding: 0;
       width: 100%;
-      max-width: 440px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      min-height: 100%;
+      overflow-x: hidden;
+      background-color: #000000;
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
     }
 
-    .gate-badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(225, 29, 72, 0.16);
-      border: 1px solid rgba(225, 29, 72, 0.4);
-      color: var(--accent-lavender);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
+    /* Cosmic Deep Space Backdrop & Live Starfield Canvas */
+    .space-backdrop {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(88, 92, 230, 0.13) 0%, rgba(28, 22, 68, 0.05) 38%, #000000 75%),
+        #000000;
+      z-index: 0;
+      pointer-events: none;
     }
 
-    .gate-error {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: rgba(225, 29, 72, 0.14);
-      border: 1px solid rgba(225, 29, 72, 0.45);
-      color: #fecdd3;
-      font-size: 0.84rem;
-      display: none;
+    #space-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+      pointer-events: none;
     }
 
-    .studio-grid {
-      display: grid;
-      grid-template-columns: 360px minmax(0, 1fr);
-      gap: 24px;
-      align-items: start;
-    }
-
-    .studio-sidebar {
+    .site-header {
       position: sticky;
-      top: 88px;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(8, 10, 24, 0.78);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.25);
     }
 
-    .field-group {
-      margin-bottom: 16px;
-    }
-
-    .modifier-list {
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .modifier-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      cursor: pointer;
-      transition: border-color 0.18s ease, background 0.18s ease;
-    }
-
-    .modifier-item:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-card-hover);
-    }
-
-    .modifier-item input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      margin-top: 3px;
-      accent-color: var(--accent-violet);
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-
-    .modifier-title {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 2px;
-    }
-
-    .modifier-desc {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    .migration-callout {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      background: rgba(225, 29, 72, 0.08);
-      border: 1px solid rgba(225, 29, 72, 0.35);
-      font-size: 0.82rem;
-      color: var(--text-body);
-    }
-
-    .migration-callout strong {
-      color: var(--accent-lavender);
-      display: block;
-      margin-bottom: 3px;
-    }
-
-    .studio-main-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-    }
-
-    .blueprint-header {
-      display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 18px;
     }
 
-    .credit-badge {
-      display: inline-block;
-      padding: 5px 11px;
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(139, 92, 246, 0.16);
-      border: 1px solid var(--border-strong);
-      color: var(--accent-lavender);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      background: rgba(139, 92, 246, 0.14);
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+      background: rgba(139, 92, 246, 0.28);
+    }
+
+    .nav-links a.bypass-pill {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-block {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 28px;
+    }
+
+    .kicker {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(196, 181, 253, 0.35);
+      color: var(--accent-soft);
       font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
+      margin-bottom: 12px;
     }
 
-    .coa-table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-subtle);
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 3.8vw, 2.8rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
     }
 
-    .coa-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-      text-align: left;
-    }
-
-    .coa-table thead {
-      background: var(--bg-panel);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .coa-table th {
-      padding: 12px 14px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent-lavender);
-      white-space: nowrap;
-    }
-
-    .coa-table td {
-      padding: 13px 14px;
-      border-bottom: 1px solid rgba(139, 92, 246, 0.14);
-      vertical-align: top;
-    }
-
-    .coa-table tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    .coa-table tbody tr:hover {
-      background: rgba(139, 92, 246, 0.06);
-    }
-
-    .coa-code {
-      font-weight: 700;
-      color: var(--text-primary);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .coa-name {
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .coa-type {
+    .lead {
+      font-size: 1.02rem;
       color: var(--text-muted);
-      white-space: nowrap;
+      margin: 0 auto;
     }
 
-    .response-pills {
+    .pipeline-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 960px;
+      margin: 0 auto 28px;
+    }
+
+    @media (max-width: 768px) {
+      .pipeline-bar { grid-template-columns: 1fr; }
+    }
+
+    .step-card {
+      background: rgba(12, 15, 36, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(129, 140, 248, 0.28);
+      border-radius: 14px;
+      padding: 15px 18px;
+    }
+
+    .step-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #ffffff;
+      margin: 2px 0;
+    }
+
+    .step-desc {
+      font-size: 0.83rem;
+      color: var(--text-dim);
+    }
+
+    /* Fitted to Google Form's natural width so the starfield fills both sides */
+    .glass-shell {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto 28px;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), 0 0 36px rgba(99, 102, 241, 0.14);
+      overflow: hidden;
+    }
+
+    .form-frame {
+      display: block;
+      width: 100%;
+      height: 1580px;
+      border: none;
+      border-radius: 14px;
+      background: #0b0e23;
+      overflow: hidden;
+    }
+
+    .handoff-box {
+      max-width: 960px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(135deg, rgba(30, 27, 75, 0.82), rgba(15, 23, 42, 0.88));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 18px;
+      padding: 22px 26px;
     }
 
-    .response-pill {
-      padding: 6px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.84rem;
-      color: var(--text-body);
+    .handoff-text h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      margin: 0 0 4px;
     }
 
-    .response-pill strong {
-      color: var(--accent-lavender);
+    .handoff-text p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
     }
 
-    .btn-block {
-      width: 100%;
+    .handoff-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    @media (max-width: 900px) {
-      .studio-grid {
-        grid-template-columns: 1fr;
-      }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
 
-      .studio-sidebar {
-        position: static;
-      }
+    .btn-violet {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-violet:hover {
+      background: #7c3aed;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+    }
+
+    .btn-outline:hover {
+      background: rgba(56, 189, 248, 0.25);
+      transform: translateY(-1px);
     }
   </style>
 </head>
 <body>
+  <div class="space-backdrop"></div>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+
   <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-badge">UNI</span>
-        <span>Universal Hands, LLC</span>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" title="Return to Cosmic Hub">
+        <span class="brand-dot"></span>
+        <span>UNIVERSAL HANDS, LLC</span>
       </a>
       <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="diagnostic.html">Free Diagnostic</a>
-        <a class="active" href="studio.html">Paid Discovery &amp; COA Studio</a>
-        <a class="nav-cta" href="diagnostic.html">Start Free Assessment</a>
+        <a href="about.html">About Us</a>
+        <a href="call-center.html">Call Center</a>
+        <a href="studio.html" class="bypass-pill">COA Studio &amp; Advisor Bypass &rarr;</a>
       </nav>
     </div>
   </header>
 
-  <main class="container section">
-    <div class="eyebrow">Covenant Finance &amp; Advisory &bull; Blueprint &amp; Scope Studio</div>
-    <h1>Paid Discovery &amp; Custom Chart of Accounts Studio</h1>
-    <p class="lead">
-      Preview how we architect clean, audit-ready Chart of Accounts structures across modern cloud platforms. Completed a Free Diagnostic within the last 30 days? Apply 100% of your diagnostic credit toward a full implementation &amp; workflow build.
-    </p>
+  <main class="container">
+    <div class="hero-block">
+      <span class="kicker">Covenant Finance &amp; Advisory &bull; Front-Facing Intake</span>
+      <h1>Free Tech Stack &amp; Ledger Diagnostic</h1>
+      <p class="lead">
+        Answer 4 quick questions about your industry and operational workflows below. We will match you with the right accounting platform, email your custom <strong>Cosmic Indigo Roadmap</strong>, and guide you into our Paid Discovery &amp; COA Studio.
+      </p>
+    </div>
 
-    <div class="studio-grid">
-      <aside class="card studio-sidebar">
-        <h3>1. Client &amp; Ledger Profile</h3>
-
-        <div class="field-group">
-          <label for="clientName">CLIENT / BUSINESS NAME</label>
-          <input type="text" id="clientName" placeholder="Loaded from diagnostic..." />
-        </div>
-
-        <div class="field-group">
-          <label for="clientEmail">CLIENT EMAIL</label>
-          <input type="email" id="clientEmail" placeholder="client@domain.com" />
-        </div>
-
-        <div class="field-group">
-          <label for="platformSelect">RECOMMENDED GENERAL LEDGER</label>
-          <select id="platformSelect">
-            <option value="QuickBooks Online">QuickBooks Online</option>
-            <option value="Xero" selected>Xero</option>
-            <option value="Zoho Books">Zoho Books</option>
-            <option value="FreshBooks">FreshBooks</option>
-            <option value="Wave">Wave</option>
-            <option value="Quicken">Quicken</option>
-            <option value="Sage">Sage</option>
-            <option value="Digits AI">Digits AI</option>
-            <option value="Puzzle.io">Puzzle.io</option>
-            <option value="NetSuite">NetSuite</option>
-          </select>
-        </div>
-
-        <div class="migration-callout">
-          <strong>Using QuickBooks Desktop?</strong>
-          Legacy desktop-to-cloud conversions require historical trial-balance mapping and are scoped as a dedicated Paid Discovery &amp; Cloud Migration engagement.
-        </div>
-
-        <h3 style="margin-top: 22px;">2. Diagnostic Modifiers</h3>
-        <div class="modifier-list">
-          <label class="modifier-item" for="modDivisions">
-            <input type="checkbox" id="modDivisions" checked />
-            <span>
-              <span class="modifier-title">Multi-Division Class Tracking</span>
-              <span class="modifier-desc">Segments P&amp;L across operating divisions, locations, or entities</span>
-            </span>
-          </label>
-
-          <label class="modifier-item" for="modClearing">
-            <input type="checkbox" id="modClearing" checked />
-            <span>
-              <span class="modifier-title">Payment Rails &amp; Clearing</span>
-              <span class="modifier-desc">Adds Stripe / Square / Merchant Undeposited Clearing accounts</span>
-            </span>
-          </label>
-
-          <label class="modifier-item" for="modTaxes">
-            <input type="checkbox" id="modTaxes" />
-            <span>
-              <span class="modifier-title">Tax &amp; Reserve Sub-Accounts</span>
-              <span class="modifier-desc">Adds Operating Reserve &amp; Estimated Tax Set-Aside tracking</span>
-            </span>
-          </label>
-
-          <label class="modifier-item" for="modContractors">
-            <input type="checkbox" id="modContractors" />
-            <span>
-              <span class="modifier-title">1099 &amp; Contractor Split</span>
-              <span class="modifier-desc">Separates Domestic 1099 vs. International Contractor spend (non-payroll)</span>
-            </span>
-          </label>
-        </div>
-
-        <button type="button" id="copyScopeBtn" class="btn btn-primary btn-block" disabled>
-          Unlock COA to Copy Scope
-        </button>
-        <p id="copyFeedback" style="font-size: 0.82rem; color: var(--accent-lavender); text-align: center; margin: 10px 0 0; min-height: 18px;"></p>
-      </aside>
-
-      <div class="studio-main-stack">
-        <section class="card">
-          <h3>Submitted Diagnostic Responses</h3>
-          <p id="diagnosticStatusText" style="margin-bottom: 0; font-size: 0.93rem; color: var(--text-muted);">
-            Open this page via your advisor notification email link to auto-load client responses, or configure modifiers on the left.
-          </p>
-          <div id="diagnosticPills" class="response-pills" style="display: none;"></div>
-        </section>
-
-        <!-- Only this COA Blueprint Card is restricted until unlocked -->
-        <section class="card blueprint-card-wrap" style="min-height: 520px;">
-          <div id="accessGateOverlay" class="coa-gate-overlay">
-            <div class="gate-card">
-              <span class="gate-badge">One-Time Business Preview</span>
-              <h3 style="margin-bottom: 8px; font-size: 1.3rem;">Unlock COA Blueprint View</h3>
-              <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0; margin-bottom: 16px;">
-                Enter your name and company email for a single-session preview of our Chart of Accounts blueprint. Limit one preview per company domain.
-              </p>
-
-              <form id="gateForm">
-                <div class="field-group">
-                  <label for="gateName">YOUR NAME / COMPANY</label>
-                  <input type="text" id="gateName" required placeholder="Jane Doe — Acme LLC" />
-                </div>
-
-                <div class="field-group">
-                  <label for="gateEmail">WORK EMAIL ADDRESS</label>
-                  <input type="email" id="gateEmail" required placeholder="jane@yourcompany.com" />
-                </div>
-
-                <button type="submit" id="gateSubmitBtn" class="btn btn-primary btn-block">
-                  Unlock Single-Session COA View
-                </button>
-
-                <div id="gateErrorBox" class="gate-error"></div>
-              </form>
-
-              <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 14px; margin-bottom: 0; text-align: center;">
-                Prefer a tailored roadmap sent to your inbox? <a href="diagnostic.html">Take the Free Diagnostic</a>.
-              </p>
-            </div>
-          </div>
-
-          <div id="coaProtectedContent" class="coa-blurred">
-            <div class="blueprint-header">
-              <div>
-                <div style="font-size: 0.82rem; font-weight: 600; color: var(--accent-lavender); margin-bottom: 4px;">
-                  Custom Chart of Accounts Blueprint
-                </div>
-                <h2 id="blueprintTitle" style="margin-bottom: 0;">Xero &mdash; Chart of Accounts Blueprint</h2>
-              </div>
-              <span class="credit-badge">100% Discovery Credit Eligible</span>
-            </div>
-
-            <p id="platformNote" style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0; margin-bottom: 18px;"></p>
-
-            <div class="coa-table-wrap">
-              <table class="coa-table">
-                <thead>
-                  <tr>
-                    <th>Code</th>
-                    <th>Account Name</th>
-                    <th>Account Type</th>
-                    <th>Scope Purpose</th>
-                  </tr>
-                </thead>
-                <tbody id="coaTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
+    <div class="pipeline-bar">
+      <div class="step-card">
+        <div class="step-num">Phase 01 &bull; GitHub Front Door</div>
+        <div class="step-title">Tech Stack Diagnostic</div>
+        <div class="step-desc">Complete the 4-question assessment below to map your ledger workflow.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Phase 02 &bull; Automated Roadmap</div>
+        <div class="step-title">Cosmic Indigo Email</div>
+        <div class="step-desc">Receive your instant platform recommendation &amp; COA priorities via email.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Phase 03 &bull; Google Sites Portal</div>
+        <div class="step-title">Paid Services &amp; COA Build</div>
+        <div class="step-desc">Transition into paid discovery, Chart of Accounts design &amp; advisory.</div>
       </div>
     </div>
-  </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>&copy; 2026 Universal Hands, LLC &bull; Covenant Finance &amp; Advisory</div>
-      <div>Work, Play, Prosper &bull; <a href="index.html">Back to Portal Home</a></div>
-    </div>
-  </footer>
+    <section class="glass-shell">
+      <iframe
+        class="form-frame"
+        src="https://docs.google.com/forms/d/e/1FAIpQLSd49NIDAzIkiconxS5GZq5q_qZfd5-BPYuw7aFR7uVrsxIGPw/viewform?embedded=true"
+        scrolling="no"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        title="Find Your Best-Fit Accounting Setup Form"
+      >Loading Diagnostic Form…</iframe>
+    </section>
+
+    <section class="handoff-box">
+      <div class="handoff-text">
+        <h2>Ready for Custom Chart of Accounts Implementation?</h2>
+        <p>Preview our COA Studio or transition directly into the Paid Services Portal on Google Sites.</p>
+      </div>
+      <div class="handoff-actions">
+        <a href="studio.html" class="btn btn-outline">Open COA Studio (1-Time Preview)</a>
+        <a href="https://sites.google.com/view/universalhands-portal" target="_blank" rel="noopener" class="btn btn-violet">
+          Book Paid Discovery / Continue to Paid Services &#8599;
+        </a>
+      </div>
+    </section>
+  </main>
 
   <script>
     (function () {
-      // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW:
-      const STUDIO_GATE_WEBHOOK = "https://script.google.com/macros/s/AKfycbxx5Fj5KH4FhuBGe_YVWnO2VpAJOhdHlJ3SoYLmz0O37mtMb02nVkEdkdUja8kiyWn9/exec
-";
-      const ADVISOR_BYPASS_KEY = "UH-ADVISOR-2026";
+      const canvas = document.getElementById('space-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      const accessGateOverlay = document.getElementById("accessGateOverlay");
-      const coaProtectedContent = document.getElementById("coaProtectedContent");
-      const copyScopeBtn = document.getElementById("copyScopeBtn");
-      const gateForm = document.getElementById("gateForm");
-      const gateNameEl = document.getElementById("gateName");
-      const gateEmailEl = document.getElementById("gateEmail");
-      const gateSubmitBtn = document.getElementById("gateSubmitBtn");
-      const gateErrorBox = document.getElementById("gateErrorBox");
-
-      function unlockCoaView(name, email) {
-        accessGateOverlay.style.display = "none";
-        coaProtectedContent.classList.remove("coa-blurred");
-        copyScopeBtn.disabled = false;
-        copyScopeBtn.textContent = "Copy Discovery Scope & COA";
-        if (name && !clientNameEl.value) clientNameEl.value = name;
-        if (email && !clientEmailEl.value) clientEmailEl.value = email;
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
+      window.addEventListener('resize', resize);
+      resize();
 
-      gateForm.addEventListener("submit", async function (e) {
-        e.preventDefault();
-        gateErrorBox.style.display = "none";
-        const name = gateNameEl.value.trim();
-        const email = gateEmailEl.value.trim().toLowerCase();
+      const stars = Array.from({ length: 240 }, () => ({
+        x: (Math.random() - 0.5) * 2.4,
+        y: (Math.random() - 0.5) * 2.4,
+        z: Math.random() * 1.0 + 0.05,
+        size: Math.random() * 1.6 + 0.4,
+        tint: Math.random() > 0.75 ? '#a5b4fc' : Math.random() > 0.85 ? '#f9a8d4' : '#ffffff'
+      }));
 
-        if (!STUDIO_GATE_WEBHOOK || STUDIO_GATE_WEBHOOK.startsWith("PASTE_")) {
-          gateErrorBox.textContent = "Studio access gate webhook is not configured yet.";
-          gateErrorBox.style.display = "block";
-          return;
-        }
+      const galaxies = [
+        { bx: -0.78, by: -0.35, z: 0.35, rot: 0.45, scale: 1.0, coreColor: 'rgba(196, 181, 253, 0.55)', armColor: 'rgba(99, 102, 241, 0.22)' },
+        { bx: 0.82, by: -0.28, z: 0.72, rot: -0.62, scale: 0.85, coreColor: 'rgba(244, 114, 182, 0.48)', armColor: 'rgba(139, 92, 246, 0.2)' },
+        { bx: 0.72, by: 0.48, z: 0.52, rot: 0.28, scale: 0.95, coreColor: 'rgba(147, 197, 253, 0.5)', armColor: 'rgba(79, 70, 229, 0.2)' },
+        { bx: -0.74, by: 0.52, z: 0.62, rot: -0.35, scale: 0.9, coreColor: 'rgba(165, 180, 252, 0.48)', armColor: 'rgba(99, 102, 241, 0.2)' }
+      ];
 
-        gateSubmitBtn.disabled = true;
-        gateSubmitBtn.textContent = "Verifying Company Domain...";
+      const shootingStars = [];
+      let nextShootingStarTime = 1.4;
+      let time = 0;
+      let last = performance.now();
 
-        try {
-          const response = await fetch(STUDIO_GATE_WEBHOOK, {
-            method: "POST",
-            body: JSON.stringify({ name, email })
-          });
-          const result = await response.json();
+      function draw(now) {
+        const dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        time += dt;
 
-          if (result.allowed) {
-            unlockCoaView(name, email);
-          } else {
-            gateErrorBox.textContent = result.reason || "Access denied for this email or domain.";
-            gateErrorBox.style.display = "block";
-          }
-        } catch (err) {
-          gateErrorBox.textContent = "Unable to verify access right now. Please try again.";
-          gateErrorBox.style.display = "block";
-        } finally {
-          gateSubmitBtn.disabled = false;
-          gateSubmitBtn.textContent = "Unlock Single-Session COA View";
-        }
-      });
+        ctx.clearRect(0, 0, width, height);
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+        const focal = Math.min(width, height) * 0.75;
 
-      const platformNotes = {
-        "QuickBooks Online": "Structured with 4-digit account numbering, Class/Location tracking tags, and clean Undeposited/Merchant Clearing bridges.",
-        "Xero": "Configured for Xero's Tracking Categories, bank-feed auto-reconciliation rules, and clean Stripe/Square clearing separation.",
-        "Zoho Books": "Aligned with Zoho Books Reporting Tags, automated payment gateway clearing, and multi-currency/tax readiness.",
-        "FreshBooks": "Streamlined service-first Chart of Accounts tailored for FreshBooks invoicing, retainer tracking, and expense categorization.",
-        "Wave": "Clean small-business Chart of Accounts structured for Wave bank connections, merchant payout matching, and tax-ready P&L.",
-        "Quicken": "Organized Business & Personal separation categories for Quicken Simplifi / Business & Personal tax-schedule mapping.",
-        "Sage": "Departmental 4-to-5-digit general ledger architecture built for Sage Intacct / Sage Business Cloud dimensional reporting.",
-        "Digits AI": "AI-ledger-optimized account taxonomy designed for automated transaction classification and real-time SaaS/service KPIs.",
-        "Puzzle.io": "Startup-ready autonomous accounting structure separating cash burn, SaaS software stack, and Stripe revenue recognition.",
-        "NetSuite": "Enterprise 5-digit ERP Chart of Accounts framework with Subsidiary, Department, and Class segmentation readiness."
-      };
+        for (let i = 0; i < galaxies.length; i++) {
+          const g = galaxies[i];
+          g.z -= dt * 0.022;
+          if (g.z <= 0.08) g.z = 1.0;
+          const perspective = 1 / g.z;
+          const sx = cx + g.bx * focal * 0.55 * perspective;
+          const sy = cy + g.by * focal * 0.55 * perspective;
+          const r = 22 * g.scale * perspective;
+          const fade = Math.min(1, (1 - g.z) * 2.5) * Math.min(1, g.z * 4);
 
-      const platformPrefix = { "NetSuite": "0", "Sage": "0" };
+          if (r > 2 && fade > 0.02) {
+            ctx.save();
+            ctx.translate(sx, sy);
+            ctx.rotate(g.rot + time * 0.04 * (i % 2 === 0 ? 1 : -1));
+            ctx.globalAlpha = fade * 0.75;
+            ctx.scale(1, 0.42);
 
-      function formatCode(baseCode, platform) {
-        return baseCode + (platformPrefix[platform] || "");
-      }
+            const discGrad = ctx.createRadialGradient(0, 0, r * 0.05, 0, 0, r * 1.6);
+            discGrad.addColorStop(0, g.coreColor);
+            discGrad.addColorStop(0.45, g.armColor);
+            discGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = discGrad;
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 1.6, 0, Math.PI * 2);
+            ctx.fill();
 
-      function buildAccounts(platform, opts) {
-        const accounts = [
-          {
-            code: formatCode("1000", platform),
-            name: "Primary Operating Checking",
-            type: "Bank / Asset",
-            purpose: "Core daily inflows & outflows"
-          }
-        ];
-
-        if (opts.clearing) {
-          accounts.push({
-            code: formatCode("1050", platform),
-            name: "Merchant Clearing (Stripe / Square)",
-            type: "Bank / Clearing",
-            purpose: "Bridges gross sales to net bank deposits"
-          });
-        }
-
-        if (opts.taxes) {
-          accounts.push({
-            code: formatCode("1120", platform),
-            name: "Operating Reserve & Tax Set-Aside",
-            type: "Bank / Asset",
-            purpose: "Dedicated cash reserve for quarterly tax obligations"
-          });
-        }
-
-        accounts.push(
-          {
-            code: formatCode("1200", platform),
-            name: "Accounts Receivable (A/R)",
-            type: "Asset",
-            purpose: "Open client invoices & retainers"
-          },
-          {
-            code: formatCode("2000", platform),
-            name: "Accounts Payable (A/P)",
-            type: "Liability",
-            purpose: "Unpaid vendor & software bills"
-          },
-          {
-            code: formatCode("3000", platform),
-            name: "Owner Equity & Distributions",
-            type: "Equity",
-            purpose: "Capital contributions & owner draws"
-          },
-          {
-            code: formatCode("4000", platform),
-            name: opts.divisions
-              ? "Core Service & Advisory Revenue (Class-Segmented)"
-              : "Core Service & Advisory Revenue",
-            type: "Income",
-            purpose: opts.divisions
-              ? "Primary operating revenue tracked by division/entity"
-              : "Primary operating revenue"
-          }
-        );
-
-        if (opts.divisions) {
-          accounts.push({
-            code: formatCode("5100", platform),
-            name: "Direct Delivery & Sub-Service Costs",
-            type: "COGS",
-            purpose: "Direct project fulfillment costs by division"
-          });
-        }
-
-        accounts.push(
-          {
-            code: formatCode("6100", platform),
-            name: "Cloud Software & Subscriptions",
-            type: "Expense",
-            purpose: "SaaS, hosting & tech stack tools"
-          },
-          {
-            code: formatCode("6200", platform),
-            name: "Professional & Legal Fees",
-            type: "Expense",
-            purpose: "Accounting, compliance & legal"
-          }
-        );
-
-        if (opts.contractors) {
-          accounts.push(
-            {
-              code: formatCode("6310", platform),
-              name: "Domestic 1099 Contractors",
-              type: "Expense",
-              purpose: "US-based independent contractors (1099-NEC tracking)"
-            },
-            {
-              code: formatCode("6320", platform),
-              name: "International Contractors (W-8BEN)",
-              type: "Expense",
-              purpose: "Non-US contractor spend separated from 1099 reporting"
+            ctx.strokeStyle = g.coreColor;
+            ctx.lineWidth = Math.max(0.8, r * 0.06);
+            for (let arm = 0; arm < 2; arm++) {
+              ctx.beginPath();
+              for (let a = 0; a < Math.PI * 2.2; a += 0.25) {
+                const armR = (a / (Math.PI * 2.2)) * r * 1.35;
+                const theta = a + arm * Math.PI;
+                const ax = Math.cos(theta) * armR;
+                const ay = Math.sin(theta) * armR;
+                if (a === 0) ctx.moveTo(ax, ay);
+                else ctx.lineTo(ax, ay);
+              }
+              ctx.stroke();
             }
-          );
+            ctx.restore();
+          }
         }
 
-        if (opts.clearing) {
-          accounts.push({
-            code: formatCode("6350", platform),
-            name: "Merchant Processing Fees",
-            type: "Expense",
-            purpose: "Tracks payment gateway transaction fees"
+        const warpSpeed = 0.12;
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const prevZ = s.z;
+          s.z -= dt * warpSpeed;
+          if (s.z <= 0.03) {
+            s.x = (Math.random() - 0.5) * 2.4;
+            s.y = (Math.random() - 0.5) * 2.4;
+            s.z = 1.0;
+            continue;
+          }
+
+          const sx = cx + (s.x / s.z) * focal;
+          const sy = cy + (s.y / s.z) * focal;
+
+          if (sx < -40 || sx > width + 40 || sy < -40 || sy > height + 40) {
+            s.x = (Math.random() - 0.5) * 2.4;
+            s.y = (Math.random() - 0.5) * 2.4;
+            s.z = 1.0;
+            continue;
+          }
+
+          const px = cx + (s.x / prevZ) * focal;
+          const py = cy + (s.y / prevZ) * focal;
+          const depthFactor = 1 - s.z;
+          const alpha = Math.min(0.95, depthFactor * 1.15);
+          const radius = Math.max(0.4, s.size * (0.35 + depthFactor * 1.35));
+
+          ctx.globalAlpha = alpha;
+          ctx.strokeStyle = s.tint;
+          ctx.fillStyle = s.tint;
+
+          if (depthFactor > 0.45 && dt > 0) {
+            ctx.lineWidth = radius * 0.9;
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(sx, sy);
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(sx, sy, radius * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        if (dt > 0 && time >= nextShootingStarTime) {
+          nextShootingStarTime = time + 2.8 + Math.random() * 4.2;
+          const fromLeft = Math.random() > 0.5;
+          const startX = fromLeft ? Math.random() * width * 0.35 : width * (0.65 + Math.random() * 0.35);
+          const startY = Math.random() * height * 0.45;
+          const angle = fromLeft ? (0.35 + Math.random() * 0.45) : (Math.PI - 0.35 - Math.random() * 0.45);
+          const speed = 620 + Math.random() * 420;
+          shootingStars.push({
+            x: startX,
+            y: startY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 0,
+            maxLife: 0.65 + Math.random() * 0.35,
+            length: 85 + Math.random() * 75
           });
         }
 
-        return accounts;
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          st.life += dt;
+          st.x += st.vx * dt;
+          st.y += st.vy * dt;
+          if (st.life >= st.maxLife) {
+            shootingStars.splice(i, 1);
+            continue;
+          }
+          const progress = st.life / st.maxLife;
+          const fade = Math.sin(progress * Math.PI);
+          const mag = Math.hypot(st.vx, st.vy);
+          const tailX = st.x - (st.vx / mag) * st.length;
+          const tailY = st.y - (st.vy / mag) * st.length;
+
+          const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${(0.95 * fade).toFixed(3)})`);
+          grad.addColorStop(0.35, `rgba(165, 180, 252, ${(0.55 * fade).toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(99, 102, 241, 0)');
+
+          ctx.save();
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(tailX, tailY);
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(255, 255, 255, ${fade.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(draw);
       }
 
-      const clientNameEl = document.getElementById("clientName");
-      const clientEmailEl = document.getElementById("clientEmail");
-      const platformSelectEl = document.getElementById("platformSelect");
-      const modDivisionsEl = document.getElementById("modDivisions");
-      const modClearingEl = document.getElementById("modClearing");
-      const modTaxesEl = document.getElementById("modTaxes");
-      const modContractorsEl = document.getElementById("modContractors");
-      const blueprintTitleEl = document.getElementById("blueprintTitle");
-      const platformNoteEl = document.getElementById("platformNote");
-      const coaTableBodyEl = document.getElementById("coaTableBody");
-      const copyFeedbackEl = document.getElementById("copyFeedback");
-      const diagnosticStatusText = document.getElementById("diagnosticStatusText");
-      const diagnosticPills = document.getElementById("diagnosticPills");
-
-      function renderBlueprint() {
-        const platform = platformSelectEl.value;
-        const opts = {
-          divisions: modDivisionsEl.checked,
-          clearing: modClearingEl.checked,
-          taxes: modTaxesEl.checked,
-          contractors: modContractorsEl.checked
-        };
-
-        blueprintTitleEl.innerHTML = `${platform} &mdash; Chart of Accounts Blueprint`;
-        platformNoteEl.textContent = platformNotes[platform] || "";
-
-        const rows = buildAccounts(platform, opts);
-        coaTableBodyEl.innerHTML = rows
-          .map(
-            (row) => `
-              <tr>
-                <td class="coa-code">${row.code}</td>
-                <td class="coa-name">${row.name}</td>
-                <td class="coa-type">${row.type}</td>
-                <td>${row.purpose}</td>
-              </tr>
-            `
-          )
-          .join("");
-      }
-
-      function loadFromUrlParams() {
-        const params = new URLSearchParams(window.location.search);
-        const advisorKey = params.get("advisorKey");
-        const name = params.get("name") || params.get("client");
-        const email = params.get("email");
-        const platform = params.get("platform") || params.get("gl");
-        const industry = params.get("industry") || params.get("model");
-        const workflow = params.get("workflow");
-        const modifiers = (params.get("modifiers") || "").toLowerCase();
-
-        // Bypass single-view COA gate when opened via your private advisor notification link
-        if (advisorKey === ADVISOR_BYPASS_KEY) {
-          unlockCoaView(name, email);
-        }
-
-        if (name) clientNameEl.value = name;
-        if (email) clientEmailEl.value = email;
-
-        if (platform) {
-          const match = Array.from(platformSelectEl.options).find(
-            (opt) => opt.value.toLowerCase() === platform.toLowerCase()
-          );
-          if (match) platformSelectEl.value = match.value;
-        }
-
-        if (modifiers) {
-          modDivisionsEl.checked = modifiers.includes("division");
-          modClearingEl.checked = modifiers.includes("clearing") || modifiers.includes("payment");
-          modTaxesEl.checked = modifiers.includes("tax") || modifiers.includes("reserve");
-          modContractorsEl.checked = modifiers.includes("contractor") || modifiers.includes("1099");
-        }
-
-        const pillItems = [];
-        if (name) pillItems.push(`<span><strong>Client:</strong> ${name}</span>`);
-        if (platform) pillItems.push(`<span><strong>Matched Ledger:</strong> ${platform}</span>`);
-        if (industry) pillItems.push(`<span><strong>Industry / Model:</strong> ${industry}</span>`);
-        if (workflow) pillItems.push(`<span><strong>Primary Workflow:</strong> ${workflow}</span>`);
-
-        if (pillItems.length > 0) {
-          diagnosticStatusText.textContent = "Diagnostic profile loaded from link:";
-          diagnosticPills.innerHTML = pillItems
-            .map((html) => `<div class="response-pill">${html}</div>`)
-            .join("");
-          diagnosticPills.style.display = "flex";
-        }
-      }
-
-      copyScopeBtn.addEventListener("click", function () {
-        const platform = platformSelectEl.value;
-        const client = clientNameEl.value.trim() || "Prospective Client";
-        const email = clientEmailEl.value.trim() || "Not provided";
-        const rows = buildAccounts(platform, {
-          divisions: modDivisionsEl.checked,
-          clearing: modClearingEl.checked,
-          taxes: modTaxesEl.checked,
-          contractors: modContractorsEl.checked
-        });
-
-        const lines = [
-          `UNIVERSAL HANDS, LLC — PAID DISCOVERY & COA SCOPE`,
-          `Client: ${client} (${email})`,
-          `Target General Ledger: ${platform}`,
-          `Note: Payroll processing/tax filing excluded from scope.`,
-          ``,
-          `PROPOSED CHART OF ACCOUNTS BLUEPRINT:`
-        ];
-
-        rows.forEach((r) => {
-          lines.push(`${r.code} | ${r.name} [${r.type}] — ${r.purpose}`);
-        });
-
-        navigator.clipboard.writeText(lines.join("\n")).then(() => {
-          copyFeedbackEl.textContent = "Copied Discovery Scope & COA to clipboard!";
-          setTimeout(() => {
-            copyFeedbackEl.textContent = "";
-          }, 3200);
-        });
-      });
-
-      [platformSelectEl, modDivisionsEl, modClearingEl, modTaxesEl, modContractorsEl].forEach(
-        (el) => el.addEventListener("change", renderBlueprint)
-      );
-
-      loadFromUrlParams();
-      renderBlueprint();
+      requestAnimationFrame(draw);
     })();
   </script>
 </body>

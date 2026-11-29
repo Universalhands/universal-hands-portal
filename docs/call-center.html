@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remote Workforce Solutions | Universal Hands, LLC</title>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #000000;
+      --card-bg: rgba(16, 14, 38, 0.78);
+      --card-border: rgba(139, 92, 246, 0.34);
+      --accent: #8b5cf6;
+      --accent-soft: #c4b5fd;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: transparent;
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.65;
+    }
+
+    /* Top Navigation Bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(8, 10, 24, 0.82);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.25);
+    }
+
+    .nav-wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s ease;
+    }
+
+    .brand:hover {
+      color: var(--accent-soft);
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      background: rgba(139, 92, 246, 0.1);
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+      background: rgba(139, 92, 246, 0.26);
+      border-color: rgba(196, 181, 253, 0.45);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+
+    .kicker {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: #bae6fd;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.15;
+      margin: 0 0 14px;
+      color: #ffffff;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 760px;
+      margin: 0 0 40px;
+    }
+
+    /* Centered Section Starting at INDEPENDENT CONTRACTOR PATHWAYS */
+    .centered-section {
+      text-align: center;
+    }
+
+    .section-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin: 0 0 20px;
+      text-align: center;
+    }
+
+    /* Dual Partner Grid */
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 760px) {
+      .partners-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      gap: 22px;
+    }
+
+    .card-top,
+    .card-bottom {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .partner-tag {
+      display: inline-block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #bae6fd;
+      margin-bottom: 6px;
+    }
+
+    .glass-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.45rem;
+      margin: 0 0 10px;
+      color: #ffffff;
+    }
+
+    .glass-card p {
+      margin: 0 0 16px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .feature-list li {
+      margin-bottom: 8px;
+    }
+
+    .feature-list li::before {
+      content: "• ";
+      color: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    /* Combined "Register with Us Here" + Company ID Copy Pill */
+    .id-box {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .id-label {
+      font-size: 0.88rem;
+      color: #e0f2fe;
+    }
+
+    .register-inline-link {
+      color: #38bdf8;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s ease;
+    }
+
+    .register-inline-link:hover {
+      color: #ffffff;
+    }
+
+    .id-label strong {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Centered Action Buttons */
+    .btn-row {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 22px;
+      border-radius: 11px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #7c3aed;
+      transform: translateY(-1px);
+    }
+
+    .btn-cyan {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .btn-cyan:hover {
+      background: #0369a1;
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      padding-top: 16px;
+      border-top: 1px solid rgba(139, 92, 246, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" title="Return to Main Hub">
+        <span class="brand-dot"></span>
+        <span>UNIVERSAL HANDS, LLC</span>
+      </a>
+      <nav class="nav-links">
+        <a href="about.html">About Us</a>
+        <a href="diagnostic.html">Covenant Finance</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <span class="kicker">Remote Operations &amp; Support Network</span>
+    <h1>Remote Workforce Solutions</h1>
+    <p class="lead">
+      Whether you are an independent 1099 professional seeking flexible work-from-home opportunities with Fortune 500 brands or a business seeking reliable customer support coverage, choose your pathway below.
+    </p>
+
+    <div class="centered-section">
+      <div class="section-heading">Independent Contractor Pathways</div>
+
+      <section class="partners-grid" aria-label="Remote Work Platforms">
+        <!-- Partner 1: Arise Virtual Solutions -->
+        <article class="glass-card">
+          <div class="card-top">
+            <span class="partner-tag">Partner Network</span>
+            <h2>Arise Virtual Solutions</h2>
+            <p>
+              Provide inbound customer support, technical troubleshooting, and sales assistance for major national brands directly from your home office.
+            </p>
+            <ul class="feature-list">
+              <li>Choose your own client programs and self-selected work blocks</li>
+              <li>Operate as an independent 1099 contractor under Universal Hands, LLC</li>
+              <li>Ideal for stay-at-home parents, military families, retirees, and students</li>
+            </ul>
+          </div>
+
+          <div class="card-bottom">
+            <div class="id-box">
+              <span class="id-label">
+                Register with Us <a class="register-inline-link" href="https://oauth.arise.com/account/Register?returnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Darise_r2c4%26redirect_uri%3Dhttps%253A%252F%252Fregister.arise.com%252Fsignin-oidc%26response_type%3Dcode%26scope%3Dopenid%2520read%2520write%26state%3D56882b7c28ef4fb29ded68523df70b6d%26code_challenge%3D3zzqhXoCm-SCWIXQGFMxlbQNMhdofVEDdhrTHYD5mWc%26code_challenge_method%3DS256%26acr_values%3Dregister%25253afalse%25253butm_code%25253aarisewkfmh_lk_2015-3-3_generalcta%25253bcountry%25253aus%25253breferral%25253aundefined%26response_mode%3Dquery" target="_blank" rel="noopener">Here</a> &bull; ID: <strong id="arise-id">74716</strong>
+              </span>
+              <button type="button" class="copy-btn" id="copy-id-btn">Copy ID</button>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-cyan" href="https://portal.arise.com" target="_blank" rel="noopener">
+                Arise Portal &#8599;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Partner 2: Working Solutions -->
+        <article class="glass-card">
+          <div class="card-top">
+            <span class="partner-tag">Partner Network</span>
+            <h2>Working Solutions</h2>
+            <p>
+              Explore additional on-demand remote customer service, travel, healthcare, and retail support programs through a separate, established virtual network.
+            </p>
+            <ul class="feature-list">
+              <li>Independent contractor opportunities across diverse U.S. industries</li>
+              <li>Flexible scheduling built around your availability</li>
+              <li>Direct application and qualification through the Working Solutions portal</li>
+            </ul>
+          </div>
+
+          <div class="card-bottom">
+            <div class="btn-row">
+              <a class="btn btn-primary" href="https://jobs.workingsolutions.com" target="_blank" rel="noopener">
+                Explore Working Solutions &#8599;
+              </a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div>Universal Hands, LLC &bull; Virtual Call Center &amp; Operations &bull; Est. 2004</div>
+    </footer>
+  </main>
+
+  <script src="js/space-bg.js"></script>
+  <script>
+    (function () {
+      const copyBtn = document.getElementById('copy-id-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText('74716').then(() => {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => { copyBtn.textContent = 'Copy ID'; }, 2000);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

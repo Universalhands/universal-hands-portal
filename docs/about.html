@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Universal Hands, LLC</title>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #000000;
+      --card-bg: rgba(16, 14, 38, 0.78);
+      --card-border: rgba(139, 92, 246, 0.34);
+      --accent: #8b5cf6;
+      --accent-soft: #c4b5fd;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: transparent;
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.65;
+    }
+
+    /* Top Navigation Bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(8, 10, 24, 0.82);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.25);
+    }
+
+    .nav-wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s ease;
+    }
+
+    .brand:hover {
+      color: var(--accent-soft);
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      background: rgba(139, 92, 246, 0.1);
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+      background: rgba(139, 92, 246, 0.26);
+      border-color: rgba(196, 181, 253, 0.45);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+
+    .kicker {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(196, 181, 253, 0.35);
+      color: var(--accent-soft);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.15;
+      margin: 0 0 14px;
+      color: #ffffff;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 740px;
+      margin: 0 0 34px;
+    }
+
+    /* Glass Story Card */
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .story-block {
+      position: relative;
+      padding-left: 22px;
+      border-left: 2px solid rgba(139, 92, 246, 0.45);
+      margin-bottom: 26px;
+    }
+
+    .story-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .era-badge {
+      display: inline-block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 6px;
+    }
+
+    .story-block p {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+    }
+
+    .story-block strong {
+      color: #ffffff;
+    }
+
+    @media (max-width: 720px) {
+      .glass-card {
+        padding: 24px 20px;
+      }
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      padding-top: 16px;
+      border-top: 1px solid rgba(139, 92, 246, 0.2);
+    }
+
+    .site-footer blockquote {
+      margin: 0 0 10px;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" title="Return to Main Hub">
+        <span class="brand-dot"></span>
+        <span>UNIVERSAL HANDS, LLC</span>
+      </a>
+      <nav class="nav-links">
+        <a href="diagnostic.html">Covenant Finance</a>
+        <a href="call-center.html">Call Center</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <span class="kicker">Our Story &bull; Est. 2004</span>
+    <h1>Built from the past &mdash; evolved for future</h1>
+    <p class="lead">
+      From hands-on service roots in Southeast Georgia to nationwide virtual operations and financial ledger architecture, Universal Hands, LLC has spent over two decades helping people and businesses work smarter.
+    </p>
+
+    <section class="glass-card" aria-label="Universal Hands Company History">
+      <div class="story-block">
+        <span class="era-badge">2004 &bull; The Foundation</span>
+        <p>
+          In 2004, Jason and Florence Gray launched <strong>Universal Hands, LLC</strong> in Southeast Georgia with a mop, a broom, and a long-term vision. Operating initially as a reliable cleaning service, the company’s day-to-day mission was simple: take the stress out of maintaining homes and offices for hard-working clients. Beneath that hands-on service, however, was an ambitious blueprint to adapt, scale, and expand into new industries.
+        </p>
+      </div>
+
+      <div class="story-block">
+        <span class="era-badge">2013 &ndash; 2015 &bull; Virtual Workforce Expansion</span>
+        <p>
+          The major turning point arrived in 2013 as remote work began gaining momentum. By 2015, Universal Hands had evolved its operations to enter the virtual call center space, quickly turning it into a core pillar of the business. Through a B2B network connecting remote professionals with Fortune 500 brands to manage customer care, technical troubleshooting, and sales operations, Universal Hands opened doors for independent 1099 contractors nationwide—giving stay-at-home parents, military families, retirees, and students genuine schedule flexibility and remote income.
+        </p>
+      </div>
+
+      <div class="story-block">
+        <span class="era-badge">Next Frontier &bull; Covenant Finance &amp; Advisory</span>
+        <p>
+          With its virtual operations division firmly established, Universal Hands set its sights on the next frontier: business financial clarity. Recognizing that growing companies—from service firms to product- and inventory-driven businesses—face complex operational and accounting bottlenecks, the company launched <strong>Covenant Finance &amp; Advisory</strong>, its dedicated bookkeeping, Chart of Accounts architecture, and cloud workflow consulting division.
+        </p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <blockquote>&ldquo;The most important thing in communication is to hear what isn&rsquo;t being said.&rdquo; &mdash; Peter Drucker</blockquote>
+      <div>Universal Hands, LLC &bull; &ldquo;Bringing Convenience to You Since 2004&rdquo;</div>
+    </footer>
+  </main>
+
+  <script src="js/space-bg.js"></script>
+</body>
+</html>

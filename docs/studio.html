@@ -3,333 +3,852 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paid Discovery &amp; COA Studio | Universal Hands, LLC</title>
+  <title>Paid Discovery &amp; COA Studio | Covenant Finance &amp; Advisory</title>
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    .studio-grid {
-      display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 22px;
-      align-items: start;
+    :root {
+      --card-bg: rgba(16, 14, 38, 0.68);
+      --card-border: rgba(139, 92, 246, 0.38);
+      --accent: #8b5cf6;
+      --accent-cyan: #38bdf8;
+      --accent-soft: #c4b5fd;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
     }
-    @media (max-width: 860px) {
-      .studio-grid { grid-template-columns: 1fr; }
-    }
-    .field-group { margin-bottom: 14px; }
-    .field-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--accent-mint);
-      margin-bottom: 5px;
-    }
-    .field-group input, .field-group select {
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
       width: 100%;
-      background-color: var(--bg-panel);
-      border: 1px solid var(--border-teal);
-      border-radius: 8px;
-      padding: 10px 12px;
+      min-height: 100%;
+      overflow-x: hidden;
+      background-color: #000000;
       color: var(--text-main);
-      font-size: 14px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
     }
-    .mod-item {
+
+    .space-backdrop {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(88, 92, 230, 0.13) 0%, rgba(28, 22, 68, 0.05) 38%, #000000 75%),
+        #000000;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #space-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+      pointer-events: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(8, 10, 24, 0.76);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.25);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      background-color: var(--bg-panel);
-      border: 1px solid var(--border-teal);
-      border-radius: 9px;
-      padding: 11px 13px;
-      margin-bottom: 10px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 12px var(--accent-cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a, .mode-btn {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      background: rgba(139, 92, 246, 0.14);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.advisor-active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #a7f3d0;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px 84px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .kicker {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: #bae6fd;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.9rem, 3.8vw, 2.65rem);
+      line-height: 1.15;
+      margin: 0 0 10px;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      max-width: 760px;
+      margin: 0 0 26px;
+    }
+
+    .studio-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+
+    .industry-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ind-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
       cursor: pointer;
     }
-    .mod-item input[type="checkbox"] {
-      margin-top: 3px;
-      accent-color: var(--accent-mint);
-      width: 16px;
-      height: 16px;
+
+    .ind-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: #c4b5fd;
     }
-    .coa-table {
+
+    .btn-paid-portal {
+      background: linear-gradient(135deg, #7c3aed, #0284c7);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .coa-card {
+      position: relative;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 28px 24px 36px;
+      min-height: 580px;
+      overflow: visible;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 36px rgba(99, 102, 241, 0.14);
+    }
+
+    table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 13.5px;
+      font-size: 0.9rem;
     }
-    .coa-table th {
+
+    th {
       text-align: left;
-      padding: 10px 12px;
-      background-color: var(--bg-panel);
-      color: var(--accent-mint);
-      border-bottom: 1px solid var(--border-teal);
-      font-size: 12px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.08em;
+      color: var(--accent-soft);
+      padding: 12px;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.3);
     }
-    .coa-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border-teal);
-      color: var(--text-body);
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      color: var(--text-muted);
     }
-    .qa-pill {
-      background-color: var(--bg-panel);
-      border-left: 3px solid var(--accent-mint);
-      padding: 9px 12px;
-      border-radius: 6px;
+
+    td.code-col {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    td.name-col {
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    /* 1-Time Company Domain Gate Overlay */
+    .gate-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      border-radius: 20px;
+      background: rgba(6, 8, 22, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px 24px;
+    }
+
+    .gate-overlay.hidden {
+      display: none;
+    }
+
+    .gate-box {
+      max-width: 500px;
+      width: 100%;
+      background: rgba(19, 17, 46, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(139, 92, 246, 0.52);
+      border-radius: 20px;
+      padding: 26px 28px 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 28px rgba(139, 92, 246, 0.18);
+    }
+
+    .gate-box h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+    }
+
+    .gate-box p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin: 0 0 16px;
+    }
+
+    .gate-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .gate-form input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(5, 7, 20, 0.78);
+      border: 1px solid rgba(139, 92, 246, 0.42);
+      color: #ffffff;
+      font-size: 0.9rem;
+    }
+
+    .gate-status {
+      font-size: 0.84rem;
+      color: #fda4af;
       margin-bottom: 8px;
-      font-size: 13px;
+      min-height: 1.2em;
     }
-    .qa-pill strong { color: var(--accent-mint); display: block; font-size: 12px; }
+
+    .gate-divider {
+      margin: 12px 0 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 16px;
+    }
+
+    .advisor-unlock-row {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .advisor-unlock-row input {
+      background: rgba(0, 0, 0, 0.48);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: #ffffff;
+      font-size: 0.82rem;
+      width: 175px;
+    }
+
+    .advisor-unlock-row button {
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #bae6fd;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .advisor-bar {
+      display: none;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(52, 211, 153, 0.3);
+    }
+
+    .advisor-bar.visible {
+      display: flex;
+    }
+
+    .advisor-bar input, .advisor-bar select {
+      background: rgba(8, 10, 24, 0.85);
+      border: 1px solid rgba(139, 92, 246, 0.38);
+      color: #ffffff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .advisor-bar button {
+      background: #10b981;
+      color: #042f2e;
+      border: none;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
   </style>
 </head>
 <body>
+  <div class="space-backdrop"></div>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
 
-  <header class="navbar">
-    <div class="nav-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-badge">UNI</span>
-        <span>Paid Discovery &amp; COA Studio</span>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-dot"></span>
+        <span>COVENANT FINANCE &amp; ADVISORY</span>
       </a>
       <nav class="nav-links">
-        <span class="eyebrow" style="margin: 0;">Internal Advisor Workspace</span>
-        <a href="index.html">Public Hub</a>
+        <a href="diagnostic.html">&larr; Tech Stack Diagnostic</a>
+        <a href="index.html">Cosmic Hub</a>
+        <button type="button" id="mode-indicator" class="mode-btn" onclick="promptAdvisorMode()">
+          1-Time Domain Preview Gate
+        </button>
       </nav>
     </div>
   </header>
 
-  <section class="section">
-    <div class="container">
-      <div class="studio-grid">
+  <main class="container">
+    <span class="kicker">Paid Discovery &amp; Ledger Architecture</span>
+    <h1>Chart of Accounts (COA) Studio</h1>
+    <p class="lead">
+      Verify your company domain below to unlock your complimentary 1-time preview of our audit-ready Chart of Accounts architecture, or transition directly into our <strong>Google Sites Paid Services Portal</strong>.
+    </p>
 
-        <!-- Left Sidebar: Client Profile & Diagnostic Modifiers -->
-        <div class="card">
-          <div class="card-tag">1. Client &amp; Ledger Profile</div>
-          <div class="field-group">
-            <label for="clientName">Client / Business Name</label>
-            <input type="text" id="clientName" placeholder="Loaded from diagnostic..." />
-          </div>
-          <div class="field-group">
-            <label for="clientEmail">Client Email</label>
-            <input type="email" id="clientEmail" placeholder="client@domain.com" />
-          </div>
-          <div class="field-group">
-            <label for="platformSelect">Recommended General Ledger</label>
-            <select id="platformSelect" onchange="renderCOA()">
-              <option value="Xero">Xero</option>
-              <option value="Zoho Books">Zoho Books</option>
-              <option value="QuickBooks Online">QuickBooks Online</option>
-              <option value="FreshBooks">FreshBooks</option>
-              <option value="Wave Accounting">Wave Accounting</option>
-            </select>
-          </div>
-
-          <div class="card-tag" style="margin-top: 20px;">2. Diagnostic Modifiers</div>
-
-          <label class="mod-item">
-            <input type="checkbox" id="modClasses" checked onchange="renderCOA()" />
-            <div>
-              <strong style="color: #fff; font-size: 13.5px;">Multi-Division Class Tracking</strong>
-              <div style="font-size: 12px; color: var(--text-muted);">Segments P&amp;L across operating divisions or entities</div>
-            </div>
-          </label>
-
-          <label class="mod-item">
-            <input type="checkbox" id="modPaymentRails" checked onchange="renderCOA()" />
-            <div>
-              <strong style="color: #fff; font-size: 13.5px;">Payment Rails &amp; Clearing</strong>
-              <div style="font-size: 12px; color: var(--text-muted);">Adds Stripe / Square / Merchant Undeposited Clearing</div>
-            </div>
-          </label>
-
-          <label class="mod-item">
-            <input type="checkbox" id="modReserve" onchange="renderCOA()" />
-            <div>
-              <strong style="color: #fff; font-size: 13.5px;">Tax &amp; Reserve Sub-Accounts</strong>
-              <div style="font-size: 12px; color: var(--text-muted);">Adds Operating Reserve &amp; Estimated Tax Set-Aside</div>
-            </div>
-          </label>
-
-          <label class="mod-item">
-            <input type="checkbox" id="modPayroll" onchange="renderCOA()" />
-            <div>
-              <strong style="color: #fff; font-size: 13.5px;">Remote Team &amp; Contractor Split</strong>
-              <div style="font-size: 12px; color: var(--text-muted);">Separates W-2 Payroll from 1099 / International Contractors</div>
-            </div>
-          </label>
-
-          <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="copyScopeSummary()">
-            Copy Discovery Scope &amp; COA
-          </button>
-          <div id="copyStatus" style="font-size: 12px; color: var(--accent-mint); margin-top: 8px; text-align: center;"></div>
-        </div>
-
-        <!-- Right Panel: Pre-Filled Diagnostic Answers & Generated COA -->
-        <div>
-          <div class="card" style="margin-bottom: 22px;">
-            <div class="card-tag">Submitted Diagnostic Responses</div>
-            <div id="responsesContainer">
-              <p style="font-size: 13.5px; color: var(--text-muted);">
-                Open this page via your advisor notification email link to auto-load client responses, or configure modifiers on the left.
-              </p>
-            </div>
-          </div>
-
-          <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-              <div>
-                <div class="card-tag">Custom Chart of Accounts Blueprint</div>
-                <h3 id="coaHeading" style="margin-bottom: 0;">Recommended Structure</h3>
-              </div>
-              <span class="eyebrow" style="margin: 0;">100% Discovery Credit Eligible</span>
-            </div>
-
-            <table class="coa-table" id="coaTable">
-              <thead>
-                <tr>
-                  <th style="width: 90px;">Code</th>
-                  <th>Account Name</th>
-                  <th style="width: 160px;">Account Type</th>
-                  <th>Scope Purpose</th>
-                </tr>
-              </thead>
-              <tbody id="coaBody"></tbody>
-            </table>
-          </div>
-        </div>
-
+    <div class="studio-toolbar">
+      <div class="industry-group">
+        <button type="button" class="ind-btn active" onclick="loadTemplate('service', this)">Service &amp; Consulting COA</button>
+        <button type="button" class="ind-btn" onclick="loadTemplate('inventory', this)">Product &amp; Inventory / COGS COA</button>
       </div>
+      <a href="https://sites.google.com/view/universalhands-portal" target="_blank" rel="noopener" class="btn-paid-portal">
+        Book Paid Discovery / Continue to Paid Services &#8599;
+      </a>
     </div>
-  </section>
+
+    <section class="coa-card">
+      <!-- 1-Time Company Domain Gate (Connected to Apps Script doPost) -->
+      <div id="preview-gate" class="gate-overlay">
+        <div class="gate-box">
+          <span class="kicker">1-Time Company Domain Verification</span>
+          <h2>Unlock Your Complimentary COA Preview</h2>
+          <p>
+            Enter your name and company domain email (free webmail like Gmail or Yahoo is restricted) to unlock your one-time Studio session.
+          </p>
+
+          <form class="gate-form" onsubmit="verifyDomainAccess(event)">
+            <input type="text" id="prospect-name" placeholder="Your Name / Business Name" required />
+            <input type="email" id="prospect-email" placeholder="you@yourcompany.com" required />
+            <button type="submit" id="unlock-btn" class="btn-paid-portal" style="justify-content:center;">
+              Verify Domain &amp; Unlock 1-Time Preview
+            </button>
+          </form>
+
+          <div id="gate-status" class="gate-status"></div>
+
+          <div class="gate-divider">
+            <a href="https://sites.google.com/view/universalhands-portal" target="_blank" rel="noopener" class="btn-paid-portal">
+              Book Paid Discovery / Continue to Paid Services &#8599;
+            </a>
+
+            <div class="advisor-unlock-row">
+              <input type="password" id="advisor-pin" placeholder="Advisor Key" />
+              <button type="button" onclick="unlockAdvisor()">Advisor Bypass</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Account #</th>
+            <th>Account Name</th>
+            <th>Category</th>
+            <th>Operational Purpose</th>
+          </tr>
+        </thead>
+        <tbody id="coa-tbody"></tbody>
+      </table>
+
+      <!-- Full Advisor Mode Bar -->
+      <div id="advisor-bar" class="advisor-bar">
+        <input type="text" id="new-code" placeholder="Code (e.g. 5150)" />
+        <input type="text" id="new-name" placeholder="Account Name" />
+        <select id="new-cat">
+          <option value="Asset">Asset</option>
+          <option value="Liability">Liability</option>
+          <option value="Equity">Equity</option>
+          <option value="Revenue">Revenue</option>
+          <option value="COGS">COGS</option>
+          <option value="Expense">Expense</option>
+        </select>
+        <input type="text" id="new-desc" placeholder="Operational Purpose" />
+        <button type="button" onclick="addCoaRow()">+ Add Line</button>
+        <button type="button" onclick="exportCoaCsv()" style="background:#38bdf8; color:#082f49;">Export CSV</button>
+        <button type="button" onclick="lockGate()" style="background:#475569; color:#f8fafc;">Lock Gate</button>
+      </div>
+    </section>
+  </main>
 
   <script>
-    const baseAccounts = [
-      { code: "1000", name: "Primary Operating Checking", type: "Bank / Asset", note: "Core daily inflows & outflows" },
-      { code: "1200", name: "Accounts Receivable (A/R)", type: "Asset", note: "Open client invoices & retainers" },
-      { code: "2000", name: "Accounts Payable (A/P)", type: "Liability", note: "Unpaid vendor & software bills" },
-      { code: "3000", name: "Owner Equity & Distributions", type: "Equity", note: "Capital contributions & owner draws" },
-      { code: "4000", name: "Core Service & Advisory Revenue", type: "Income", note: "Primary operating revenue" },
-      { code: "6100", name: "Cloud Software & Subscriptions", type: "Expense", note: "SaaS, hosting & tech stack tools" },
-      { code: "6200", name: "Professional & Legal Fees", type: "Expense", note: "Accounting, compliance & legal" }
-    ];
+    /* Live Cosmic Starfield & Galaxies Background */
+    (function () {
+      const canvas = document.getElementById('space-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    function loadFromQueryParams() {
-      const params = new URLSearchParams(window.location.search);
-      const client = params.get("client") || "";
-      const email = params.get("email") || "";
-      const platform = params.get("platform") || "";
-      const rawData = params.get("data") || "";
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
 
-      if (client) document.getElementById("clientName").value = client;
-      if (email) document.getElementById("clientEmail").value = email;
+      const stars = Array.from({ length: 240 }, () => ({
+        x: (Math.random() - 0.5) * 2.4,
+        y: (Math.random() - 0.5) * 2.4,
+        z: Math.random() * 1.0 + 0.05,
+        size: Math.random() * 1.6 + 0.4,
+        tint: Math.random() > 0.75 ? '#a5b4fc' : Math.random() > 0.85 ? '#f9a8d4' : '#ffffff'
+      }));
 
-      if (platform) {
-        const select = document.getElementById("platformSelect");
-        for (let opt of select.options) {
-          if (opt.value.toLowerCase() === platform.toLowerCase()) {
-            select.value = opt.value;
-            break;
+      const galaxies = [
+        { bx: -0.78, by: -0.35, z: 0.35, rot: 0.45, scale: 1.0, coreColor: 'rgba(196, 181, 253, 0.55)', armColor: 'rgba(99, 102, 241, 0.22)' },
+        { bx: 0.82, by: -0.28, z: 0.72, rot: -0.62, scale: 0.85, coreColor: 'rgba(244, 114, 182, 0.48)', armColor: 'rgba(139, 92, 246, 0.2)' },
+        { bx: 0.72, by: 0.48, z: 0.52, rot: 0.28, scale: 0.95, coreColor: 'rgba(147, 197, 253, 0.5)', armColor: 'rgba(79, 70, 229, 0.2)' },
+        { bx: -0.74, by: 0.52, z: 0.62, rot: -0.35, scale: 0.9, coreColor: 'rgba(165, 180, 252, 0.48)', armColor: 'rgba(99, 102, 241, 0.2)' }
+      ];
+
+      const shootingStars = [];
+      let nextShootingStarTime = 1.4;
+      let time = 0;
+      let last = performance.now();
+
+      function draw(now) {
+        const dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        time += dt;
+
+        ctx.clearRect(0, 0, width, height);
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+        const focal = Math.min(width, height) * 0.75;
+
+        for (let i = 0; i < galaxies.length; i++) {
+          const g = galaxies[i];
+          g.z -= dt * 0.022;
+          if (g.z <= 0.08) g.z = 1.0;
+          const perspective = 1 / g.z;
+          const sx = cx + g.bx * focal * 0.55 * perspective;
+          const sy = cy + g.by * focal * 0.55 * perspective;
+          const r = 22 * g.scale * perspective;
+          const fade = Math.min(1, (1 - g.z) * 2.5) * Math.min(1, g.z * 4);
+
+          if (r > 2 && fade > 0.02) {
+            ctx.save();
+            ctx.translate(sx, sy);
+            ctx.rotate(g.rot + time * 0.04 * (i % 2 === 0 ? 1 : -1));
+            ctx.globalAlpha = fade * 0.75;
+            ctx.scale(1, 0.42);
+
+            const discGrad = ctx.createRadialGradient(0, 0, r * 0.05, 0, 0, r * 1.6);
+            discGrad.addColorStop(0, g.coreColor);
+            discGrad.addColorStop(0.45, g.armColor);
+            discGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = discGrad;
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 1.6, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = g.coreColor;
+            ctx.lineWidth = Math.max(0.8, r * 0.06);
+            for (let arm = 0; arm < 2; arm++) {
+              ctx.beginPath();
+              for (let a = 0; a < Math.PI * 2.2; a += 0.25) {
+                const armR = (a / (Math.PI * 2.2)) * r * 1.35;
+                const theta = a + arm * Math.PI;
+                const ax = Math.cos(theta) * armR;
+                const ay = Math.sin(theta) * armR;
+                if (a === 0) ctx.moveTo(ax, ay);
+                else ctx.lineTo(ax, ay);
+              }
+              ctx.stroke();
+            }
+            ctx.restore();
           }
         }
-      }
 
-      if (rawData) {
-        try {
-          const parsed = JSON.parse(rawData);
-          const container = document.getElementById("responsesContainer");
-          const entries = Object.entries(parsed).filter(([k, v]) => !/timestamp|email/i.test(k) && v);
-
-          if (entries.length > 0) {
-            container.innerHTML = entries.map(([q, a]) => `
-              <div class="qa-pill">
-                <strong>${escapeHtml(q)}</strong>
-                <span>${escapeHtml(a)}</span>
-              </div>
-            `).join("");
-
-            const joined = entries.map(([, a]) => String(a).toLowerCase()).join(" ");
-            if (/stripe|square|shopify|ecommerce|pos|card/.test(joined)) {
-              document.getElementById("modPaymentRails").checked = true;
-            }
-            if (/team|payroll|contractor|5–20|20\+/.test(joined)) {
-              document.getElementById("modPayroll").checked = true;
-            }
-            if (/division|entity|multi|class|branch/.test(joined)) {
-              document.getElementById("modClasses").checked = true;
-            }
+        const warpSpeed = 0.12;
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const prevZ = s.z;
+          s.z -= dt * warpSpeed;
+          if (s.z <= 0.03) {
+            s.x = (Math.random() - 0.5) * 2.4;
+            s.y = (Math.random() - 0.5) * 2.4;
+            s.z = 1.0;
+            continue;
           }
-        } catch (err) {
-          console.warn("Could not parse diagnostic data:", err);
+
+          const sx = cx + (s.x / s.z) * focal;
+          const sy = cy + (s.y / s.z) * focal;
+
+          if (sx < -40 || sx > width + 40 || sy < -40 || sy > height + 40) {
+            s.x = (Math.random() - 0.5) * 2.4;
+            s.y = (Math.random() - 0.5) * 2.4;
+            s.z = 1.0;
+            continue;
+          }
+
+          const px = cx + (s.x / prevZ) * focal;
+          const py = cy + (s.y / prevZ) * focal;
+          const depthFactor = 1 - s.z;
+          const alpha = Math.min(0.95, depthFactor * 1.15);
+          const radius = Math.max(0.4, s.size * (0.35 + depthFactor * 1.35));
+
+          ctx.globalAlpha = alpha;
+          ctx.strokeStyle = s.tint;
+          ctx.fillStyle = s.tint;
+
+          if (depthFactor > 0.45 && dt > 0) {
+            ctx.lineWidth = radius * 0.9;
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(sx, sy);
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(sx, sy, radius * 0.7, 0, Math.PI * 2);
+          ctx.fill();
         }
+        ctx.globalAlpha = 1;
+
+        if (dt > 0 && time >= nextShootingStarTime) {
+          nextShootingStarTime = time + 2.8 + Math.random() * 4.2;
+          const fromLeft = Math.random() > 0.5;
+          const startX = fromLeft ? Math.random() * width * 0.35 : width * (0.65 + Math.random() * 0.35);
+          const startY = Math.random() * height * 0.45;
+          const angle = fromLeft ? (0.35 + Math.random() * 0.45) : (Math.PI - 0.35 - Math.random() * 0.45);
+          const speed = 620 + Math.random() * 420;
+          shootingStars.push({
+            x: startX,
+            y: startY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 0,
+            maxLife: 0.65 + Math.random() * 0.35,
+            length: 85 + Math.random() * 75
+          });
+        }
+
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          st.life += dt;
+          st.x += st.vx * dt;
+          st.y += st.vy * dt;
+          if (st.life >= st.maxLife) {
+            shootingStars.splice(i, 1);
+            continue;
+          }
+          const progress = st.life / st.maxLife;
+          const fade = Math.sin(progress * Math.PI);
+          const mag = Math.hypot(st.vx, st.vy);
+          const tailX = st.x - (st.vx / mag) * st.length;
+          const tailY = st.y - (st.vy / mag) * st.length;
+
+          const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${(0.95 * fade).toFixed(3)})`);
+          grad.addColorStop(0.35, `rgba(165, 180, 252, ${(0.55 * fade).toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(99, 102, 241, 0)');
+
+          ctx.save();
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(tailX, tailY);
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(255, 255, 255, ${fade.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(draw);
       }
-      renderCOA();
+
+      requestAnimationFrame(draw);
+    })();
+
+    /* COA Studio & Domain Verification Logic */
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzj9BHl-up6kxmz-a51mMFtLseWpnITlLhhm-baYRsg-907x2jhP_ZA3p09eoMpY9N-/exec";
+    const ADVISOR_KEY = "UH-ADVISOR-2026";
+    const PAID_PORTAL_URL = "https://sites.google.com/view/universalhands-portal";
+
+    const TEMPLATES = {
+      service: [
+        { code: "1010", name: "Operating Checking", cat: "Asset", desc: "Primary business cash inflows & vendor disbursements" },
+        { code: "1050", name: "Merchant Clearing (Stripe / Square)", cat: "Asset", desc: "Isolates gross customer payments before net bank payout" },
+        { code: "1200", name: "Accounts Receivable (A/R)", cat: "Asset", desc: "Unpaid client retainers & milestone invoices" },
+        { code: "2100", name: "Client Retainer Deposits", cat: "Liability", desc: "Unearned advance payments held prior to delivery" },
+        { code: "4010", name: "Advisory & Consulting Revenue", cat: "Revenue", desc: "Core service fees & diagnostic engagements" },
+        { code: "5020", name: "Subcontractor & 1099 Labor", cat: "COGS", desc: "Direct project fulfillment & specialist contractor payouts" },
+        { code: "6100", name: "Cloud Tech Stack & SaaS", cat: "Expense", desc: "Accounting, CRM, and automation subscriptions" }
+      ],
+      inventory: [
+        { code: "1010", name: "Operating Checking", cat: "Asset", desc: "Primary commercial operating account" },
+        { code: "1050", name: "Payment Gateway Clearing", cat: "Asset", desc: "Reconciles Shopify/POS sales against net deposits" },
+        { code: "1310", name: "Finished Goods Inventory", cat: "Asset", desc: "Landed cost of sellable stock on hand" },
+        { code: "2010", name: "Accounts Payable (A/P)", cat: "Liability", desc: "Open supplier & manufacturer bills" },
+        { code: "4050", name: "Product Sales — Direct & Wholesale", cat: "Revenue", desc: "Gross merchandise revenue before returns" },
+        { code: "5010", name: "Cost of Goods Sold (COGS)", cat: "COGS", desc: "Direct unit cost, freight-in, and packaging" },
+        { code: "6240", name: "Fulfillment & Merchant Fees", cat: "Expense", desc: "3PL warehousing, shipping, and payment processing" }
+      ]
+    };
+
+    let currentRows = [...TEMPLATES.service];
+    let isAdvisor = false;
+
+    function renderTable() {
+      const tbody = document.getElementById("coa-tbody");
+      tbody.innerHTML = currentRows
+        .map(
+          (r) => `
+          <tr>
+            <td class="code-col">${r.code}</td>
+            <td class="name-col">${r.name}</td>
+            <td>${r.cat}</td>
+            <td>${r.desc}</td>
+          </tr>`
+        )
+        .join("");
     }
 
-    function renderCOA() {
-      const platform = document.getElementById("platformSelect").value;
-      document.getElementById("coaHeading").textContent = `${platform} — Chart of Accounts Blueprint`;
-
-      const accounts = [...baseAccounts];
-
-      if (document.getElementById("modPaymentRails").checked) {
-        accounts.push(
-          { code: "1050", name: "Merchant Clearing (Stripe / Square)", type: "Bank / Clearing", note: "Bridges gross sales to net bank deposits" },
-          { code: "6350", name: "Merchant Processing Fees", type: "Expense", note: "Tracks payment gateway transaction fees" }
-        );
-      }
-      if (document.getElementById("modReserve").checked) {
-        accounts.push(
-          { code: "1020", name: "Tax & Operating Reserve Savings", type: "Bank / Asset", note: "Dedicated tax & runway set-aside" }
-        );
-      }
-      if (document.getElementById("modPayroll").checked) {
-        accounts.push(
-          { code: "6400", name: "Remote Contractors & Virtual Staff", type: "Expense", note: "1099 & international remote talent" },
-          { code: "6450", name: "Payroll Wages & Employer Taxes", type: "Expense", note: "W-2 compensation & payroll liabilities" }
-        );
-      }
-      if (document.getElementById("modClasses").checked) {
-        accounts.push(
-          { code: "CLASS", name: "Division / Entity Class Dimension", type: "Tag / Class", note: "Tracks independent P&L per business pillar" }
-        );
-      }
-
-      accounts.sort((a, b) => a.code.localeCompare(b.code));
-
-      document.getElementById("coaBody").innerHTML = accounts.map(acc => `
-        <tr>
-          <td style="font-weight: 700; color: var(--accent-mint);">${acc.code}</td>
-          <td style="font-weight: 600; color: #fff;">${acc.name}</td>
-          <td>${acc.type}</td>
-          <td>${acc.note}</td>
-        </tr>
-      `).join("");
+    function loadTemplate(key, btn) {
+      currentRows = [...TEMPLATES[key]];
+      document.querySelectorAll(".ind-btn").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderTable();
     }
 
-    function copyScopeSummary() {
-      const client = document.getElementById("clientName").value || "Client";
-      const platform = document.getElementById("platformSelect").value;
-      const rows = Array.from(document.querySelectorAll("#coaBody tr"))
-        .map(tr => Array.from(tr.children).map(td => td.textContent.trim()).join(" | "))
+    async function verifyDomainAccess(e) {
+      e.preventDefault();
+      const name = document.getElementById("prospect-name").value.trim();
+      const email = document.getElementById("prospect-email").value.trim();
+      const statusEl = document.getElementById("gate-status");
+      const btn = document.getElementById("unlock-btn");
+
+      statusEl.style.color = "#bae6fd";
+      statusEl.textContent = "Verifying business domain with Covenant Finance...";
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ name, email })
+        });
+        const data = await res.json();
+
+        if (data.allowed) {
+          document.getElementById("preview-gate").classList.add("hidden");
+          const badge = document.getElementById("mode-indicator");
+          badge.textContent = "1-Time Preview Active";
+        } else {
+          statusEl.style.color = "#fda4af";
+          statusEl.textContent = data.reason || "Access restricted. Please continue to our Paid Services Portal.";
+        }
+      } catch (err) {
+        statusEl.style.color = "#fda4af";
+        statusEl.textContent = "Unable to verify right now. Please try again or continue to Paid Services.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function enableAdvisorMode() {
+      isAdvisor = true;
+      localStorage.setItem("uh_advisor_unlocked", "true");
+      document.getElementById("preview-gate").classList.add("hidden");
+      document.getElementById("advisor-bar").classList.add("visible");
+      const badge = document.getElementById("mode-indicator");
+      badge.textContent = "Full Advisor Mode Active";
+      badge.classList.add("advisor-active");
+    }
+
+    function lockGate() {
+      isAdvisor = false;
+      localStorage.removeItem("uh_advisor_unlocked");
+      document.getElementById("preview-gate").classList.remove("hidden");
+      document.getElementById("advisor-bar").classList.remove("visible");
+      const badge = document.getElementById("mode-indicator");
+      badge.textContent = "1-Time Domain Preview Gate";
+      badge.classList.remove("advisor-active");
+    }
+
+    function unlockAdvisor() {
+      const pin = document.getElementById("advisor-pin").value.trim();
+      if (pin === ADVISOR_KEY || pin === "74716") {
+        enableAdvisorMode();
+      } else {
+        document.getElementById("gate-status").textContent = "Invalid Advisor Key.";
+      }
+    }
+
+    function promptAdvisorMode() {
+      if (isAdvisor) return;
+      const pin = prompt("Enter Advisor Key:");
+      if (pin === ADVISOR_KEY || pin === "74716") enableAdvisorMode();
+    }
+
+    function addCoaRow() {
+      const code = document.getElementById("new-code").value.trim();
+      const name = document.getElementById("new-name").value.trim();
+      const cat = document.getElementById("new-cat").value;
+      const desc = document.getElementById("new-desc").value.trim();
+      if (!code || !name) return;
+      currentRows.push({ code, name, cat, desc });
+      renderTable();
+      document.getElementById("new-code").value = "";
+      document.getElementById("new-name").value = "";
+      document.getElementById("new-desc").value = "";
+    }
+
+    function exportCoaCsv() {
+      const csv = ["Account Code,Account Name,Category,Operational Purpose"]
+        .concat(currentRows.map((r) => `"${r.code}","${r.name}","${r.cat}","${r.desc}"`))
         .join("\n");
-
-      const text = `PAID DISCOVERY & COA SCOPE — ${client}\nTarget Platform: ${platform}\n\n${rows}`;
-      navigator.clipboard.writeText(text).then(() => {
-        document.getElementById("copyStatus").textContent = "Copied Chart of Accounts & Scope to clipboard!";
-        setTimeout(() => { document.getElementById("copyStatus").textContent = ""; }, 3000);
-      });
+      const blob = new Blob([csv], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Covenant_Finance_COA.csv";
+      a.click();
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    window.addEventListener("DOMContentLoaded", loadFromQueryParams);
+    (function initStudio() {
+      renderTable();
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("advisorKey") === ADVISOR_KEY || localStorage.getItem("uh_advisor_unlocked") === "true") {
+        enableAdvisorMode();
+      }
+    })();
   </script>
 </body>
 </html>

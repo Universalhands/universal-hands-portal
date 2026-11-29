@@ -3,141 +3,1388 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Universal Hands, LLC | Work, Play, Prosper</title>
-  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" /> 
-  <link rel="stylesheet" href="css/styles.css" />
+  <title>UNI — Interactive Cosmic Hub | Universal Hands, LLC</title>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #000000;
+      --accent-blue: #6b7cff;
+      --accent-violet: #b66dff;
+      --accent-plasma: #ff4d79;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #000000;
+      font-family: 'Inter', sans-serif;
+      color: #f4f5ff;
+    }
+
+    .space-backdrop {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(88, 92, 230, 0.11) 0%, rgba(28, 22, 68, 0.04) 36%, #000000 72%),
+        #000000;
+      z-index: 0;
+    }
+
+    #cosmic-stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+    }
+
+    #hud-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 30;
+      opacity: 0;
+      transform: translate(-50%, -120%) scale(0.95);
+      transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 14, 32, 0.86);
+      border: 1px solid rgba(146, 158, 255, 0.42);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72), 0 0 22px rgba(107, 124, 255, 0.3);
+    }
+
+    #hud-tooltip.visible {
+      opacity: 1;
+      transform: translate(-50%, -130%) scale(1);
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.85; }
+      70% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 1px solid currentColor;
+      animation: pulseRing 2.2s infinite ease-out;
+    }
+  </style>
 </head>
 <body>
+  <div class="space-backdrop"></div>
+  <canvas id="cosmic-stage" aria-label="Interactive UNI Cosmic Navigation Graphic"></canvas>
 
-  <!-- Top Navigation -->
-  <header class="navbar">
-    <div class="nav-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-badge">UNI</span>
-        <span>Universal Hands, LLC</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#pillars">Two Pillars</a>
-        <a href="#covenant-finance">Covenant Finance</a>
-        <a href="diagnostic.html">Tech Stack Diagnostic</a>
-        <a href="https://sites.google.com/view/YOUR-CALL-CENTER-URL" target="_blank" rel="noopener">Call Center Portal ↗</a>
-        <a href="diagnostic.html" class="btn btn-primary">Free Diagnostic</a>
-      </nav>
+  <header class="fixed top-0 left-0 right-0 z-20 flex items-center justify-between px-5 py-4 sm:px-8 pointer-events-none">
+    <div class="flex items-center gap-3 pointer-events-auto">
+      <div class="relative w-2.5 h-2.5 rounded-full bg-indigo-400 text-indigo-400 pulse-ring"></div>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3 pointer-events-auto">
+      <button
+        id="be-still-btn"
+        class="px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-indigo-500/25 border border-indigo-400/50 text-white hover:bg-indigo-500/35 transition flex items-center gap-2"
+        aria-label="Toggle Motion"
+      >
+        <span id="be-still-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="be-still-label">IN MOTION</span>
+      </button>
+
+      <button
+        id="toggle-hints-btn"
+        class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-indigo-100/90 transition flex items-center justify-center"
+        aria-label="Toggle Hotspots"
+      >
+        <span class="w-2 h-2 rounded-full bg-pink-400"></span>
+      </button>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <span class="eyebrow">Universal Hands, LLC &bull; Bringing Convenience to You Since 2004</span>
-      <h1>Work, Play, Prosper</h1>
-      <p>
-        Work from anywhere, live without boundaries, and build multi-entity wealth while enjoying the journey. One unified holding ecosystem connecting remote operational infrastructure and financial advisory.
-      </p>
-      <div class="hero-actions">
-        <a href="diagnostic.html" class="btn btn-primary">Take the 2-Minute Tech Stack Diagnostic</a>
-        <a href="#pillars" class="btn btn-outline">Explore Our Two Divisions</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Two Pillars Section -->
-  <section id="pillars" class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2>The Universal Hands Ecosystem</h2>
-        <p>Two specialized operating divisions engineered to feed into one another—from daily remote operations to long-term wealth architecture.</p>
-      </div>
-
-      <div class="grid-2">
-        <!-- Pillar 1 -->
-        <div class="card">
-          <div class="card-tag">Pillar 01 &bull; Remote Infrastructure</div>
-          <h3>Remote Work &amp; Virtual Operations</h3>
-          <p>Operational backbone and virtual call center coverage built for distributed teams and location-independent business owners.</p>
-          <ul>
-            <li>Virtual Call Center &amp; Live Client Support</li>
-            <li>Remote Talent &amp; Executive Placement</li>
-            <li>Lean Digital Workflow &amp; Ops Architecture</li>
-          </ul>
-          <a href="https://sites.google.com/view/YOUR-CALL-CENTER-URL" target="_blank" rel="noopener" class="btn btn-outline" style="width: 100%;">
-            Access Call Center Portal ↗
-          </a>
-        </div>
-
-        <!-- Pillar 2 -->
-        <div class="card">
-          <div class="card-tag">Pillar 02 &bull; Financial &amp; Ledger Engine</div>
-          <h3>Covenant Finance &amp; Advisory</h3>
-          <p>Multi-entity bookkeeping architecture, division Class P&amp;L setup, and cloud accounting implementation.</p>
-          <ul>
-            <li>Multi-Entity &amp; Division Class Accounting</li>
-            <li>Custom Chart of Accounts &amp; Cleanup</li>
-            <li>Platform-Agnostic Software Selection</li>
-          </ul>
-          <a href="diagnostic.html" class="btn btn-primary" style="width: 100%;">
-            Launch Free Tech Stack Diagnostic
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Intuit-Compliant Covenant Finance Section -->
-  <section id="covenant-finance" class="section" style="padding-top: 10px;">
-    <div class="container">
-      <div class="section-header">
-        <h2>Covenant Finance &amp; Advisory</h2>
-        <p>Structured ledger consulting tailored to your business model—keeping certified QuickBooks Online advisory cleanly separated from independent multi-platform consulting.</p>
-      </div>
-
-      <div class="grid-2">
-        <!-- Isolated QuickBooks ProAdvisor Block -->
-        <div class="card card-qb">
-          <span class="pill-qb">Certified QuickBooks ProAdvisor</span>
-          <h3>QuickBooks Online Setup, Cleanup &amp; Advisory</h3>
-          <p>Dedicated QuickBooks Online consulting for growing businesses requiring accurate historical catch-up, multi-division Class tracking, and clean Chart of Accounts structure.</p>
-          <ul>
-            <li>QuickBooks Online New File &amp; Chart of Accounts Setup</li>
-            <li>Multi-Division Class &amp; Location P&amp;L Segmentation</li>
-            <li>Historical Reconciliation &amp; Opening Balance Verification</li>
-          </ul>
-        </div>
-
-        <!-- Separate Platform-Agnostic Advisory Block -->
-        <div class="card card-agnostic">
-          <div class="card-tag">Independent Workflow Architecture</div>
-          <h3>Platform-Agnostic Cloud Accounting Selection</h3>
-          <p>Through our independent Tech Stack Diagnostic, we evaluate your workflow, team size, and transaction volume to implement the right general ledger for your operations.</p>
-          <ul>
-            <li>Unbiased General Ledger &amp; Workflow Fit Evaluation</li>
-            <li>Implementation Across Xero, Zoho Books, FreshBooks &amp; Wave</li>
-            <li>Paid Discovery Session (100% Credited Toward Setup)</li>
-          </ul>
-          <a href="diagnostic.html" class="btn btn-primary" style="width: 100%;">
-            Launch Free Tech Stack Diagnostic
-          </a>
-        </div>
-      </div>
-
-      <div class="disclaimer">
-        <strong>Trademark Notice:</strong> Intuit, QuickBooks, and QuickBooks ProAdvisor are registered trademarks of Intuit Inc., used with permission under the QuickBooks ProAdvisor Program. All other software names are trademarks of their respective owners and are supported independently by Covenant Finance &amp; Advisory.
-      </div>
-    </div>
-  </section>
-
-  <!-- Unified Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-quote">
-        &ldquo;The most important thing in communication is to hear what isn&rsquo;t being said.&rdquo; &ndash; Peter Drucker
-      </div>
-      <div class="footer-meta">
-        <span><strong>Universal Hands, LLC</strong> &bull; &ldquo;Bringing convenience to you since 2004&rdquo;</span>
-        <span>universalhands.com</span>
-      </div>
+  <footer class="fixed bottom-4 left-1/2 -translate-x-1/2 z-20 w-[94%] max-w-2xl pointer-events-none">
+    <div class="pointer-events-auto mx-auto px-3 py-2 rounded-2xl bg-[#090c1e]/75 backdrop-blur-xl border border-indigo-400/20 shadow-2xl flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+      <button data-nav-target="electron2" class="nav-pill px-4 py-1.5 rounded-xl text-xs font-medium text-indigo-100/90 hover:text-white hover:bg-indigo-500/25 border border-transparent hover:border-indigo-400/30 transition">
+        About Us
+      </button>
+      <button data-nav-target="electron1" class="nav-pill px-4 py-1.5 rounded-xl text-xs font-medium text-indigo-100/90 hover:text-white hover:bg-indigo-500/25 border border-transparent hover:border-indigo-400/30 transition">
+        Virtual Call Center
+      </button>
+      <button data-nav-target="electron3" class="nav-pill px-4 py-1.5 rounded-xl text-xs font-medium text-indigo-100/90 hover:text-white hover:bg-indigo-500/25 border border-transparent hover:border-indigo-400/30 transition">
+        Covenant Finance
+      </button>
     </div>
   </footer>
 
+  <div id="hud-tooltip" class="px-4 py-2 rounded-xl text-center">
+    <div id="tooltip-title" class="font-display text-sm font-bold text-white">About Us</div>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('cosmic-stage');
+      const ctx = canvas.getContext('2d');
+
+      const tooltip = document.getElementById('hud-tooltip');
+      const tooltipTitle = document.getElementById('tooltip-title');
+      const toggleHintsBtn = document.getElementById('toggle-hints-btn');
+      const beStillBtn = document.getElementById('be-still-btn');
+      const beStillDot = document.getElementById('be-still-dot');
+      const beStillLabel = document.getElementById('be-still-label');
+
+      const SECTIONS = {
+        electron2: {
+          id: 'electron2',
+          title: 'About Us',
+          url: 'about.html'
+        },
+        electron1: {
+          id: 'electron1',
+          title: 'Virtual Call Center',
+          url: 'call-center.html'
+        },
+        electron3: {
+          id: 'electron3',
+          title: 'Covenant Finance',
+          url: 'diagnostic.html'
+        }
+      };
+
+      const grainCanvas = document.createElement('canvas');
+      grainCanvas.width = 96;
+      grainCanvas.height = 96;
+      const gCtx = grainCanvas.getContext('2d');
+      for (let i = 0; i < 650; i++) {
+        const gx = Math.random() * 96;
+        const gy = Math.random() * 96;
+        const alpha = Math.random() * 0.45;
+        gCtx.fillStyle = Math.random() > 0.35 ? `rgba(180, 195, 255, ${alpha})` : `rgba(255, 255, 255, ${alpha})`;
+        gCtx.fillRect(gx, gy, 1.2, 1.2);
+      }
+      const grainPattern = ctx.createPattern(grainCanvas, 'repeat');
+
+      const STAR_COUNT = 260;
+      const stars = Array.from({ length: STAR_COUNT }, () => ({
+        x: (Math.random() - 0.5) * 2.4,
+        y: (Math.random() - 0.5) * 2.4,
+        z: Math.random() * 1.0 + 0.05,
+        size: Math.random() * 1.6 + 0.4,
+        tint: Math.random() > 0.75 ? '#a5b4fc' : Math.random() > 0.85 ? '#f9a8d4' : '#ffffff'
+      }));
+
+      const galaxies = [
+        { bx: -0.78, by: -0.48, z: 0.35, rot: 0.45, scale: 1.0, coreColor: 'rgba(196, 181, 253, 0.55)', armColor: 'rgba(99, 102, 241, 0.22)' },
+        { bx: 0.82, by: -0.42, z: 0.72, rot: -0.62, scale: 0.85, coreColor: 'rgba(244, 114, 182, 0.48)', armColor: 'rgba(139, 92, 246, 0.2)' },
+        { bx: 0.68, by: 0.58, z: 0.52, rot: 0.28, scale: 0.95, coreColor: 'rgba(147, 197, 253, 0.5)', armColor: 'rgba(79, 70, 229, 0.2)' }
+      ];
+
+      const shootingStars = [];
+      let nextShootingStarTime = 1.2;
+      let hitRegions = [];
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let time = 0;
+
+      // Nothing happens until the screen is clicked on
+      let hasActivated = false;
+      let burstElapsed = 0;
+      let burstCompleted = false;
+      const BURST_DURATION = 5.4;
+
+      // Orbiting Objects Rotation State (0.8x rotation speed once activated)
+      let electronTime = 0;
+      const ORBIT_RATE_SCALE = 0.8;
+
+      let planetTime = 0;
+      let lastTimestamp = performance.now();
+      let speedMultiplier = 1.0;
+      let isBeStill = true;
+      let showHotspots = false;
+      let hoveredNodeId = null;
+      const pointer = { x: -9999, y: -9999, active: false };
+
+      const zoomTransition = {
+        active: false,
+        direction: 0,
+        progress: 0,
+        duration: 0.62,
+        targetId: null,
+        targetX: 0,
+        targetY: 0,
+        targetRadius: 24
+      };
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+
+      window.addEventListener('pageshow', (e) => {
+        zoomTransition.active = false;
+        zoomTransition.direction = 0;
+        zoomTransition.progress = 0;
+        zoomTransition.targetId = null;
+        if (e.persisted) {
+          burstCompleted = true;
+        }
+      });
+
+      function drawSpaceBackground(t, dt, cx, cy) {
+        const focal = Math.min(width, height) * 0.75;
+
+        for (let i = 0; i < galaxies.length; i++) {
+          const g = galaxies[i];
+          g.z -= dt * 0.028;
+          if (g.z <= 0.08) g.z = 1.0;
+          const perspective = 1 / g.z;
+          const sx = cx + g.bx * focal * 0.55 * perspective;
+          const sy = cy + g.by * focal * 0.55 * perspective;
+          const r = 22 * g.scale * perspective;
+          const fade = Math.min(1, (1 - g.z) * 2.5) * Math.min(1, g.z * 4);
+
+          if (r > 2 && fade > 0.02) {
+            ctx.save();
+            ctx.translate(sx, sy);
+            ctx.rotate(g.rot + t * 0.04 * (i % 2 === 0 ? 1 : -1));
+            ctx.globalAlpha = fade * 0.75;
+            ctx.scale(1, 0.42);
+
+            const discGrad = ctx.createRadialGradient(0, 0, r * 0.05, 0, 0, r * 1.6);
+            discGrad.addColorStop(0, g.coreColor);
+            discGrad.addColorStop(0.45, g.armColor);
+            discGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = discGrad;
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 1.6, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = g.coreColor;
+            ctx.lineWidth = Math.max(0.8, r * 0.06);
+            for (let arm = 0; arm < 2; arm++) {
+              ctx.beginPath();
+              for (let a = 0; a < Math.PI * 2.2; a += 0.25) {
+                const armR = (a / (Math.PI * 2.2)) * r * 1.35;
+                const theta = a + arm * Math.PI;
+                const ax = Math.cos(theta) * armR;
+                const ay = Math.sin(theta) * armR;
+                if (a === 0) ctx.moveTo(ax, ay);
+                else ctx.lineTo(ax, ay);
+              }
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+        }
+
+        const warpSpeed = 0.16;
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const prevZ = s.z;
+          s.z -= dt * warpSpeed;
+          if (s.z <= 0.03) {
+            s.x = (Math.random() - 0.5) * 2.4;
+            s.y = (Math.random() - 0.5) * 2.4;
+            s.z = 1.0;
+            continue;
+          }
+
+          const sx = cx + (s.x / s.z) * focal;
+          const sy = cy + (s.y / s.z) * focal;
+
+          if (sx < -40 || sx > width + 40 || sy < -40 || sy > height + 40) {
+            s.x = (Math.random() - 0.5) * 2.4;
+            s.y = (Math.random() - 0.5) * 2.4;
+            s.z = 1.0;
+            continue;
+          }
+
+          const px = cx + (s.x / prevZ) * focal;
+          const py = cy + (s.y / prevZ) * focal;
+          const depthFactor = 1 - s.z;
+          const alpha = Math.min(0.95, depthFactor * 1.15);
+          const radius = Math.max(0.4, s.size * (0.35 + depthFactor * 1.35));
+
+          ctx.globalAlpha = alpha;
+          ctx.strokeStyle = s.tint;
+          ctx.fillStyle = s.tint;
+
+          if (depthFactor > 0.45 && dt > 0) {
+            ctx.lineWidth = radius * 0.9;
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(sx, sy);
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(sx, sy, radius * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        if (dt > 0 && t >= nextShootingStarTime) {
+          nextShootingStarTime = t + 2.4 + Math.random() * 4.2;
+          const fromLeft = Math.random() > 0.5;
+          const startX = fromLeft ? Math.random() * width * 0.45 : width * (0.55 + Math.random() * 0.45);
+          const startY = Math.random() * height * 0.45;
+          const angle = fromLeft ? (0.35 + Math.random() * 0.45) : (Math.PI - 0.35 - Math.random() * 0.45);
+          const speed = 650 + Math.random() * 450;
+          shootingStars.push({
+            x: startX,
+            y: startY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 0,
+            maxLife: 0.65 + Math.random() * 0.35,
+            length: 85 + Math.random() * 75
+          });
+        }
+
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          st.life += dt;
+          st.x += st.vx * dt;
+          st.y += st.vy * dt;
+
+          if (st.life >= st.maxLife) {
+            shootingStars.splice(i, 1);
+            continue;
+          }
+
+          const progress = st.life / st.maxLife;
+          const fade = Math.sin(progress * Math.PI);
+          const mag = Math.hypot(st.vx, st.vy);
+          const tailX = st.x - (st.vx / mag) * st.length;
+          const tailY = st.y - (st.vy / mag) * st.length;
+
+          const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${(0.95 * fade).toFixed(3)})`);
+          grad.addColorStop(0.35, `rgba(165, 180, 252, ${(0.55 * fade).toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(99, 102, 241, 0)');
+
+          ctx.save();
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(tailX, tailY);
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(255, 255, 255, ${fade.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function drawRingedPlanet(x, y, radius, tiltAngle, planetType) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(tiltAngle);
+
+        const isSaturn = planetType === 'saturn';
+
+        if (isSaturn) {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, radius * 2.32, radius * 0.60, 0, Math.PI, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(129, 140, 248, 0.62)';
+          ctx.lineWidth = Math.max(1.4, radius * 0.15);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(0, 0, radius * 1.84, radius * 0.46, 0, Math.PI, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(167, 139, 250, 0.78)';
+          ctx.lineWidth = Math.max(1.5, radius * 0.20);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, radius * 2.15, radius * 0.54, 0, Math.PI, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(147, 197, 253, 0.52)';
+          ctx.lineWidth = Math.max(1.2, radius * 0.11);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(0, 0, radius * 1.78, radius * 0.44, 0, Math.PI, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(196, 181, 253, 0.38)';
+          ctx.lineWidth = Math.max(1.0, radius * 0.08);
+          ctx.stroke();
+        }
+
+        const bodyGrad = ctx.createRadialGradient(-radius * 0.32, -radius * 0.32, radius * 0.08, 0, 0, radius);
+        if (isSaturn) {
+          bodyGrad.addColorStop(0, '#93c5fd');
+          bodyGrad.addColorStop(0.52, '#3b5bdb');
+          bodyGrad.addColorStop(1, '#131642');
+        } else {
+          bodyGrad.addColorStop(0, '#e0e7ff');
+          bodyGrad.addColorStop(0.55, '#6366f1');
+          bodyGrad.addColorStop(1, '#1e1b4b');
+        }
+
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.fillStyle = bodyGrad;
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.clip();
+
+        if (isSaturn) {
+          const bands = [-0.50, -0.18, 0.12, 0.40];
+          const colors = [
+            'rgba(96, 165, 250, 0.36)',
+            'rgba(165, 180, 252, 0.34)',
+            'rgba(49, 46, 129, 0.44)',
+            'rgba(129, 140, 248, 0.32)'
+          ];
+          for (let b = 0; b < bands.length; b++) {
+            ctx.fillStyle = colors[b];
+            ctx.fillRect(-radius, bands[b] * radius, radius * 2, radius * 0.16);
+          }
+          ctx.fillStyle = 'rgba(23, 27, 79, 0.55)';
+          ctx.beginPath();
+          ctx.ellipse(radius * 0.22, radius * 0.14, radius * 0.24, radius * 0.13, 0.1, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = 'rgba(199, 210, 254, 0.24)';
+          ctx.fillRect(-radius, -radius * 0.25, radius * 2, radius * 0.22);
+          ctx.fillStyle = 'rgba(55, 48, 163, 0.28)';
+          ctx.fillRect(-radius, radius * 0.18, radius * 2, radius * 0.24);
+        }
+        ctx.restore();
+
+        ctx.lineWidth = 0.9;
+        ctx.strokeStyle = isSaturn ? 'rgba(147, 197, 253, 0.55)' : 'rgba(199, 210, 254, 0.55)';
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.stroke();
+
+        if (isSaturn) {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, radius * 2.32, radius * 0.60, 0, 0, Math.PI);
+          ctx.strokeStyle = 'rgba(165, 180, 252, 0.74)';
+          ctx.lineWidth = Math.max(1.4, radius * 0.15);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(0, 0, radius * 1.84, radius * 0.46, 0, 0, Math.PI);
+          ctx.strokeStyle = 'rgba(216, 180, 254, 0.90)';
+          ctx.lineWidth = Math.max(1.5, radius * 0.20);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, radius * 2.15, radius * 0.54, 0, 0, Math.PI);
+          ctx.strokeStyle = 'rgba(191, 219, 254, 0.68)';
+          ctx.lineWidth = Math.max(1.2, radius * 0.11);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(0, 0, radius * 1.78, radius * 0.44, 0, 0, Math.PI);
+          ctx.strokeStyle = 'rgba(221, 214, 254, 0.50)';
+          ctx.lineWidth = Math.max(1.0, radius * 0.08);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      function drawLetterU(cx, cy, S) {
+        const uW = S * 0.068;
+        const uH = S * 0.092;
+        const thick = S * 0.018;
+        const x = cx - S * 0.258 - uW * 0.5;
+        const y = cy - S * 0.258 - uH * 0.5;
+        const r = uW / 2;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(88, 101, 242, 0.45)';
+        ctx.shadowBlur = 12;
+
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + thick, y);
+        ctx.lineTo(x + thick, y + uH - r);
+        ctx.arc(x + r, y + uH - r, r - thick, Math.PI, 0, true);
+        ctx.lineTo(x + uW - thick, y);
+        ctx.lineTo(x + uW, y);
+        ctx.lineTo(x + uW, y + uH - r);
+        ctx.arc(x + r, y + uH - r, r, 0, Math.PI, false);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(x, y, x + uW, y + uH);
+        grad.addColorStop(0, '#080a18');
+        grad.addColorStop(1, '#121633');
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = 'rgba(129, 140, 248, 0.48)';
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawLetterN(cx, cy, S) {
+        const nW = S * 0.072;
+        const nH = S * 0.092;
+        const thick = S * 0.018;
+        const x = cx - nW * 0.5;
+        const y = cy - nH * 0.5;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(99, 102, 241, 0.38)';
+        ctx.shadowBlur = 14;
+
+        ctx.beginPath();
+        ctx.moveTo(x, y + nH);
+        ctx.lineTo(x, y);
+        ctx.lineTo(x + thick, y);
+        ctx.lineTo(x + nW - thick, y + nH - thick * 1.35);
+        ctx.lineTo(x + nW - thick, y);
+        ctx.lineTo(x + nW, y);
+        ctx.lineTo(x + nW, y + nH);
+        ctx.lineTo(x + nW - thick, y + nH);
+        ctx.lineTo(x + thick, y + thick * 1.35);
+        ctx.lineTo(x + thick, y + nH);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(x, y, x + nW, y + nH);
+        grad.addColorStop(0, '#070917');
+        grad.addColorStop(0.5, '#0e122b');
+        grad.addColorStop(1, '#070917');
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = 'rgba(129, 140, 248, 0.45)';
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawLetterI(cx, cy, S) {
+        const iW = S * 0.020;
+        const iH = S * 0.092;
+        const x = cx + S * 0.258 - iW * 0.5;
+        const y = cy + S * 0.258 - iH * 0.5;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(88, 101, 242, 0.45)';
+        ctx.shadowBlur = 11;
+
+        const grad = ctx.createLinearGradient(x, y, x + iW, y + iH);
+        grad.addColorStop(0, '#080a18');
+        grad.addColorStop(1, '#121633');
+
+        ctx.beginPath();
+        ctx.roundRect(x, y, iW, iH, 2.5);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = 'rgba(129, 140, 248, 0.50)';
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function getRingPoint(ringIndex, angle, cx, cy, S) {
+        const rx = S * 0.465;
+        const ry = S * 0.265;
+        const tilt = ringIndex === 0 ? Math.PI * 0.25 : -Math.PI * 0.25;
+        const lx = Math.cos(angle) * rx;
+        const ly = Math.sin(angle) * ry;
+        const cosT = Math.cos(tilt);
+        const sinT = Math.sin(tilt);
+        return {
+          x: cx + lx * cosT - ly * sinT,
+          y: cy + lx * sinT + ly * cosT
+        };
+      }
+
+      function drawOrbitRing(ringIndex, cx, cy, S, t) {
+        const rx = S * 0.465;
+        const ry = S * 0.265;
+        const tilt = ringIndex === 0 ? Math.PI * 0.25 : -Math.PI * 0.25;
+        const tubeWidth = S * 0.030;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(tilt);
+
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(99, 102, 241, 0.16)';
+        ctx.lineWidth = tubeWidth * 1.9;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = '#090b1d';
+        ctx.lineWidth = tubeWidth;
+        ctx.stroke();
+
+        const flowAngle = t * (ringIndex === 0 ? 1.15 : -1.05) + ringIndex * 1.7;
+        const gx = Math.cos(flowAngle) * rx;
+        const gy = Math.sin(flowAngle) * ry;
+        const ringGrad = ctx.createLinearGradient(-gx, -gy, gx, gy);
+
+        ringGrad.addColorStop(0, 'rgba(67, 97, 238, 0.88)');
+        ringGrad.addColorStop(0.28, 'rgba(147, 130, 255, 0.94)');
+        ringGrad.addColorStop(0.55, 'rgba(56, 189, 248, 0.45)');
+        ringGrad.addColorStop(0.82, 'rgba(182, 109, 255, 0.92)');
+        ringGrad.addColorStop(1, 'rgba(67, 97, 238, 0.88)');
+
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = ringGrad;
+        ctx.lineWidth = tubeWidth * 0.86;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(224, 231, 255, 0.24)';
+        ctx.lineWidth = tubeWidth * 0.22;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      // Non-Looping Ring-Bounded "Let There Be Light" Sequence (starts only when screen is clicked):
+      // 1. Implodes inward -> 2. Expands to encompass the orbital rings (S * 0.56) -> 3. Fades cleanly back to base screen -> Stops permanently
+      function drawRingBoundedLightBurst(cx, cy, S, elapsed) {
+        if (!hasActivated || burstCompleted || elapsed >= BURST_DURATION) {
+          if (hasActivated && elapsed >= BURST_DURATION) {
+            burstCompleted = true;
+          }
+          return;
+        }
+
+        const p = Math.max(0, Math.min(1, elapsed / BURST_DURATION));
+        const maxRingsRadius = S * 0.56;
+
+        let currentR;
+        let burstAlpha;
+        let raySpin = p * 1.35;
+
+        if (p < 0.14) {
+          const imp = p / 0.14;
+          const easeImp = imp * imp;
+          currentR = S * (0.048 - 0.043 * easeImp);
+          burstAlpha = 0.65 + 0.35 * imp;
+        } else if (p < 0.64) {
+          const exp = (p - 0.14) / 0.50;
+          const easeExp = 1 - Math.pow(1 - exp, 2.2);
+          currentR = S * 0.005 + (maxRingsRadius - S * 0.005) * easeExp;
+          burstAlpha = 1.0;
+        } else {
+          const fade = (p - 0.64) / 0.36;
+          const easeFade = 1 - Math.pow(1 - fade, 2.1);
+          currentR = maxRingsRadius * (1 + easeFade * 0.06);
+          burstAlpha = 1 - easeFade;
+        }
+
+        if (burstAlpha <= 0.001) return;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.globalCompositeOperation = 'lighter';
+
+        const floodHalo = ctx.createRadialGradient(0, 0, currentR * 0.04, 0, 0, currentR);
+        floodHalo.addColorStop(0, `rgba(255, 255, 255, ${burstAlpha.toFixed(3)})`);
+        floodHalo.addColorStop(0.38, `rgba(245, 232, 255, ${(0.84 * burstAlpha).toFixed(3)})`);
+        floodHalo.addColorStop(0.70, `rgba(196, 181, 253, ${(0.50 * burstAlpha).toFixed(3)})`);
+        floodHalo.addColorStop(0.90, `rgba(56, 189, 248, ${(0.22 * burstAlpha).toFixed(3)})`);
+        floodHalo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = floodHalo;
+        ctx.beginPath();
+        ctx.arc(0, 0, currentR, 0, Math.PI * 2);
+        ctx.fill();
+
+        const rayCount = 12;
+        for (let r = 0; r < rayCount; r++) {
+          const baseAngle = (r / rayCount) * Math.PI * 2 + (r % 2 === 0 ? raySpin : -raySpin * 0.65);
+          const rayLen = currentR * (r % 2 === 0 ? 1.04 : 0.82);
+          const raySpread = r % 2 === 0 ? 0.068 : 0.04;
+
+          ctx.save();
+          ctx.rotate(baseAngle);
+
+          const rayGrad = ctx.createLinearGradient(0, 0, rayLen, 0);
+          if (r % 3 === 0) {
+            rayGrad.addColorStop(0, `rgba(255, 255, 255, ${(0.9 * burstAlpha).toFixed(3)})`);
+            rayGrad.addColorStop(0.5, `rgba(244, 114, 182, ${(0.45 * burstAlpha).toFixed(3)})`);
+            rayGrad.addColorStop(1, 'rgba(244, 114, 182, 0)');
+          } else if (r % 3 === 1) {
+            rayGrad.addColorStop(0, `rgba(255, 255, 255, ${(0.9 * burstAlpha).toFixed(3)})`);
+            rayGrad.addColorStop(0.5, `rgba(125, 211, 252, ${(0.45 * burstAlpha).toFixed(3)})`);
+            rayGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+          } else {
+            rayGrad.addColorStop(0, `rgba(255, 255, 255, ${(0.9 * burstAlpha).toFixed(3)})`);
+            rayGrad.addColorStop(0.5, `rgba(196, 181, 253, ${(0.45 * burstAlpha).toFixed(3)})`);
+            rayGrad.addColorStop(1, 'rgba(139, 92, 246, 0)');
+          }
+
+          ctx.fillStyle = rayGrad;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(rayLen, Math.tan(raySpread) * rayLen);
+          ctx.lineTo(rayLen * 1.03, 0);
+          ctx.lineTo(rayLen, -Math.tan(raySpread) * rayLen);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (p > 0.14) {
+          const shockGrad = ctx.createRadialGradient(0, 0, currentR * 0.74, 0, 0, currentR);
+          shockGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+          shockGrad.addColorStop(0.76, `rgba(224, 231, 255, ${(0.34 * burstAlpha).toFixed(3)})`);
+          shockGrad.addColorStop(0.92, `rgba(244, 114, 182, ${(0.42 * burstAlpha).toFixed(3)})`);
+          shockGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+          ctx.fillStyle = shockGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, currentR, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const lobeAngles = [-Math.PI * 0.25, Math.PI * 0.25, Math.PI * 0.75, -Math.PI * 0.75];
+        const lobeDist = currentR * 0.34;
+        const lobeRadius = currentR * 0.46;
+
+        for (let i = 0; i < lobeAngles.length; i++) {
+          const ang = lobeAngles[i] + raySpin * 0.22;
+          const lx = Math.cos(ang) * lobeDist;
+          const ly = Math.sin(ang) * lobeDist;
+
+          const petalGrad = ctx.createRadialGradient(lx * 0.45, ly * 0.45, lobeRadius * 0.05, lx, ly, lobeRadius);
+          petalGrad.addColorStop(0, `rgba(255, 250, 253, ${(0.92 * burstAlpha).toFixed(3)})`);
+          petalGrad.addColorStop(0.45, `rgba(255, 92, 141, ${(0.58 * burstAlpha).toFixed(3)})`);
+          petalGrad.addColorStop(0.82, `rgba(168, 85, 247, ${(0.26 * burstAlpha).toFixed(3)})`);
+          petalGrad.addColorStop(1, 'rgba(157, 23, 77, 0)');
+
+          ctx.fillStyle = petalGrad;
+          ctx.beginPath();
+          ctx.arc(lx, ly, lobeRadius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const coreR = Math.max(S * 0.01, currentR * 0.42);
+        const coreGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, coreR);
+        coreGrad.addColorStop(0, `rgba(255, 255, 255, ${burstAlpha.toFixed(3)})`);
+        coreGrad.addColorStop(0.45, `rgba(255, 228, 240, ${(0.88 * burstAlpha).toFixed(3)})`);
+        coreGrad.addColorStop(1, 'rgba(255, 77, 121, 0)');
+        ctx.fillStyle = coreGrad;
+        ctx.beginPath();
+        ctx.arc(0, 0, coreR, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawOrbitingElectrons(cx, cy, S, t, hoveredId, expandState, effectiveSpeedFactor) {
+        const electrons = [
+          {
+            id: 'electron1',
+            label: 'Virtual Call Center',
+            ring: 0,
+            speed: 0.34,
+            phase: 0.35,
+            size: S * 0.028,
+            wakeColor: '96, 165, 250'
+          },
+          {
+            id: 'electron2',
+            label: 'About Us',
+            ring: 1,
+            speed: -0.30,
+            phase: 2.35,
+            size: S * 0.030,
+            wakeColor: '139, 92, 246'
+          },
+          {
+            id: 'electron3',
+            label: 'Covenant Finance',
+            ring: 0,
+            speed: 0.34,
+            phase: 3.55,
+            size: S * 0.025,
+            wakeColor: '244, 114, 182'
+          }
+        ];
+
+        const positions = [];
+        let expandingOrb = null;
+
+        for (let i = 0; i < electrons.length; i++) {
+          const el = electrons[i];
+          const isHovered = hoveredId === el.id;
+          const isExpanding = expandState && expandState.progress > 0 && expandState.targetId === el.id;
+          const angle = t * el.speed + el.phase;
+          const pos = getRingPoint(el.ring, angle, cx, cy, S);
+
+          const depthSin = Math.sin(angle);
+          const depthScale = 1.0 + depthSin * 0.085;
+          const depthAlpha = 0.84 + (depthSin + 1) * 0.08;
+          const baseR = el.size * depthScale * (isHovered ? 1.24 : 1.0);
+
+          if (effectiveSpeedFactor > 0.04 && !isHovered && !isExpanding) {
+            const wakeSteps = 14;
+            const wakeSpan = Math.min(0.45, 0.14 * effectiveSpeedFactor) * Math.sign(el.speed);
+            ctx.save();
+            ctx.lineCap = 'round';
+            for (let w = 0; w < wakeSteps; w++) {
+              const frac0 = w / wakeSteps;
+              const frac1 = (w + 1) / wakeSteps;
+              const p0 = getRingPoint(el.ring, angle - wakeSpan * frac0, cx, cy, S);
+              const p1 = getRingPoint(el.ring, angle - wakeSpan * frac1, cx, cy, S);
+              const alpha = (1 - frac0) * 0.36 * depthAlpha;
+              ctx.strokeStyle = `rgba(${el.wakeColor}, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = baseR * 0.65 * (1 - frac0 * 0.82);
+              ctx.beginPath();
+              ctx.moveTo(p0.x, p0.y);
+              ctx.lineTo(p1.x, p1.y);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+
+          if (isExpanding) {
+            expandingOrb = { id: el.id, pos, baseR, isHovered };
+          } else {
+            ctx.save();
+            ctx.globalAlpha = isHovered ? 1 : depthAlpha;
+            renderSingleElectron(el.id, pos.x, pos.y, baseR, isHovered, 0, cx, cy);
+            ctx.restore();
+          }
+
+          positions.push({ id: el.id, label: el.label, x: pos.x, y: pos.y, r: baseR });
+        }
+
+        if (expandingOrb) {
+          const p = expandState.progress;
+          const ease = p < 0.5
+            ? 4 * p * p * p
+            : 1 - Math.pow(-2 * p + 2, 3) / 2;
+          const maxScreenR = Math.hypot(width, height) * 1.08;
+          const expandedR = expandingOrb.baseR + (maxScreenR - expandingOrb.baseR) * ease;
+          renderSingleElectron(expandingOrb.id, expandingOrb.pos.x, expandingOrb.pos.y, expandedR, true, ease, cx, cy);
+        }
+
+        return positions;
+      }
+
+      function renderSingleElectron(id, x, y, r, isHovered, expandEase, starX, starY) {
+        ctx.save();
+        ctx.translate(x, y);
+
+        if (id === 'electron1') {
+          const halo = ctx.createRadialGradient(0, 0, r * 0.08, 0, 0, r * 1.65);
+          halo.addColorStop(0, isHovered ? 'rgba(165, 180, 252, 0.68)' : 'rgba(99, 102, 241, 0.42)');
+          halo.addColorStop(0.55, 'rgba(79, 70, 229, 0.18)');
+          halo.addColorStop(1, 'rgba(4, 5, 13, 0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 1.65, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (expandEase > 0.02) {
+            ctx.fillStyle = `rgba(6, 9, 26, ${Math.min(1, expandEase * 1.35).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          const clusterStars = [
+            { dx: 0.0, dy: 0.0, sr: 0.16, col: '#ffffff' },
+            { dx: -0.24, dy: -0.18, sr: 0.12, col: '#e0e7ff' },
+            { dx: 0.26, dy: -0.22, sr: 0.11, col: '#bae6fd' },
+            { dx: -0.18, dy: 0.28, sr: 0.13, col: '#ddd6fe' },
+            { dx: 0.22, dy: 0.24, sr: 0.10, col: '#ffffff' },
+            { dx: -0.48, dy: 0.04, sr: 0.09, col: '#93c5fd' },
+            { dx: 0.46, dy: -0.05, sr: 0.09, col: '#c4b5fd' },
+            { dx: 0.05, dy: -0.46, sr: 0.08, col: '#e0f2fe' },
+            { dx: -0.06, dy: 0.48, sr: 0.08, col: '#a5b4fc' },
+            { dx: -0.36, dy: -0.42, sr: 0.07, col: '#ffffff' },
+            { dx: 0.38, dy: 0.38, sr: 0.07, col: '#bae6fd' },
+            { dx: 0.42, dy: -0.36, sr: 0.06, col: '#e0e7ff' },
+            { dx: -0.40, dy: 0.36, sr: 0.06, col: '#ddd6fe' },
+            { dx: 0.14, dy: -0.10, sr: 0.08, col: '#fef08a' },
+            { dx: -0.12, dy: 0.12, sr: 0.08, col: '#bae6fd' }
+          ];
+
+          ctx.globalCompositeOperation = 'lighter';
+          for (let s = 0; s < clusterStars.length; s++) {
+            const st = clusterStars[s];
+            const sx = st.dx * r;
+            const sy = st.dy * r;
+            const starR = Math.max(1.1, st.sr * r);
+
+            const sGlow = ctx.createRadialGradient(sx, sy, 0, sx, sy, starR * 2.4);
+            sGlow.addColorStop(0, st.col);
+            sGlow.addColorStop(0.45, 'rgba(165, 180, 252, 0.45)');
+            sGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = sGlow;
+            ctx.beginPath();
+            ctx.arc(sx, sy, starR * 2.4, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(sx, sy, starR * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalCompositeOperation = 'source-over';
+
+          if (expandEase < 0.92) {
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, Math.PI * 2);
+            ctx.strokeStyle = isHovered ? 'rgba(191, 219, 254, 0.85)' : 'rgba(129, 140, 248, 0.45)';
+            ctx.lineWidth = isHovered ? 1.6 : 1.1;
+            ctx.stroke();
+          }
+
+          ctx.restore();
+          return;
+        }
+
+        if (id === 'electron3') {
+          const galHalo = ctx.createRadialGradient(0, 0, r * 0.08, 0, 0, r * 1.6);
+          galHalo.addColorStop(0, isHovered ? 'rgba(216, 180, 254, 0.65)' : 'rgba(139, 92, 246, 0.40)');
+          galHalo.addColorStop(0.6, 'rgba(79, 70, 229, 0.16)');
+          galHalo.addColorStop(1, 'rgba(4, 5, 13, 0)');
+          ctx.fillStyle = galHalo;
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 1.6, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (expandEase > 0.02) {
+            ctx.fillStyle = `rgba(8, 6, 22, ${Math.min(1, expandEase * 1.35).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.save();
+          ctx.rotate(-0.48);
+          ctx.scale(1.0, 0.54);
+
+          const disc = ctx.createRadialGradient(0, 0, r * 0.05, 0, 0, r * 1.1);
+          disc.addColorStop(0, 'rgba(255, 247, 237, 0.95)');
+          disc.addColorStop(0.28, 'rgba(244, 114, 182, 0.65)');
+          disc.addColorStop(0.62, 'rgba(129, 140, 248, 0.35)');
+          disc.addColorStop(1, 'rgba(15, 23, 42, 0)');
+          ctx.fillStyle = disc;
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 1.1, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.globalCompositeOperation = 'lighter';
+          for (let arm = 0; arm < 2; arm++) {
+            ctx.beginPath();
+            for (let step = 0; step <= 28; step++) {
+              const frac = step / 28;
+              const theta = frac * Math.PI * 2.1 + arm * Math.PI;
+              const armR = frac * r * 0.96;
+              const ax = Math.cos(theta) * armR;
+              const ay = Math.sin(theta) * armR;
+              if (step === 0) ctx.moveTo(ax, ay);
+              else ctx.lineTo(ax, ay);
+            }
+            ctx.strokeStyle = arm === 0 ? 'rgba(196, 181, 253, 0.78)' : 'rgba(147, 197, 253, 0.72)';
+            ctx.lineWidth = Math.max(1.3, r * 0.13);
+            ctx.lineCap = 'round';
+            ctx.stroke();
+          }
+
+          const core = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 0.34);
+          core.addColorStop(0, '#ffffff');
+          core.addColorStop(0.5, 'rgba(253, 230, 138, 0.85)');
+          core.addColorStop(1, 'rgba(244, 114, 182, 0)');
+          ctx.fillStyle = core;
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.34, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.restore();
+          ctx.globalCompositeOperation = 'source-over';
+
+          if (expandEase < 0.92) {
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, Math.PI * 2);
+            ctx.strokeStyle = isHovered ? 'rgba(245, 208, 254, 0.85)' : 'rgba(167, 139, 250, 0.45)';
+            ctx.lineWidth = isHovered ? 1.6 : 1.1;
+            ctx.stroke();
+          }
+
+          ctx.restore();
+          return;
+        }
+
+        // Node II (About Us): Crystalline Moon Sphere
+        const lightAngle = Math.atan2(starY - y, starX - x);
+        const lx = Math.cos(lightAngle) * r * 0.38;
+        const ly = Math.sin(lightAngle) * r * 0.38;
+
+        const theme = {
+          glow: isHovered ? 'rgba(56, 189, 248, 0.85)' : 'rgba(139, 92, 246, 0.52)',
+          rim: isHovered ? 'rgba(186, 230, 253, 0.98)' : 'rgba(167, 139, 250, 0.82)',
+          cLight: '#38bdf8',
+          cMid: '#231b59',
+          cDark: '#08071a',
+          tilt: 0.35
+        };
+
+        if (expandEase < 0.98) {
+          const glow = ctx.createRadialGradient(0, 0, r * 0.65, 0, 0, r * 2.35);
+          glow.addColorStop(0, theme.glow);
+          glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 2.35, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const sphereGrad = ctx.createRadialGradient(lx, ly, r * 0.06, 0, 0, r);
+        sphereGrad.addColorStop(0, theme.cLight);
+        sphereGrad.addColorStop(0.52, theme.cMid);
+        sphereGrad.addColorStop(1, theme.cDark);
+
+        ctx.fillStyle = sphereGrad;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.clip();
+
+        ctx.rotate(theme.tilt);
+        ctx.strokeStyle = isHovered ? 'rgba(125, 211, 252, 0.55)' : 'rgba(125, 211, 252, 0.32)';
+        ctx.lineWidth = Math.max(1, r * 0.045);
+
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r * 0.98, r * 0.36, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r * 0.42, r * 0.98, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(186, 230, 253, 0.65)';
+        ctx.beginPath();
+        ctx.arc(-r * 0.36, -r * 0.18, r * 0.07, 0, Math.PI * 2);
+        ctx.arc(r * 0.34, r * 0.22, r * 0.06, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (grainPattern && expandEase < 0.85) {
+          ctx.fillStyle = grainPattern;
+          ctx.globalAlpha = 0.42 * (1 - expandEase);
+          ctx.fillRect(-r, -r, r * 2, r * 2);
+          ctx.globalAlpha = 1;
+        }
+
+        const shadowGrad = ctx.createRadialGradient(lx * 1.15, ly * 1.15, r * 0.45, 0, 0, r * 1.05);
+        shadowGrad.addColorStop(0, 'rgba(2, 3, 10, 0)');
+        shadowGrad.addColorStop(0.75, 'rgba(2, 3, 10, 0.35)');
+        shadowGrad.addColorStop(1, 'rgba(2, 3, 10, 0.82)');
+        ctx.fillStyle = shadowGrad;
+        ctx.fillRect(-r, -r, r * 2, r * 2);
+
+        ctx.restore();
+
+        if (expandEase < 0.95) {
+          ctx.lineWidth = (isHovered ? 2.1 : 1.5) + expandEase * 2.0;
+          ctx.strokeStyle = theme.rim;
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      function drawHotspotReticle(x, y, r, label, isHovered) {
+        if (!showHotspots && !isHovered) return;
+
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.beginPath();
+        ctx.setLineDash([4, 4]);
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.strokeStyle = isHovered ? 'rgba(244, 114, 182, 0.95)' : 'rgba(165, 180, 252, 0.6)';
+        ctx.lineWidth = isHovered ? 1.8 : 1.2;
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (showHotspots) {
+          ctx.font = '600 9px Inter, sans-serif';
+          ctx.fillStyle = 'rgba(224, 231, 255, 0.88)';
+          ctx.textAlign = 'center';
+          ctx.fillText(label, 0, r + 13);
+        }
+        ctx.restore();
+      }
+
+      function animate(now) {
+        const dt = Math.min((now - lastTimestamp) / 1000, 0.05);
+        lastTimestamp = now;
+        const scaledDt = !hasActivated || isBeStill || zoomTransition.active ? 0 : dt * speedMultiplier;
+        time += scaledDt;
+        planetTime += scaledDt;
+
+        // One-time non-looping ring-bounded light sequence runs only after screen click
+        if (hasActivated && !burstCompleted) {
+          burstElapsed += dt;
+        }
+
+        const isHoveringElectron =
+          hoveredNodeId === 'electron1' ||
+          hoveredNodeId === 'electron2' ||
+          hoveredNodeId === 'electron3';
+
+        // Orbiting interactive objects rotate at 0.8x speed once activated
+        let effectiveOrbitFactor = 0;
+        if (hasActivated && !isBeStill && !isHoveringElectron && !zoomTransition.active) {
+          effectiveOrbitFactor = ORBIT_RATE_SCALE;
+          electronTime += scaledDt * effectiveOrbitFactor;
+        }
+
+        if (zoomTransition.active) {
+          zoomTransition.progress += (dt / zoomTransition.duration) * zoomTransition.direction;
+
+          if (zoomTransition.direction === 1 && zoomTransition.progress >= 1) {
+            zoomTransition.progress = 1;
+            zoomTransition.active = false;
+            const dest = SECTIONS[zoomTransition.targetId];
+            if (dest && dest.url) {
+              window.location.href = dest.url;
+            }
+          }
+        }
+
+        ctx.clearRect(0, 0, width, height);
+
+        const S = Math.min(width * 0.94, height * 0.86, 760);
+        const cx = width * 0.5;
+        const cy = height * 0.49;
+
+        drawSpaceBackground(time, scaledDt, cx, cy);
+
+        const backGlow = ctx.createRadialGradient(cx, cy, S * 0.04, cx, cy, S * 0.50);
+        backGlow.addColorStop(0, 'rgba(147, 130, 255, 0.22)');
+        backGlow.addColorStop(0.55, 'rgba(86, 92, 235, 0.09)');
+        backGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = backGlow;
+        ctx.beginPath();
+        ctx.arc(cx, cy, S * 0.50, 0, Math.PI * 2);
+        ctx.fill();
+
+        drawLetterN(cx, cy, S);
+        drawOrbitRing(0, cx, cy, S, time);
+        drawOrbitRing(1, cx, cy, S, time);
+        drawLetterU(cx, cy, S);
+        drawLetterI(cx, cy, S);
+
+        const planetOrbitAngle = planetTime * 0.16 - 0.72;
+        const planetOrbitRx = S * 0.485;
+        const planetOrbitRy = S * 0.455;
+
+        const p1X = cx + Math.cos(planetOrbitAngle) * planetOrbitRx;
+        const p1Y = cy + Math.sin(planetOrbitAngle) * planetOrbitRy;
+        drawRingedPlanet(p1X, p1Y, S * 0.027, 0.46, 'saturn');
+
+        const p2X = cx + Math.cos(planetOrbitAngle + Math.PI) * planetOrbitRx;
+        const p2Y = cy + Math.sin(planetOrbitAngle + Math.PI) * planetOrbitRy;
+        drawRingedPlanet(p2X, p2Y, S * 0.024, -1.18, 'uranus');
+
+        const electronPositions = drawOrbitingElectrons(
+          cx,
+          cy,
+          S,
+          electronTime,
+          hoveredNodeId,
+          zoomTransition,
+          effectiveOrbitFactor
+        );
+
+        // Ring-bounded "Let There Be Light" sequence (runs once on screen click, never loops)
+        drawRingBoundedLightBurst(cx, cy, S, burstElapsed);
+
+        hitRegions = electronPositions.map((ep) => ({
+          id: ep.id,
+          x: ep.x,
+          y: ep.y,
+          r: Math.max(ep.r * 1.65, 24),
+          label: ep.label
+        }));
+
+        if (zoomTransition.progress === 0) {
+          for (let i = 0; i < electronPositions.length; i++) {
+            const ep = electronPositions[i];
+            drawHotspotReticle(ep.x, ep.y, Math.max(ep.r * 1.65, 24), ep.label, hoveredNodeId === ep.id);
+          }
+        }
+
+        updateHoveredNode();
+        requestAnimationFrame(animate);
+      }
+
+      function updateHoveredNode() {
+        if (zoomTransition.active || zoomTransition.progress > 0) {
+          hoveredNodeId = null;
+          tooltip.classList.remove('visible');
+          canvas.style.cursor = 'default';
+          return;
+        }
+
+        let matched = null;
+        for (let i = 0; i < hitRegions.length; i++) {
+          const region = hitRegions[i];
+          const dist = Math.hypot(pointer.x - region.x, pointer.y - region.y);
+          if (dist <= region.r) {
+            matched = region;
+            break;
+          }
+        }
+
+        if (matched && SECTIONS[matched.id]) {
+          hoveredNodeId = matched.id;
+          canvas.style.cursor = 'pointer';
+          tooltipTitle.textContent = SECTIONS[matched.id].title;
+
+          const clampedX = Math.max(125, Math.min(width - 125, pointer.x));
+          const clampedY = Math.max(95, pointer.y);
+          tooltip.style.left = `${clampedX}px`;
+          tooltip.style.top = `${clampedY}px`;
+          tooltip.classList.add('visible');
+        } else {
+          hoveredNodeId = null;
+          canvas.style.cursor = isBeStill ? 'pointer' : 'default';
+          tooltip.classList.remove('visible');
+        }
+      }
+
+      function startZoomToNode(sectionId) {
+        if (zoomTransition.active) return;
+
+        const targetRegion = hitRegions.find((r) => r.id === sectionId);
+        if (!targetRegion) {
+          const dest = SECTIONS[sectionId];
+          if (dest && dest.url) window.location.href = dest.url;
+          return;
+        }
+
+        tooltip.classList.remove('visible');
+        hoveredNodeId = null;
+        canvas.style.cursor = 'default';
+
+        zoomTransition.active = true;
+        zoomTransition.direction = 1;
+        zoomTransition.progress = 0;
+        zoomTransition.targetId = sectionId;
+        zoomTransition.targetX = targetRegion.x;
+        zoomTransition.targetY = targetRegion.y;
+        zoomTransition.targetRadius = targetRegion.r * 0.45;
+      }
+
+      function setMotionState(still) {
+        isBeStill = still;
+        if (!isBeStill) {
+          hasActivated = true;
+        }
+        if (isBeStill) {
+          beStillLabel.textContent = 'IN MOTION';
+          beStillDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          beStillBtn.className =
+            'px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-indigo-500/25 border border-indigo-400/50 text-white hover:bg-indigo-500/35 transition flex items-center gap-2';
+        } else {
+          beStillLabel.textContent = 'BE STILL';
+          beStillDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          beStillBtn.className =
+            'px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-white/5 hover:bg-white/10 border border-white/15 text-indigo-100/90 transition flex items-center gap-2';
+        }
+        updateHoveredNode();
+      }
+
+      canvas.addEventListener('pointermove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+        updateHoveredNode();
+      });
+
+      canvas.addEventListener('pointerleave', () => {
+        pointer.active = false;
+        pointer.x = -9999;
+        pointer.y = -9999;
+        hoveredNodeId = null;
+        tooltip.classList.remove('visible');
+        canvas.style.cursor = 'default';
+      });
+
+      canvas.addEventListener('click', (e) => {
+        if (zoomTransition.active) return;
+
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        updateHoveredNode();
+
+        if (hoveredNodeId) {
+          hasActivated = true;
+          startZoomToNode(hoveredNodeId);
+        } else if (isBeStill) {
+          setMotionState(false);
+        }
+      });
+
+      document.querySelectorAll('[data-nav-target]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          hasActivated = true;
+          const targetId = btn.getAttribute('data-nav-target');
+          startZoomToNode(targetId);
+        });
+      });
+
+      beStillBtn.addEventListener('click', () => {
+        setMotionState(!isBeStill);
+      });
+
+      toggleHintsBtn.addEventListener('click', () => {
+        showHotspots = !showHotspots;
+      });
+
+      window.onload = function () {
+        resizeCanvas();
+        lastTimestamp = performance.now();
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
 </body>
 </html>
