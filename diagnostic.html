@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Diagnostic | Covenant Finance &amp; Advisory</title>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --card-bg: rgba(14, 12, 34, 0.82);
+      --card-border: rgba(139, 92, 246, 0.38);
+      --accent: #8b5cf6;
+      --accent-cyan: #38bdf8;
+      --accent-soft: #c4b5fd;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      background-color: #000000;
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+    }
+
+    /* Cosmic Deep Space Backdrop & Frozen Static Starfield Canvas */
+    .space-backdrop {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(88, 92, 230, 0.13) 0%, rgba(28, 22, 68, 0.05) 38%, #000000 75%),
+        #000000;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #space-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+      pointer-events: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(8, 10, 24, 0.78);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.25);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      background: rgba(139, 92, 246, 0.14);
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+      background: rgba(139, 92, 246, 0.28);
+    }
+
+    .nav-links a.bypass-pill {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-block {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 24px;
+    }
+
+    .kicker {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(196, 181, 253, 0.35);
+      color: var(--accent-soft);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 3.8vw, 2.8rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+    }
+
+    .lead {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      margin: 0 auto 22px;
+    }
+
+    /* Action Bar Positioned Directly Under Discovery Interview & Above Form */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-violet {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(139, 92, 246, 0.35);
+    }
+
+    .btn-violet:hover {
+      background: #7c3aed;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba(139, 92, 246, 0.48);
+    }
+
+    .btn-outline {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+    }
+
+    .btn-outline:hover {
+      background: rgba(56, 189, 248, 0.25);
+      transform: translateY(-1px);
+    }
+
+<<<<<<< HEAD
+    /* Responsive Form Shell & Frame Fitted Without Inner Scrollbar */
+=======
+    /* Responsive Form Shell & Frame Fitted to Browser Width */
+>>>>>>> cb51b48d8f128e5c0ec470b457c1bf77e8dd8d76
+    .glass-shell {
+      width: min(100%, 676px);
+      margin: 0 auto;
+      scroll-margin-top: 84px;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: clamp(8px, 1.8vw, 14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), 0 0 36px rgba(99, 102, 241, 0.14);
+      overflow: hidden;
+    }
+
+<<<<<<< HEAD
+    .form-frame {
+      display: block;
+      width: 100%;
+      height: 2650px;
+=======
+   .form-frame {
+      display: block;
+      width: 100%;
+      height: clamp(1850px, 210vw, 2180px);
+>>>>>>> cb51b48d8f128e5c0ec470b457c1bf77e8dd8d76
+      border: none;
+      border-radius: 14px;
+      background: #0b0e23;
+      overflow: hidden;
+    }
+
+    @media (min-width: 720px) {
+      .form-frame {
+<<<<<<< HEAD
+        height: 2300px;
+=======
+        height: 1880px;
+      }
+    }
+
+    @media (min-width: 720px) {
+      .form-frame {
+        height: 1520px;
+>>>>>>> cb51b48d8f128e5c0ec470b457c1bf77e8dd8d76
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="space-backdrop"></div>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" title="Return to Cosmic Hub">
+        <span class="brand-dot"></span>
+        <span>UNIVERSAL HANDS, LLC</span>
+      </a>
+      <nav class="nav-links">
+        <a href="about.html">About Us</a>
+        <a href="call-center.html">Call Center</a>
+        <a href="studio.html" class="bypass-pill">COA Studio &amp; Advisor Bypass &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-block">
+      <span class="kicker">Covenant Finance &amp; Advisory</span>
+      <h1>Free Diagnostic</h1>
+      <p class="lead">
+<<<<<<< HEAD
+        Tell us a little about your business by answering five quick questions below. We’ll match you with an ideal accounting platform, send your introductory <strong>Chart of Accounts roadmap</strong> straight to your inbox, and show you how to explore custom ledger architecture in our COA Studio or schedule a detailed discovery interview.
+=======
+        Tell us a little about your business by answering four quick questions below. We’ll match you with an ideal accounting platform, send your introductory <strong>Chart of Accounts roadmap</strong> straight to your inbox, and show you how to explore custom ledger architecture in our COA Studio or schedule a detailed discovery interview.
+>>>>>>> cb51b48d8f128e5c0ec470b457c1bf77e8dd8d76
+      </p>
+      <div class="hero-actions">
+        <a href="https://sites.google.com/view/universalhands-portal" target="_blank" rel="noopener" class="btn btn-violet">
+          Book Paid Discovery Service &#8599;
+        </a>
+        <a href="studio.html" class="btn btn-outline">
+<<<<<<< HEAD
+          Open COA Studio (1-Time Preview)
+=======
+           Book Paid Discovery Service
+>>>>>>> cb51b48d8f128e5c0ec470b457c1bf77e8dd8d76
+        </a>
+      </div>
+    </div>
+
+    <section id="diagnostic-form-shell" class="glass-shell">
+<<<<<<< HEAD
+      <iframe
+=======
+     <iframe
+>>>>>>> cb51b48d8f128e5c0ec470b457c1bf77e8dd8d76
+        id="diagnostic-form-frame"
+        class="form-frame"
+        src="https://docs.google.com/forms/d/e/1FAIpQLSd49NIDAzIkiconxS5GZq5q_qZfd5-BPYuw7aFR7uVrsxIGPw/viewform?embedded=true"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        scrolling="no"
+        title="Find Your Best-Fit Accounting Setup Form"
+      >Loading Diagnostic Form…</iframe>
+    </section>
+  </main>
+
+  <script>
+    /* Auto-Scroll Back to Top of Form When Google Form Advances or Submits */
+    (function () {
+      const formFrame = document.getElementById('diagnostic-form-frame');
+      const formShell = document.getElementById('diagnostic-form-shell');
+      let iframeLoads = 0;
+
+      if (formFrame && formShell) {
+        formFrame.addEventListener('load', () => {
+          iframeLoads += 1;
+<<<<<<< HEAD
+=======
+          // Skip the initial page load; scroll smoothly to top of form on Next/Submit
+>>>>>>> cb51b48d8f128e5c0ec470b457c1bf77e8dd8d76
+          if (iframeLoads > 1) {
+            formShell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      }
+    })();
+
+    /* Frozen Static Cosmic Starfield & Galaxies Background (Form Input Page) */
+    (function () {
+      const canvas = document.getElementById('space-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      const stars = Array.from({ length: 240 }, () => ({
+        x: (Math.random() - 0.5) * 2.4,
+        y: (Math.random() - 0.5) * 2.4,
+        z: Math.random() * 1.0 + 0.05,
+        size: Math.random() * 1.6 + 0.4,
+        tint: Math.random() > 0.75 ? '#a5b4fc' : Math.random() > 0.85 ? '#f9a8d4' : '#ffffff'
+      }));
+
+      const galaxies = [
+        { bx: -0.78, by: -0.35, z: 0.35, rot: 0.45, scale: 1.0, coreColor: 'rgba(196, 181, 253, 0.55)', armColor: 'rgba(99, 102, 241, 0.22)' },
+        { bx: 0.82, by: -0.28, z: 0.72, rot: -0.62, scale: 0.85, coreColor: 'rgba(244, 114, 182, 0.48)', armColor: 'rgba(139, 92, 246, 0.2)' },
+        { bx: 0.72, by: 0.48, z: 0.52, rot: 0.28, scale: 0.95, coreColor: 'rgba(147, 197, 253, 0.5)', armColor: 'rgba(79, 70, 229, 0.2)' },
+        { bx: -0.74, by: 0.52, z: 0.62, rot: -0.35, scale: 0.9, coreColor: 'rgba(165, 180, 252, 0.48)', armColor: 'rgba(99, 102, 241, 0.2)' }
+      ];
+
+      function drawStaticSky() {
+        ctx.clearRect(0, 0, width, height);
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+        const focal = Math.min(width, height) * 0.75;
+
+        for (let i = 0; i < galaxies.length; i++) {
+          const g = galaxies[i];
+          const perspective = 1 / g.z;
+          const sx = cx + g.bx * focal * 0.55 * perspective;
+          const sy = cy + g.by * focal * 0.55 * perspective;
+          const r = 22 * g.scale * perspective;
+          const fade = Math.min(1, (1 - g.z) * 2.5) * Math.min(1, g.z * 4);
+
+          if (r > 2 && fade > 0.02) {
+            ctx.save();
+            ctx.translate(sx, sy);
+            ctx.rotate(g.rot);
+            ctx.globalAlpha = fade * 0.75;
+            ctx.scale(1, 0.42);
+
+            const discGrad = ctx.createRadialGradient(0, 0, r * 0.05, 0, 0, r * 1.6);
+            discGrad.addColorStop(0, g.coreColor);
+            discGrad.addColorStop(0.45, g.armColor);
+            discGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = discGrad;
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 1.6, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = g.coreColor;
+            ctx.lineWidth = Math.max(0.8, r * 0.06);
+            for (let arm = 0; arm < 2; arm++) {
+              ctx.beginPath();
+              for (let a = 0; a < Math.PI * 2.2; a += 0.25) {
+                const armR = (a / (Math.PI * 2.2)) * r * 1.35;
+                const theta = a + arm * Math.PI;
+                const ax = Math.cos(theta) * armR;
+                const ay = Math.sin(theta) * armR;
+                if (a === 0) ctx.moveTo(ax, ay);
+                else ctx.lineTo(ax, ay);
+              }
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+        }
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const sx = cx + (s.x / s.z) * focal;
+          const sy = cy + (s.y / s.z) * focal;
+          if (sx < -40 || sx > width + 40 || sy < -40 || sy > height + 40) continue;
+
+          const depthFactor = 1 - s.z;
+          ctx.globalAlpha = Math.min(0.95, depthFactor * 1.15);
+          ctx.fillStyle = s.tint;
+          const radius = Math.max(0.5, s.size * (0.4 + depthFactor * 1.2));
+
+          ctx.beginPath();
+          ctx.arc(sx, sy, radius * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      window.addEventListener('resize', () => {
+        resize();
+        drawStaticSky();
+      });
+
+      resize();
+      drawStaticSky();
+    })();
+  </script>
+</body>
+</html>
