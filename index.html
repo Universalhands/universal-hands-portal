@@ -75,18 +75,41 @@
       font-family: 'Space Grotesk', sans-serif;
     }
 
-    /* Synchronized UI Chrome Fade-Out during Interactive Object Implosion */
-    #site-header, #site-footer {
-      transition: opacity 0.55s cubic-bezier(0.55, 0.03, 0.85, 0.25);
+    /* Synchronized Fade-In & Fade-Out Veil (Locked to 1.15s Transition Rate) */
+    #page-fade-veil {
+      position: fixed;
+      inset: 0;
+      background-color: #000000;
+      z-index: 9999;
+      opacity: 1;
+      pointer-events: none;
+      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    body.imploding-to-node #site-header,
-    body.imploding-to-node #site-footer {
+
+    #page-fade-veil.is-clear {
+      opacity: 0;
+    }
+
+    #page-fade-veil.is-fading-out {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Synchronized UI Chrome Fade-Out at Same Rate */
+    #site-header, #site-footer {
+      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.transitioning-to-node #site-header,
+    body.transitioning-to-node #site-footer {
       opacity: 0;
       pointer-events: none;
     }
   </style>
 </head>
 <body>
+  <!-- Full-Screen Veil Locked to Same Fade-In & Fade-Out Rate -->
+  <div id="page-fade-veil" aria-hidden="true"></div>
+
   <div class="space-backdrop"></div>
   <canvas id="cosmic-stage" aria-label="Interactive UNI Cosmic Navigation Graphic"></canvas>
 
@@ -132,6 +155,7 @@
       const beStillBtn = document.getElementById('be-still-btn');
       const beStillDot = document.getElementById('be-still-dot');
       const beStillLabel = document.getElementById('be-still-label');
+      const fadeVeil = document.getElementById('page-fade-veil');
 
       const SECTIONS = {
         electron2: {
@@ -189,11 +213,13 @@
         { bx: 0.68, by: 0.58, z: 0.50, rot: 0.28, twirlSpeed: 0.14, scale: 1.0, coreColor: 'rgba(147, 197, 253, 0.68)', armColor: 'rgba(79, 70, 229, 0.26)' }
       ];
 
-      // Pre-seeded inward star filaments for the interactive object imploding star transition
-      const implosionFilaments = Array.from({ length: 48 }, (_, idx) => ({
-        angle: (idx / 48) * Math.PI * 2 + (Math.random() - 0.5) * 0.14,
-        dist: 110 + Math.random() * 260,
-        size: 1.2 + Math.random() * 1.9,
+      // Streaking Star Zoom-In Filaments (Radiating Outward from Clicked Object)
+      const zoomStreaks = Array.from({ length: 64 }, (_, idx) => ({
+        angle: (idx / 64) * Math.PI * 2 + (Math.random() - 0.5) * 0.12,
+        baseOffset: 18 + Math.random() * 90,
+        speed: 520 + Math.random() * 680,
+        length: 65 + Math.random() * 140,
+        width: 1.2 + Math.random() * 2.1,
         tint: idx % 3 === 0 ? '#38bdf8' : idx % 2 === 0 ? '#c4b5fd' : '#ffffff'
       }));
 
@@ -224,15 +250,25 @@
       let hoveredNodeId = null;
       const pointer = { x: -9999, y: -9999, active: false };
 
-      // Imploding Star + Synchronized Page Fade-Out Transition State (Interactive Objects Only)
-      const implosionTransition = {
+      // Unified 1.15s Transition Rate for Streaking Star Zoom-In + Fade-Out + Fade-In
+      const TRANSITION_DURATION = 1.15;
+      const zoomTransition = {
         active: false,
         progress: 0,
-        duration: 0.78,
+        duration: TRANSITION_DURATION,
         targetId: null,
+        targetUrl: null,
         targetX: 0,
         targetY: 0
       };
+
+      function fadeInPage() {
+        if (!fadeVeil) return;
+        requestAnimationFrame(() => {
+          fadeVeil.classList.remove('is-fading-out');
+          fadeVeil.classList.add('is-clear');
+        });
+      }
 
       function resizeCanvas() {
         width = window.innerWidth;
@@ -245,10 +281,12 @@
       window.addEventListener('resize', resizeCanvas);
 
       window.addEventListener('pageshow', (e) => {
-        implosionTransition.active = false;
-        implosionTransition.progress = 0;
-        implosionTransition.targetId = null;
-        document.body.classList.remove('imploding-to-node');
+        zoomTransition.active = false;
+        zoomTransition.progress = 0;
+        zoomTransition.targetId = null;
+        zoomTransition.targetUrl = null;
+        document.body.classList.remove('transitioning-to-node');
+        fadeInPage();
         if (e.persisted) {
           burstCompleted = true;
         }
@@ -877,64 +915,51 @@
         ctx.restore();
       }
 
-      // Imploding Star Overlay (Applies Only When Clicking Interactive Cosmic Objects)
-      function drawImplodingStarTransition(t, fx, fy) {
+      // Streaking Star Zoom-In Overlay (Synchronized to Same 1.15s Fade Rate)
+      function drawStreakingStarZoom(p, fx, fy) {
+        const ease = p * p * (3 - 2 * p); // smoothstep matching CSS cubic-bezier fade rate
+        const fadeEnvelope = Math.sin(Math.min(1, p) * Math.PI * 0.85);
+
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
 
-        if (t < 0.72) {
-          const p = t / 0.72;
-          const easeIn = p * p * (2.2 - 1.2 * p);
+        // Expanding warp-tunnel streaks rushing past camera from the target object
+        for (let i = 0; i < zoomStreaks.length; i++) {
+          const st = zoomStreaks[i];
+          const travel = st.baseOffset + ease * st.speed;
+          const tailDist = Math.max(4, travel - st.length * (0.35 + ease * 1.15));
 
-          const ringR = Math.max(4, 240 * (1 - easeIn));
-          ctx.strokeStyle = `rgba(196, 181, 253, ${(0.25 + p * 0.72).toFixed(3)})`;
-          ctx.lineWidth = 1.6 + p * 2.5;
+          const hx = fx + Math.cos(st.angle) * travel;
+          const hy = fy + Math.sin(st.angle) * travel;
+          const tx = fx + Math.cos(st.angle) * tailDist;
+          const ty = fy + Math.sin(st.angle) * tailDist;
+
+          const grad = ctx.createLinearGradient(tx, ty, hx, hy);
+          grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+          grad.addColorStop(0.45, st.tint);
+          grad.addColorStop(1, '#ffffff');
+
+          ctx.strokeStyle = grad;
+          ctx.globalAlpha = Math.min(0.95, (0.25 + ease * 0.75) * (1 - p * 0.35));
+          ctx.lineWidth = st.width * (0.8 + ease * 0.9);
+          ctx.lineCap = 'round';
           ctx.beginPath();
-          ctx.arc(fx, fy, ringR, 0, Math.PI * 2);
+          ctx.moveTo(tx, ty);
+          ctx.lineTo(hx, hy);
           ctx.stroke();
-
-          for (let i = 0; i < implosionFilaments.length; i++) {
-            const fil = implosionFilaments[i];
-            const headDist = fil.dist * (1 - easeIn);
-            const tailDist = Math.min(fil.dist * 1.15, headDist + 34 * p + 10);
-            const hx = fx + Math.cos(fil.angle) * headDist;
-            const hy = fy + Math.sin(fil.angle) * headDist;
-            const tx = fx + Math.cos(fil.angle) * tailDist;
-            const ty = fy + Math.sin(fil.angle) * tailDist;
-
-            ctx.strokeStyle = fil.tint;
-            ctx.globalAlpha = Math.min(0.96, 0.25 + p * 0.75);
-            ctx.lineWidth = fil.size;
-            ctx.beginPath();
-            ctx.moveTo(tx, ty);
-            ctx.lineTo(hx, hy);
-            ctx.stroke();
-          }
-
-          const coreR = 8 + p * 26;
-          const coreGrad = ctx.createRadialGradient(fx, fy, 0, fx, fy, coreR);
-          coreGrad.addColorStop(0, `rgba(255, 255, 255, ${(0.35 + p * 0.65).toFixed(3)})`);
-          coreGrad.addColorStop(0.5, `rgba(167, 139, 250, ${(0.25 + p * 0.65).toFixed(3)})`);
-          coreGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
-          ctx.globalAlpha = 1;
-          ctx.fillStyle = coreGrad;
-          ctx.beginPath();
-          ctx.arc(fx, fy, coreR, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          const p = (t - 0.72) / 0.28;
-          const easeOut = 1 - Math.pow(1 - p, 2.5);
-          const flashR = 32 + easeOut * Math.hypot(width, height) * 0.85;
-          const flashGrad = ctx.createRadialGradient(fx, fy, 0, fx, fy, flashR);
-          flashGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-          flashGrad.addColorStop(0.25, 'rgba(221, 214, 254, 0.88)');
-          flashGrad.addColorStop(0.6, 'rgba(99, 102, 241, 0.42)');
-          flashGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-          ctx.fillStyle = flashGrad;
-          ctx.beginPath();
-          ctx.arc(fx, fy, flashR, 0, Math.PI * 2);
-          ctx.fill();
         }
+
+        // Expanding radial star-core glow at zoom focal point
+        const coreR = 16 + ease * 190;
+        const coreGrad = ctx.createRadialGradient(fx, fy, 0, fx, fy, coreR);
+        coreGrad.addColorStop(0, `rgba(255, 255, 255, ${(0.85 * fadeEnvelope).toFixed(3)})`);
+        coreGrad.addColorStop(0.4, `rgba(165, 180, 252, ${(0.45 * fadeEnvelope).toFixed(3)})`);
+        coreGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = coreGrad;
+        ctx.beginPath();
+        ctx.arc(fx, fy, coreR, 0, Math.PI * 2);
+        ctx.fill();
 
         ctx.restore();
       }
@@ -983,7 +1008,7 @@
           const depthAlpha = 0.84 + (depthSin + 1) * 0.08;
           const baseR = el.size * depthScale * (isHovered ? 1.24 : 1.0);
 
-          if (effectiveSpeedFactor > 0.04 && !isHovered && !implosionTransition.active) {
+          if (effectiveSpeedFactor > 0.04 && !isHovered && !zoomTransition.active) {
             const wakeSteps = 14;
             const wakeSpan = Math.min(0.45, 0.14 * effectiveSpeedFactor) * Math.sign(el.speed);
             ctx.save();
@@ -1254,7 +1279,7 @@
       function animate(now) {
         const dt = Math.min((now - lastTimestamp) / 1000, 0.05);
         lastTimestamp = now;
-        const scaledDt = !hasActivated || isBeStill || implosionTransition.active ? 0 : dt * speedMultiplier;
+        const scaledDt = !hasActivated || isBeStill ? 0 : dt * speedMultiplier;
         time += scaledDt;
         planetTime += scaledDt;
 
@@ -1268,19 +1293,19 @@
           hoveredNodeId === 'electron3';
 
         let effectiveOrbitFactor = 0;
-        if (hasActivated && !isBeStill && !isHoveringElectron && !implosionTransition.active) {
+        if (hasActivated && !isBeStill && !isHoveringElectron && !zoomTransition.active) {
           effectiveOrbitFactor = ORBIT_RATE_SCALE;
           electronTime += scaledDt * effectiveOrbitFactor;
         }
 
-        if (implosionTransition.active) {
-          implosionTransition.progress += dt / implosionTransition.duration;
-          if (implosionTransition.progress >= 1) {
-            implosionTransition.progress = 1;
-            implosionTransition.active = false;
-            const dest = SECTIONS[implosionTransition.targetId];
-            if (dest && dest.url) {
-              window.location.href = dest.url;
+        if (zoomTransition.active) {
+          zoomTransition.progress += dt / zoomTransition.duration;
+          if (zoomTransition.progress >= 1) {
+            zoomTransition.progress = 1;
+            const destUrl = zoomTransition.targetUrl;
+            zoomTransition.active = false;
+            if (destUrl) {
+              window.location.href = destUrl;
             }
           }
         }
@@ -1291,20 +1316,18 @@
         const cx = width * 0.5;
         const cy = height * 0.49;
 
-        drawSpaceBackground(time, scaledDt, cx, cy);
-
+        // Smooth Zoom-In Camera Transform Locked to Same 1.15s Fade Rate
         ctx.save();
-        if (implosionTransition.active) {
-          const collapsePhase = Math.min(1, implosionTransition.progress / 0.72);
-          const easeIn = collapsePhase * collapsePhase * (2.2 - 1.2 * collapsePhase);
-          const stageScale = Math.max(0.02, 1 - easeIn * 0.98);
-          const stageAlpha = Math.max(0, 1 - easeIn);
-
-          ctx.globalAlpha = stageAlpha;
-          ctx.translate(implosionTransition.targetX, implosionTransition.targetY);
-          ctx.scale(stageScale, stageScale);
-          ctx.translate(-implosionTransition.targetX, -implosionTransition.targetY);
+        if (zoomTransition.active) {
+          const p = Math.min(1, zoomTransition.progress);
+          const ease = p * p * (3 - 2 * p); // smoothstep synced with #page-fade-veil
+          const zoomScale = 1 + ease * 2.8;
+          ctx.translate(zoomTransition.targetX, zoomTransition.targetY);
+          ctx.scale(zoomScale, zoomScale);
+          ctx.translate(-zoomTransition.targetX, -zoomTransition.targetY);
         }
+
+        drawSpaceBackground(time, scaledDt, cx, cy);
 
         const backGlow = ctx.createRadialGradient(cx, cy, S * 0.04, cx, cy, S * 0.50);
         backGlow.addColorStop(0, 'rgba(147, 130, 255, 0.22)');
@@ -1353,7 +1376,7 @@
           label: ep.label
         }));
 
-        if (!implosionTransition.active) {
+        if (!zoomTransition.active) {
           for (let i = 0; i < electronPositions.length; i++) {
             const ep = electronPositions[i];
             drawHotspotReticle(ep.x, ep.y, Math.max(ep.r * 1.65, 24), ep.label, hoveredNodeId === ep.id);
@@ -1362,11 +1385,12 @@
 
         ctx.restore();
 
-        if (implosionTransition.active) {
-          drawImplodingStarTransition(
-            implosionTransition.progress,
-            implosionTransition.targetX,
-            implosionTransition.targetY
+        // Render Streaking Star Zoom-In Overlay at Same 1.15s Transition Rate
+        if (zoomTransition.active) {
+          drawStreakingStarZoom(
+            zoomTransition.progress,
+            zoomTransition.targetX,
+            zoomTransition.targetY
           );
         }
 
@@ -1375,7 +1399,7 @@
       }
 
       function updateHoveredNode() {
-        if (implosionTransition.active) {
+        if (zoomTransition.active) {
           hoveredNodeId = null;
           tooltip.classList.remove('visible');
           canvas.style.cursor = 'default';
@@ -1409,26 +1433,32 @@
         }
       }
 
-      function startImplodingStarToNode(sectionId) {
-        if (implosionTransition.active) return;
+      function startStreakingZoomNavigation(sectionId) {
+        if (zoomTransition.active) return;
+
+        const dest = SECTIONS[sectionId];
+        if (!dest || !dest.url) return;
 
         const targetRegion = hitRegions.find((r) => r.id === sectionId);
-        if (!targetRegion) {
-          const dest = SECTIONS[sectionId];
-          if (dest && dest.url) window.location.href = dest.url;
-          return;
-        }
+        const targetX = targetRegion ? targetRegion.x : width * 0.5;
+        const targetY = targetRegion ? targetRegion.y : height * 0.49;
 
         tooltip.classList.remove('visible');
         hoveredNodeId = null;
         canvas.style.cursor = 'default';
-        document.body.classList.add('imploding-to-node');
+        document.body.classList.add('transitioning-to-node');
 
-        implosionTransition.active = true;
-        implosionTransition.progress = 0;
-        implosionTransition.targetId = sectionId;
-        implosionTransition.targetX = targetRegion.x;
-        implosionTransition.targetY = targetRegion.y;
+        zoomTransition.active = true;
+        zoomTransition.progress = 0;
+        zoomTransition.targetId = sectionId;
+        zoomTransition.targetUrl = dest.url;
+        zoomTransition.targetX = targetX;
+        zoomTransition.targetY = targetY;
+
+        if (fadeVeil) {
+          fadeVeil.classList.remove('is-clear');
+          fadeVeil.classList.add('is-fading-out');
+        }
       }
 
       function setMotionState(still) {
@@ -1466,27 +1496,28 @@
         canvas.style.cursor = 'default';
       });
 
+      // Clicking an interactive cosmic object triggers the streaking star zoom-in + synchronized 1.15s fade out
       canvas.addEventListener('click', (e) => {
-        if (implosionTransition.active) return;
+        if (zoomTransition.active) return;
 
         pointer.x = e.clientX;
         pointer.y = e.clientY;
         updateHoveredNode();
 
-        if (hoveredNodeId) {
+        if (hoveredNodeId && SECTIONS[hoveredNodeId]) {
           hasActivated = true;
-          startImplodingStarToNode(hoveredNodeId);
+          startStreakingZoomNavigation(hoveredNodeId);
         } else if (isBeStill) {
           setMotionState(false);
         }
       });
 
+      // Bottom navigation buttons trigger the same streaking star zoom-in + synchronized 1.15s fade out
       document.querySelectorAll('[data-nav-target]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const targetId = btn.getAttribute('data-nav-target');
-          const dest = SECTIONS[targetId];
-          if (dest && dest.url) {
-            window.location.href = dest.url;
+          if (targetId && SECTIONS[targetId]) {
+            startStreakingZoomNavigation(targetId);
           }
         });
       });
@@ -1504,6 +1535,7 @@
       window.onload = function () {
         resizeCanvas();
         lastTimestamp = performance.now();
+        fadeInPage();
         requestAnimationFrame(animate);
       };
     })();
