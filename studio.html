@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paid Discovery &amp; COA Studio | Covenant Finance &amp; Advisory</title>
+  <title>Paid Discovery &amp; COA Studio | Universal Hands, LLC</title>
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -129,6 +129,11 @@
       z-index: 2;
     }
 
+    .hero-center {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
     .kicker {
       display: inline-block;
       padding: 5px 13px;
@@ -147,13 +152,34 @@
       font-family: 'Space Grotesk', sans-serif;
       font-size: clamp(1.9rem, 3.8vw, 2.65rem);
       line-height: 1.15;
-      margin: 0 0 10px;
+      margin: 0 0 12px;
+      text-align: center;
     }
 
     .lead {
       color: var(--text-muted);
-      max-width: 760px;
-      margin: 0 0 26px;
+      max-width: 740px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .client-context-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 12px;
+      padding: 11px 16px;
+      margin-bottom: 18px;
+      font-size: 0.86rem;
+      color: #e0f2fe;
+    }
+
+    .client-context-banner.visible {
+      display: flex;
     }
 
     .studio-toolbar {
@@ -402,31 +428,34 @@
     <div class="nav-wrap">
       <a class="brand" href="index.html">
         <span class="brand-dot"></span>
-        <span>COVENANT FINANCE &amp; ADVISORY</span>
+        <span>UNIVERSAL HANDS, LLC</span>
       </a>
       <nav class="nav-links">
         <a href="diagnostic.html">&larr; Tech Stack Diagnostic</a>
-        <a href="index.html">Cosmic Hub</a>
         <button type="button" id="mode-indicator" class="mode-btn" onclick="promptAdvisorMode()">
-          1-Time Domain Preview Gate
+          Advisor Workbench
         </button>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <span class="kicker">Paid Discovery &amp; Ledger Architecture</span>
-    <h1>Chart of Accounts (COA) Studio</h1>
-    <p class="lead">
-      Verify your company domain below to unlock your complimentary 1-time preview of our audit-ready Chart of Accounts architecture, or transition directly into our <strong>Google Sites Paid Services Portal</strong>.
-    </p>
+    <div class="hero-center">
+      <span class="kicker">Paid Discovery &amp; Ledger Architecture</span>
+      <h1>Chart of Accounts (COA) Studio</h1>
+      <p class="lead">
+        Verify your company domain below to unlock your complimentary 1-time preview of our audit-ready Chart of Accounts architecture, or schedule a <strong>Paid Discovery &amp; Custom Chart of Accounts Build</strong>.
+      </p>
+    </div>
+
+    <div id="client-context-banner" class="client-context-banner"></div>
 
     <div class="studio-toolbar">
       <div class="industry-group">
         <button type="button" class="ind-btn active" onclick="loadTemplate('service', this)">Service &amp; Consulting COA</button>
         <button type="button" class="ind-btn" onclick="loadTemplate('inventory', this)">Product &amp; Inventory / COGS COA</button>
       </div>
-      <a href="https://sites.google.com/view/universalhands-portal" target="_blank" rel="noopener" class="btn-paid-portal">
+      <a href="https://universalhands.com/paid-discovery.html" class="btn-paid-portal">
         Book Paid Discovery / Continue to Paid Services &#8599;
       </a>
     </div>
@@ -452,7 +481,7 @@
           <div id="gate-status" class="gate-status"></div>
 
           <div class="gate-divider">
-            <a href="https://sites.google.com/view/universalhands-portal" target="_blank" rel="noopener" class="btn-paid-portal">
+            <a href="https://universalhands.com/paid-discovery.html" class="btn-paid-portal">
               Book Paid Discovery / Continue to Paid Services &#8599;
             </a>
 
@@ -699,7 +728,7 @@
     /* COA Studio & Domain Verification Logic */
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzj9BHl-up6kxmz-a51mMFtLseWpnITlLhhm-baYRsg-907x2jhP_ZA3p09eoMpY9N-/exec";
     const ADVISOR_KEY = "UH-ADVISOR-2026";
-    const PAID_PORTAL_URL = "https://sites.google.com/view/universalhands-portal";
+    const PAID_DISCOVERY_URL = "https://universalhands.com/paid-discovery.html";
 
     const TEMPLATES = {
       service: [
@@ -755,7 +784,7 @@
       const btn = document.getElementById("unlock-btn");
 
       statusEl.style.color = "#bae6fd";
-      statusEl.textContent = "Verifying business domain with Covenant Finance...";
+      statusEl.textContent = "Verifying business domain with Universal Hands, LLC...";
       btn.disabled = true;
 
       try {
@@ -772,11 +801,11 @@
           badge.textContent = "1-Time Preview Active";
         } else {
           statusEl.style.color = "#fda4af";
-          statusEl.textContent = data.reason || "Access restricted. Please continue to our Paid Services Portal.";
+          statusEl.textContent = data.reason || "Access restricted. Please book Paid Discovery to continue.";
         }
       } catch (err) {
         statusEl.style.color = "#fda4af";
-        statusEl.textContent = "Unable to verify right now. Please try again or continue to Paid Services.";
+        statusEl.textContent = "Unable to verify right now. Please try again or continue to Paid Discovery.";
       } finally {
         btn.disabled = false;
       }
@@ -798,7 +827,7 @@
       document.getElementById("preview-gate").classList.remove("hidden");
       document.getElementById("advisor-bar").classList.remove("visible");
       const badge = document.getElementById("mode-indicator");
-      badge.textContent = "1-Time Domain Preview Gate";
+      badge.textContent = "Advisor Workbench";
       badge.classList.remove("advisor-active");
     }
 
@@ -838,13 +867,32 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "Covenant_Finance_COA.csv";
+      a.download = "Universal_Hands_COA.csv";
       a.click();
     }
 
     (function initStudio() {
       renderTable();
       const params = new URLSearchParams(window.location.search);
+      const ref = params.get("ref");
+      const client = params.get("client");
+      const platform = params.get("platform");
+
+      if (client) {
+        const nameInput = document.getElementById("prospect-name");
+        if (nameInput) nameInput.value = client;
+      }
+
+      if (ref || client || platform) {
+        const banner = document.getElementById("client-context-banner");
+        const parts = [];
+        if (ref) parts.push(`Diagnostic Ref #${ref}`);
+        if (client) parts.push(`Client: ${client}`);
+        if (platform) parts.push(`Matched Platform: ${platform}`);
+        banner.textContent = parts.join("  •  ");
+        banner.classList.add("visible");
+      }
+
       if (params.get("advisorKey") === ADVISOR_KEY || localStorage.getItem("uh_advisor_unlocked") === "true") {
         enableAdvisorMode();
       }
