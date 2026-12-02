@@ -75,20 +75,6 @@
       font-family: 'Space Grotesk', sans-serif;
     }
 
-    @keyframes pulseRing {
-      0% { transform: scale(0.85); opacity: 0.85; }
-      70% { transform: scale(1.9); opacity: 0; }
-      100% { transform: scale(1.9); opacity: 0; }
-    }
-    .pulse-ring::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 9999px;
-      border: 1px solid currentColor;
-      animation: pulseRing 2.2s infinite ease-out;
-    }
-
     /* Synchronized UI Chrome Fade-Out during Interactive Object Implosion */
     #site-header, #site-footer {
       transition: opacity 0.55s cubic-bezier(0.55, 0.03, 0.85, 0.25);
@@ -104,11 +90,7 @@
   <div class="space-backdrop"></div>
   <canvas id="cosmic-stage" aria-label="Interactive UNI Cosmic Navigation Graphic"></canvas>
 
-  <header id="site-header" class="fixed top-0 left-0 right-0 z-20 flex items-center justify-between px-5 py-4 sm:px-8 pointer-events-none">
-    <div class="flex items-center gap-3 pointer-events-auto">
-      <div class="relative w-2.5 h-2.5 rounded-full bg-indigo-400 text-indigo-400 pulse-ring"></div>
-    </div>
-
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-20 flex items-center justify-center px-5 py-4 sm:px-8 pointer-events-none">
     <div class="flex items-center gap-2 sm:gap-3 pointer-events-auto">
       <button
         id="be-still-btn"
@@ -117,14 +99,6 @@
       >
         <span id="be-still-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
         <span id="be-still-label">BE STILL</span>
-      </button>
-
-      <button
-        id="toggle-hints-btn"
-        class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-indigo-100/90 transition flex items-center justify-center"
-        aria-label="Toggle Hotspots"
-      >
-        <span class="w-2 h-2 rounded-full bg-pink-400"></span>
       </button>
     </div>
   </header>
@@ -1521,9 +1495,11 @@
         setMotionState(!isBeStill);
       });
 
-      toggleHintsBtn.addEventListener('click', () => {
-        showHotspots = !showHotspots;
-      });
+      if (toggleHintsBtn) {
+        toggleHintsBtn.addEventListener('click', () => {
+          showHotspots = !showHotspots;
+        });
+      }
 
       window.onload = function () {
         resizeCanvas();
