@@ -112,11 +112,11 @@
     <div class="flex items-center gap-2 sm:gap-3 pointer-events-auto">
       <button
         id="be-still-btn"
-        class="px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-indigo-500/25 border border-indigo-400/50 text-white hover:bg-indigo-500/35 transition flex items-center gap-2"
+        class="px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-white/5 hover:bg-white/10 border border-white/15 text-indigo-100/90 transition flex items-center gap-2"
         aria-label="Toggle Motion"
       >
-        <span id="be-still-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-        <span id="be-still-label">IN MOTION</span>
+        <span id="be-still-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span id="be-still-label">BE STILL</span>
       </button>
 
       <button
@@ -190,19 +190,29 @@
       }
       const grainPattern = ctx.createPattern(grainCanvas, 'repeat');
 
+      // Gentle Rotating & Sparkling Stars
       const STAR_COUNT = 260;
-      const stars = Array.from({ length: STAR_COUNT }, () => ({
-        x: (Math.random() - 0.5) * 2.4,
-        y: (Math.random() - 0.5) * 2.4,
-        z: Math.random() * 1.0 + 0.05,
-        size: Math.random() * 1.6 + 0.4,
-        tint: Math.random() > 0.75 ? '#a5b4fc' : Math.random() > 0.85 ? '#f9a8d4' : '#ffffff'
-      }));
+      const stars = Array.from({ length: STAR_COUNT }, () => {
+        const x = (Math.random() - 0.5) * 2.4;
+        const y = (Math.random() - 0.5) * 2.4;
+        return {
+          orbitR: Math.hypot(x, y),
+          angle: Math.atan2(y, x),
+          rotSpeed: (Math.random() * 0.008 + 0.003) * (Math.random() > 0.2 ? 1 : -1),
+          z: Math.random() * 1.0 + 0.06,
+          size: Math.random() * 1.8 + 0.55,
+          twinklePhase: Math.random() * Math.PI * 2,
+          twinkleSpeed: Math.random() * 1.8 + 0.8,
+          sparkleCross: Math.random() > 0.65,
+          tint: Math.random() > 0.72 ? '#a5b4fc' : Math.random() > 0.85 ? '#f9a8d4' : '#ffffff'
+        };
+      });
 
+      // Slow Twirling Spiral Galaxies in Background
       const galaxies = [
-        { bx: -0.78, by: -0.48, z: 0.35, rot: 0.45, scale: 1.0, coreColor: 'rgba(196, 181, 253, 0.55)', armColor: 'rgba(99, 102, 241, 0.22)' },
-        { bx: 0.82, by: -0.42, z: 0.72, rot: -0.62, scale: 0.85, coreColor: 'rgba(244, 114, 182, 0.48)', armColor: 'rgba(139, 92, 246, 0.2)' },
-        { bx: 0.68, by: 0.58, z: 0.52, rot: 0.28, scale: 0.95, coreColor: 'rgba(147, 197, 253, 0.5)', armColor: 'rgba(79, 70, 229, 0.2)' }
+        { bx: -0.78, by: -0.48, z: 0.35, rot: 0.45, twirlSpeed: 0.12, scale: 1.05, coreColor: 'rgba(196, 181, 253, 0.72)', armColor: 'rgba(99, 102, 241, 0.28)' },
+        { bx: 0.82, by: -0.42, z: 0.68, rot: -0.62, twirlSpeed: -0.10, scale: 0.90, coreColor: 'rgba(244, 114, 182, 0.65)', armColor: 'rgba(139, 92, 246, 0.25)' },
+        { bx: 0.68, by: 0.58, z: 0.50, rot: 0.28, twirlSpeed: 0.14, scale: 1.0, coreColor: 'rgba(147, 197, 253, 0.68)', armColor: 'rgba(79, 70, 229, 0.26)' }
       ];
 
       // Pre-seeded inward star filaments for the interactive object imploding star transition
@@ -222,20 +232,20 @@
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
       let time = 0;
 
-      // Nothing happens until the screen is clicked on
-      let hasActivated = false;
+      // Active in motion by default
+      let hasActivated = true;
       let burstElapsed = 0;
-      let burstCompleted = false;
+      let burstCompleted = true;
       const BURST_DURATION = 5.4;
 
-      // Orbiting Objects Rotation State (0.8x rotation speed once activated)
+      // Orbiting Objects Rotation State (First-step slower rate: 0.45x)
       let electronTime = 0;
-      const ORBIT_RATE_SCALE = 0.8;
+      const ORBIT_RATE_SCALE = 0.45;
 
       let planetTime = 0;
       let lastTimestamp = performance.now();
       let speedMultiplier = 1.0;
-      let isBeStill = true;
+      let isBeStill = false;
       let showHotspots = false;
       let hoveredNodeId = null;
       const pointer = { x: -9999, y: -9999, active: false };
@@ -273,39 +283,41 @@
       function drawSpaceBackground(t, dt, cx, cy) {
         const focal = Math.min(width, height) * 0.75;
 
+        // 1. Slow Twirling Spiral Galaxies in Background
         for (let i = 0; i < galaxies.length; i++) {
           const g = galaxies[i];
-          g.z -= dt * 0.004;
-          if (g.z <= 0.08) g.z = 1.0;
+          g.rot += dt * g.twirlSpeed;
+          g.z -= dt * 0.002;
+          if (g.z <= 0.14) g.z = 0.92;
           const perspective = 1 / g.z;
           const sx = cx + g.bx * focal * 0.55 * perspective;
           const sy = cy + g.by * focal * 0.55 * perspective;
-          const r = 22 * g.scale * perspective;
+          const r = 25 * g.scale * perspective;
           const fade = Math.min(1, (1 - g.z) * 2.5) * Math.min(1, g.z * 4);
 
           if (r > 2 && fade > 0.02) {
             ctx.save();
             ctx.translate(sx, sy);
-            ctx.rotate(g.rot + t * 0.008 * (i % 2 === 0 ? 1 : -1));
-            ctx.globalAlpha = fade * 0.75;
-            ctx.scale(1, 0.42);
+            ctx.scale(1, 0.45);
+            ctx.rotate(g.rot);
+            ctx.globalAlpha = fade * 0.85;
 
-            const discGrad = ctx.createRadialGradient(0, 0, r * 0.05, 0, 0, r * 1.6);
+            const discGrad = ctx.createRadialGradient(0, 0, r * 0.05, 0, 0, r * 1.65);
             discGrad.addColorStop(0, g.coreColor);
             discGrad.addColorStop(0.45, g.armColor);
             discGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
             ctx.fillStyle = discGrad;
             ctx.beginPath();
-            ctx.arc(0, 0, r * 1.6, 0, Math.PI * 2);
+            ctx.arc(0, 0, r * 1.65, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.strokeStyle = g.coreColor;
-            ctx.lineWidth = Math.max(0.8, r * 0.06);
-            for (let arm = 0; arm < 2; arm++) {
+            ctx.lineWidth = Math.max(1.0, r * 0.065);
+            for (let arm = 0; arm < 3; arm++) {
               ctx.beginPath();
-              for (let a = 0; a < Math.PI * 2.2; a += 0.25) {
-                const armR = (a / (Math.PI * 2.2)) * r * 1.35;
-                const theta = a + arm * Math.PI;
+              for (let a = 0; a < Math.PI * 2.5; a += 0.2) {
+                const armR = (a / (Math.PI * 2.5)) * r * 1.4;
+                const theta = a + (arm * Math.PI * 2) / 3;
                 const ax = Math.cos(theta) * armR;
                 const ay = Math.sin(theta) * armR;
                 if (a === 0) ctx.moveTo(ax, ay);
@@ -317,40 +329,57 @@
           }
         }
 
-        const warpSpeed = 0.025;
+        // 2. Gentle Rotating & Sparkling Stars
+        const warpSpeed = 0.010;
         for (let i = 0; i < stars.length; i++) {
           const s = stars[i];
           const prevZ = s.z;
+          const prevAngle = s.angle;
+
+          s.angle += dt * s.rotSpeed;
+          s.twinklePhase += dt * s.twinkleSpeed;
           s.z -= dt * warpSpeed;
-          if (s.z <= 0.03) {
-            s.x = (Math.random() - 0.5) * 2.4;
-            s.y = (Math.random() - 0.5) * 2.4;
+
+          if (s.z <= 0.04) {
+            const rx = (Math.random() - 0.5) * 2.4;
+            const ry = (Math.random() - 0.5) * 2.4;
+            s.orbitR = Math.hypot(rx, ry);
+            s.angle = Math.atan2(ry, rx);
             s.z = 1.0;
             continue;
           }
 
-          const sx = cx + (s.x / s.z) * focal;
-          const sy = cy + (s.y / s.z) * focal;
+          const curX = Math.cos(s.angle) * s.orbitR;
+          const curY = Math.sin(s.angle) * s.orbitR;
+          const sx = cx + (curX / s.z) * focal;
+          const sy = cy + (curY / s.z) * focal;
 
           if (sx < -40 || sx > width + 40 || sy < -40 || sy > height + 40) {
-            s.x = (Math.random() - 0.5) * 2.4;
-            s.y = (Math.random() - 0.5) * 2.4;
+            const rx = (Math.random() - 0.5) * 2.4;
+            const ry = (Math.random() - 0.5) * 2.4;
+            s.orbitR = Math.hypot(rx, ry);
+            s.angle = Math.atan2(ry, rx);
             s.z = 1.0;
             continue;
           }
 
-          const px = cx + (s.x / prevZ) * focal;
-          const py = cy + (s.y / prevZ) * focal;
-          const depthFactor = 1 - s.z;
-          const alpha = Math.min(0.95, depthFactor * 1.15);
-          const radius = Math.max(0.4, s.size * (0.35 + depthFactor * 1.35));
+          const prevX = Math.cos(prevAngle) * s.orbitR;
+          const prevY = Math.sin(prevAngle) * s.orbitR;
+          const px = cx + (prevX / prevZ) * focal;
+          const py = cy + (prevY / prevZ) * focal;
 
+          const depthFactor = 1 - s.z;
+          const sparkle = 0.48 + 0.52 * Math.sin(s.twinklePhase);
+          const alpha = Math.min(1, (0.35 + depthFactor * 0.9) * sparkle);
+          const radius = Math.max(0.5, s.size * (0.4 + depthFactor * 1.25) * (0.78 + 0.42 * sparkle));
+
+          ctx.save();
           ctx.globalAlpha = alpha;
           ctx.strokeStyle = s.tint;
           ctx.fillStyle = s.tint;
 
-          if (depthFactor > 0.45 && dt > 0) {
-            ctx.lineWidth = radius * 0.9;
+          if (depthFactor > 0.52 && dt > 0) {
+            ctx.lineWidth = radius * 0.8;
             ctx.beginPath();
             ctx.moveTo(px, py);
             ctx.lineTo(sx, sy);
@@ -358,8 +387,20 @@
           }
 
           ctx.beginPath();
-          ctx.arc(sx, sy, radius * 0.7, 0, Math.PI * 2);
+          ctx.arc(sx, sy, radius * 0.72, 0, Math.PI * 2);
           ctx.fill();
+
+          if (s.sparkleCross && sparkle > 0.78) {
+            const flareLen = radius * 3.1 * sparkle;
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(sx - flareLen, sy);
+            ctx.lineTo(sx + flareLen, sy);
+            ctx.moveTo(sx, sy - flareLen);
+            ctx.lineTo(sx, sy + flareLen);
+            ctx.stroke();
+          }
+          ctx.restore();
         }
         ctx.globalAlpha = 1;
 
@@ -420,7 +461,7 @@
         }
       }
 
-      function drawRingedPlanet(x, y, radius, tiltAngle, planetType) {
+      function drawRingedPlanet(x, y, radius, tiltAngle, planetType, spinPhase) {
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(tiltAngle);
@@ -486,15 +527,55 @@
             ctx.fillStyle = colors[b];
             ctx.fillRect(-radius, bands[b] * radius, radius * 2, radius * 0.16);
           }
-          ctx.fillStyle = 'rgba(23, 27, 79, 0.55)';
-          ctx.beginPath();
-          ctx.ellipse(radius * 0.22, radius * 0.14, radius * 0.24, radius * 0.13, 0.1, 0, Math.PI * 2);
-          ctx.fill();
+
+          for (let sIdx = 0; sIdx < 2; sIdx++) {
+            const ang = spinPhase + sIdx * Math.PI;
+            const lonX = Math.sin(ang) * radius * 0.72;
+            const facing = Math.cos(ang);
+            if (facing > -0.2) {
+              ctx.globalAlpha = Math.max(0.15, (facing + 0.2) * 0.65);
+              ctx.fillStyle = sIdx === 0 ? 'rgba(23, 27, 79, 0.75)' : 'rgba(191, 219, 254, 0.55)';
+              ctx.beginPath();
+              ctx.ellipse(
+                lonX,
+                sIdx === 0 ? radius * 0.14 : -radius * 0.22,
+                radius * 0.26 * Math.max(0.22, Math.abs(facing)),
+                radius * 0.13,
+                0.1,
+                0,
+                Math.PI * 2
+              );
+              ctx.fill();
+            }
+          }
+          ctx.globalAlpha = 1;
         } else {
           ctx.fillStyle = 'rgba(199, 210, 254, 0.24)';
           ctx.fillRect(-radius, -radius * 0.25, radius * 2, radius * 0.22);
           ctx.fillStyle = 'rgba(55, 48, 163, 0.28)';
           ctx.fillRect(-radius, radius * 0.18, radius * 2, radius * 0.24);
+
+          for (let uIdx = 0; uIdx < 2; uIdx++) {
+            const ang = -spinPhase * 1.15 + uIdx * Math.PI;
+            const lonX = Math.sin(ang) * radius * 0.72;
+            const facing = Math.cos(ang);
+            if (facing > -0.2) {
+              ctx.globalAlpha = Math.max(0.15, (facing + 0.2) * 0.65);
+              ctx.fillStyle = uIdx === 0 ? 'rgba(224, 231, 255, 0.65)' : 'rgba(56, 189, 248, 0.55)';
+              ctx.beginPath();
+              ctx.ellipse(
+                lonX,
+                uIdx === 0 ? -radius * 0.15 : radius * 0.22,
+                radius * 0.24 * Math.max(0.22, Math.abs(facing)),
+                radius * 0.12,
+                -0.12,
+                0,
+                Math.PI * 2
+              );
+              ctx.fill();
+            }
+          }
+          ctx.globalAlpha = 1;
         }
         ctx.restore();
 
@@ -665,7 +746,7 @@
         ctx.lineWidth = tubeWidth;
         ctx.stroke();
 
-        const flowAngle = t * (ringIndex === 0 ? 1.15 : -1.05) + ringIndex * 1.7;
+        const flowAngle = t * (ringIndex === 0 ? 0.65 : -0.60) + ringIndex * 1.7;
         const gx = Math.cos(flowAngle) * rx;
         const gy = Math.sin(flowAngle) * ry;
         const ringGrad = ctx.createLinearGradient(-gx, -gy, gx, gy);
@@ -691,7 +772,7 @@
         ctx.restore();
       }
 
-      // Non-Looping Ring-Bounded "Let There Be Light" Sequence (starts only when screen is clicked):
+      // Non-Looping Ring-Bounded "Let There Be Light" Sequence
       function drawRingBoundedLightBurst(cx, cy, S, elapsed) {
         if (!hasActivated || burstCompleted || elapsed >= BURST_DURATION) {
           if (hasActivated && elapsed >= BURST_DURATION) {
@@ -827,12 +908,10 @@
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
 
-        // Phase 1: Gravitational inward pull & active scene collapse (t: 0.0 -> 0.72)
         if (t < 0.72) {
           const p = t / 0.72;
           const easeIn = p * p * (2.2 - 1.2 * p);
 
-          // Collapsing outer gravitational ring
           const ringR = Math.max(4, 240 * (1 - easeIn));
           ctx.strokeStyle = `rgba(196, 181, 253, ${(0.25 + p * 0.72).toFixed(3)})`;
           ctx.lineWidth = 1.6 + p * 2.5;
@@ -840,7 +919,6 @@
           ctx.arc(fx, fy, ringR, 0, Math.PI * 2);
           ctx.stroke();
 
-          // Inward-rushing star filaments pulling into the clicked object
           for (let i = 0; i < implosionFilaments.length; i++) {
             const fil = implosionFilaments[i];
             const headDist = fil.dist * (1 - easeIn);
@@ -859,7 +937,6 @@
             ctx.stroke();
           }
 
-          // Concentrating core glow at clicked object center
           const coreR = 8 + p * 26;
           const coreGrad = ctx.createRadialGradient(fx, fy, 0, fx, fy, coreR);
           coreGrad.addColorStop(0, `rgba(255, 255, 255, ${(0.35 + p * 0.65).toFixed(3)})`);
@@ -870,9 +947,7 @@
           ctx.beginPath();
           ctx.arc(fx, fy, coreR, 0, Math.PI * 2);
           ctx.fill();
-        }
-        // Phase 2: Singularity flash & outgoing bloom into destination page (t: 0.72 -> 1.0)
-        else {
+        } else {
           const p = (t - 0.72) / 0.28;
           const easeOut = 1 - Math.pow(1 - p, 2.5);
           const flashR = 32 + easeOut * Math.hypot(width, height) * 0.85;
@@ -957,7 +1032,7 @@
 
           ctx.save();
           ctx.globalAlpha = isHovered ? 1 : depthAlpha;
-          renderSingleElectron(el.id, pos.x, pos.y, baseR, isHovered, cx, cy);
+          renderSingleElectron(el.id, pos.x, pos.y, baseR, isHovered, cx, cy, t);
           ctx.restore();
 
           positions.push({ id: el.id, label: el.label, x: pos.x, y: pos.y, r: baseR });
@@ -966,11 +1041,13 @@
         return positions;
       }
 
-      function renderSingleElectron(id, x, y, r, isHovered, starX, starY) {
+      function renderSingleElectron(id, x, y, r, isHovered, starX, starY, t) {
         ctx.save();
         ctx.translate(x, y);
 
         if (id === 'electron1') {
+          // Slow Rotating & Sparkling Star Cluster Node
+          ctx.rotate(t * 0.15);
           const halo = ctx.createRadialGradient(0, 0, r * 0.08, 0, 0, r * 1.65);
           halo.addColorStop(0, isHovered ? 'rgba(165, 180, 252, 0.68)' : 'rgba(99, 102, 241, 0.42)');
           halo.addColorStop(0.55, 'rgba(79, 70, 229, 0.18)');
@@ -1003,7 +1080,8 @@
             const st = clusterStars[s];
             const sx = st.dx * r;
             const sy = st.dy * r;
-            const starR = Math.max(1.1, st.sr * r);
+            const pulse = 0.72 + 0.35 * Math.sin(t * 2.2 + s * 1.3);
+            const starR = Math.max(1.1, st.sr * r * pulse);
 
             const sGlow = ctx.createRadialGradient(sx, sy, 0, sx, sy, starR * 2.4);
             sGlow.addColorStop(0, st.col);
@@ -1032,6 +1110,7 @@
         }
 
         if (id === 'electron3') {
+          // Slow Twirling Spiral Galaxy Node
           const galHalo = ctx.createRadialGradient(0, 0, r * 0.08, 0, 0, r * 1.6);
           galHalo.addColorStop(0, isHovered ? 'rgba(216, 180, 254, 0.65)' : 'rgba(139, 92, 246, 0.40)');
           galHalo.addColorStop(0.6, 'rgba(79, 70, 229, 0.16)');
@@ -1044,6 +1123,7 @@
           ctx.save();
           ctx.rotate(-0.48);
           ctx.scale(1.0, 0.54);
+          ctx.rotate(t * 0.35);
 
           const disc = ctx.createRadialGradient(0, 0, r * 0.05, 0, 0, r * 1.1);
           disc.addColorStop(0, 'rgba(255, 247, 237, 0.95)');
@@ -1095,7 +1175,7 @@
           return;
         }
 
-        // Node II (About Us): Crystalline Moon Sphere
+        // Node II (About Us): Slow Spinning Crystalline Moon Sphere
         const lightAngle = Math.atan2(starY - y, starX - x);
         const lx = Math.cos(lightAngle) * r * 0.38;
         const ly = Math.sin(lightAngle) * r * 0.38;
@@ -1132,7 +1212,7 @@
         ctx.arc(0, 0, r, 0, Math.PI * 2);
         ctx.clip();
 
-        ctx.rotate(theme.tilt);
+        ctx.rotate(theme.tilt + t * 0.28);
         ctx.strokeStyle = isHovered ? 'rgba(125, 211, 252, 0.55)' : 'rgba(125, 211, 252, 0.32)';
         ctx.lineWidth = Math.max(1, r * 0.045);
 
@@ -1239,7 +1319,6 @@
 
         drawSpaceBackground(time, scaledDt, cx, cy);
 
-        // Synchronized collapse & fade-out of the active stage locked to the imploding star rate
         ctx.save();
         if (implosionTransition.active) {
           const collapsePhase = Math.min(1, implosionTransition.progress / 0.72);
@@ -1268,17 +1347,18 @@
         drawLetterU(cx, cy, S);
         drawLetterI(cx, cy, S);
 
-        const planetOrbitAngle = planetTime * 0.16 - 0.72;
+        const planetOrbitAngle = planetTime * 0.08 - 0.72;
         const planetOrbitRx = S * 0.485;
         const planetOrbitRy = S * 0.455;
+        const planetSpin = planetTime * 0.45;
 
         const p1X = cx + Math.cos(planetOrbitAngle) * planetOrbitRx;
         const p1Y = cy + Math.sin(planetOrbitAngle) * planetOrbitRy;
-        drawRingedPlanet(p1X, p1Y, S * 0.027, 0.46, 'saturn');
+        drawRingedPlanet(p1X, p1Y, S * 0.027, 0.46, 'saturn', planetSpin);
 
         const p2X = cx + Math.cos(planetOrbitAngle + Math.PI) * planetOrbitRx;
         const p2Y = cy + Math.sin(planetOrbitAngle + Math.PI) * planetOrbitRy;
-        drawRingedPlanet(p2X, p2Y, S * 0.024, -1.18, 'uranus');
+        drawRingedPlanet(p2X, p2Y, S * 0.024, -1.18, 'uranus', planetSpin);
 
         const electronPositions = drawOrbitingElectrons(
           cx,
@@ -1308,7 +1388,6 @@
 
         ctx.restore();
 
-        // Render imploding star overlay when an interactive cosmic object is clicked
         if (implosionTransition.active) {
           drawImplodingStarTransition(
             implosionTransition.progress,
@@ -1356,7 +1435,6 @@
         }
       }
 
-      // Imploding star + simultaneous active page fade-out (triggered ONLY by clicking interactive objects on main screen)
       function startImplodingStarToNode(sectionId) {
         if (implosionTransition.active) return;
 
@@ -1414,7 +1492,6 @@
         canvas.style.cursor = 'default';
       });
 
-      // Clicking an interactive cosmic object on the main screen triggers the imploding star + fade transition
       canvas.addEventListener('click', (e) => {
         if (implosionTransition.active) return;
 
@@ -1430,7 +1507,6 @@
         }
       });
 
-      // Footer navigation pills navigate directly without triggering the imploding star effect
       document.querySelectorAll('[data-nav-target]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const targetId = btn.getAttribute('data-nav-target');
