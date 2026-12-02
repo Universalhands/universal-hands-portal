@@ -15,7 +15,7 @@
       --card-border: rgba(139, 92, 246, 0.34);
       --accent: #8b5cf6;
       --accent-soft: #c4b5fd;
-      --crawl-gold: #ddd6fe;
+      --crawl-gold: #ede9fe;
       --text-main: #f8fafc;
       --text-muted: #cbd5e1;
       --text-dim: #94a3b8;
@@ -133,7 +133,7 @@
     .container {
       position: relative;
       z-index: 2;
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 40px 20px 64px;
     }
@@ -172,91 +172,67 @@
       margin: 0 auto;
     }
 
-    /* Crawl Controls */
-    .crawl-controls {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 22px 0 16px;
-    }
-
-    .ctrl-btn {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent-soft);
-      background: rgba(16, 14, 38, 0.82);
-      border: 1px solid rgba(139, 92, 246, 0.4);
-      border-radius: 999px;
-      padding: 7px 16px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .ctrl-btn:hover {
-      color: #ffffff;
-      background: rgba(139, 92, 246, 0.28);
-      border-color: rgba(196, 181, 253, 0.65);
-      box-shadow: 0 0 16px rgba(139, 92, 246, 0.3);
-    }
-
-    /* Star Wars Perspective Crawl Viewport */
+    /* Perspective Crawl Viewport (WCAG 2.2.2 Accessible) */
     .crawl-stage {
       position: relative;
       width: 100%;
-      height: 540px;
-      margin: 0 auto 36px;
+      height: 580px;
+      margin: 12px auto 36px;
       overflow: hidden;
-      perspective: 360px;
-      perspective-origin: 50% 22%;
+      cursor: pointer;
+      border-radius: 16px;
+      perspective: 420px;
+      perspective-origin: 50% 20%;
       -webkit-mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(0, 0, 0, 0.25) 14%,
-        rgba(0, 0, 0, 0.9) 34%,
-        #000000 52%,
-        #000000 90%,
+        rgba(0, 0, 0, 0.3) 10%,
+        rgba(0, 0, 0, 0.92) 26%,
+        #000000 42%,
+        #000000 92%,
         transparent 100%
       );
       mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(0, 0, 0, 0.25) 14%,
-        rgba(0, 0, 0, 0.9) 34%,
-        #000000 52%,
-        #000000 90%,
+        rgba(0, 0, 0, 0.3) 10%,
+        rgba(0, 0, 0, 0.92) 26%,
+        #000000 42%,
+        #000000 92%,
         transparent 100%
       );
+    }
+
+    .crawl-stage:focus-visible {
+      outline: 2px solid var(--accent-soft);
+      outline-offset: 6px;
     }
 
     .crawl-plane {
       position: absolute;
       top: 0;
       left: 50%;
-      width: min(92vw, 720px);
+      width: min(94vw, 840px);
       transform-origin: 50% 100%;
-      transform: translateX(-50%) rotateX(24deg);
+      transform: translateX(-50%) rotateX(19deg);
       transform-style: preserve-3d;
     }
 
     .crawl-track {
       will-change: transform;
-      animation: starWarsCrawl 46s linear infinite;
-      padding-bottom: 60px;
+      animation: cosmicCrawl 65s linear infinite;
+      padding-bottom: 80px;
     }
 
-    .crawl-stage.is-paused .crawl-track,
-    .crawl-stage:hover .crawl-track {
+    .crawl-stage:hover .crawl-track,
+    .crawl-stage:focus .crawl-track,
+    .crawl-stage.is-paused .crawl-track {
       animation-play-state: paused;
     }
 
-    @keyframes starWarsCrawl {
+    @keyframes cosmicCrawl {
       0% {
-        transform: translateY(520px);
+        transform: translateY(560px);
       }
       100% {
         transform: translateY(-100%);
@@ -266,23 +242,23 @@
     /* Cosmic Crawl Typography */
     .crawl-header {
       text-align: center;
-      margin-bottom: 34px;
+      margin-bottom: 42px;
     }
 
     .crawl-episode {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+      font-size: clamp(1.25rem, 2.6vw, 1.65rem);
       font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--accent);
       text-shadow: 0 0 18px rgba(139, 92, 246, 0.75);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .crawl-main-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+      font-size: clamp(2.35rem, 5vw, 3.55rem);
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -295,7 +271,7 @@
     }
 
     .crawl-chapter {
-      margin-bottom: 34px;
+      margin-bottom: 44px;
     }
 
     .crawl-chapter:last-child {
@@ -304,21 +280,21 @@
 
     .crawl-era {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-size: clamp(1.35rem, 2.8vw, 1.8rem);
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--accent-soft);
       text-shadow: 0 0 14px rgba(139, 92, 246, 0.65);
-      margin: 0 0 10px;
+      margin: 0 0 14px;
       text-align: center;
     }
 
     .crawl-chapter p {
       font-family: 'Inter', sans-serif;
-      font-size: clamp(1.1rem, 2.2vw, 1.38rem);
+      font-size: clamp(1.42rem, 2.9vw, 1.92rem);
       font-weight: 700;
-      line-height: 1.65;
+      line-height: 1.58;
       letter-spacing: 0.02em;
       text-align: justify;
       color: var(--crawl-gold);
@@ -331,58 +307,10 @@
       text-shadow: 0 0 16px rgba(196, 181, 253, 0.85);
     }
 
-    /* Static Reader View Mode (Accessibility / Quick Reading Toggle) */
-    .crawl-stage.is-static {
-      height: auto;
-      perspective: none;
-      -webkit-mask-image: none;
-      mask-image: none;
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 32px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-    }
-
-    .crawl-stage.is-static .crawl-plane {
-      position: static;
-      width: 100%;
-      transform: none;
-    }
-
-    .crawl-stage.is-static .crawl-track {
-      animation: none;
-      transform: none;
-      padding-bottom: 0;
-    }
-
-    .crawl-stage.is-static .crawl-chapter {
-      padding-left: 22px;
-      border-left: 2px solid rgba(139, 92, 246, 0.45);
-    }
-
-    .crawl-stage.is-static .crawl-era {
-      text-align: left;
-      font-size: 0.85rem;
-    }
-
-    .crawl-stage.is-static .crawl-chapter p {
-      font-size: 0.98rem;
-      font-weight: 400;
-      text-align: left;
-      color: var(--text-muted);
-      text-shadow: none;
-    }
-
     @media (max-width: 720px) {
       .crawl-stage {
-        height: 460px;
-        perspective: 290px;
-      }
-      .crawl-stage.is-static {
-        padding: 24px 20px;
+        height: 490px;
+        perspective: 330px;
       }
     }
 
@@ -398,6 +326,7 @@
       }
       .crawl-stage {
         height: auto;
+        cursor: default;
         perspective: none;
         -webkit-mask-image: none;
         mask-image: none;
@@ -444,17 +373,17 @@
       <p class="lead">
         From hands-on service roots in Southeast Georgia to nationwide virtual operations and financial ledger architecture, Universal Hands, LLC has spent over two decades helping people and businesses work smarter.
       </p>
-
-      <div class="crawl-controls" role="group" aria-label="History Crawl Controls">
-        <button type="button" class="ctrl-btn" id="toggle-play">Pause Crawl</button>
-        <button type="button" class="ctrl-btn" id="restart-crawl">Restart Crawl</button>
-        <button type="button" class="ctrl-btn" id="toggle-view">Standard View</button>
-      </div>
     </div>
 
-    <section class="crawl-stage" id="crawl-stage" aria-label="Universal Hands Company History">
+    <section
+      class="crawl-stage"
+      id="crawl-stage"
+      role="region"
+      tabindex="0"
+      aria-label="Universal Hands Company History. Click, tap, or press Space or Enter to pause or resume scrolling."
+    >
       <div class="crawl-plane">
-        <div class="crawl-track" id="crawl-track">
+        <div class="crawl-track">
           <div class="crawl-header">
             <div class="crawl-episode">Our Journey &bull; Est. 2004</div>
             <h2 class="crawl-main-title">Universal Hands, LLC</h2>
@@ -491,34 +420,20 @@
   </main>
 
   <script>
-    /* Star Wars Crawl Interactive Controls */
+    /* WCAG 2.2.2 Tap & Keyboard Pause/Resume for Scrolling Text */
     (function () {
       const stage = document.getElementById('crawl-stage');
-      const track = document.getElementById('crawl-track');
-      const playBtn = document.getElementById('toggle-play');
-      const restartBtn = document.getElementById('restart-crawl');
-      const viewBtn = document.getElementById('toggle-view');
+      if (!stage) return;
 
-      if (!stage || !track) return;
-
-      playBtn.addEventListener('click', () => {
-        const paused = stage.classList.toggle('is-paused');
-        playBtn.textContent = paused ? 'Resume Crawl' : 'Pause Crawl';
+      stage.addEventListener('click', () => {
+        stage.classList.toggle('is-paused');
       });
 
-      restartBtn.addEventListener('click', () => {
-        stage.classList.remove('is-static', 'is-paused');
-        playBtn.textContent = 'Pause Crawl';
-        viewBtn.textContent = 'Standard View';
-        track.style.animation = 'none';
-        void track.offsetWidth; // Force reflow to restart CSS animation
-        track.style.animation = '';
-      });
-
-      viewBtn.addEventListener('click', () => {
-        const isStatic = stage.classList.toggle('is-static');
-        viewBtn.textContent = isStatic ? 'Crawl View' : 'Standard View';
-        playBtn.style.display = isStatic ? 'none' : 'inline-block';
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          stage.classList.toggle('is-paused');
+        }
       });
     })();
 
