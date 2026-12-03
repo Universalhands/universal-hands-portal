@@ -121,6 +121,12 @@
       color: #a7f3d0;
     }
 
+    .mode-btn.advisor-active:hover {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(248, 113, 113, 0.6);
+      color: #fecaca;
+    }
+
     .container {
       max-width: 1100px;
       margin: 0 auto;
@@ -158,7 +164,7 @@
 
     .lead {
       color: var(--text-muted);
-      max-width: 740px;
+      max-width: 680px;
       margin: 0 auto;
       text-align: center;
     }
@@ -432,7 +438,7 @@
       </a>
       <nav class="nav-links">
         <a href="diagnostic.html">&larr; Tech Stack Diagnostic</a>
-        <button type="button" id="mode-indicator" class="mode-btn" onclick="promptAdvisorMode()">
+        <button type="button" id="mode-indicator" class="mode-btn" onclick="toggleAdvisorMode()" title="Click to lock or unlock Advisor Workbench">
           Advisor Workbench
         </button>
       </nav>
@@ -441,10 +447,9 @@
 
   <main class="container">
     <div class="hero-center">
-      <span class="kicker">Paid Discovery &amp; Ledger Architecture</span>
       <h1>Chart of Accounts (COA) Studio</h1>
       <p class="lead">
-        Verify your company domain below to unlock your complimentary 1-time preview of our audit-ready Chart of Accounts architecture, or schedule a <strong>Paid Discovery &amp; Custom Chart of Accounts Build</strong>.
+        Verify your company domain to unlock a complimentary 1-time preview of our audit-ready ledger templates, or book a <strong>Paid Discovery &amp; Custom COA Build</strong>.
       </p>
     </div>
 
@@ -526,7 +531,7 @@
   </main>
 
   <script>
-    /* Live Cosmic Starfield & Galaxies Background */
+    /* Live Starfield & Galaxies Background */
     (function () {
       const canvas = document.getElementById('space-canvas');
       const ctx = canvas.getContext('2d');
@@ -817,18 +822,26 @@
       document.getElementById("preview-gate").classList.add("hidden");
       document.getElementById("advisor-bar").classList.add("visible");
       const badge = document.getElementById("mode-indicator");
-      badge.textContent = "Full Advisor Mode Active";
+      badge.textContent = "Full Advisor Mode Active (Click to Lock)";
       badge.classList.add("advisor-active");
     }
 
     function lockGate() {
       isAdvisor = false;
       localStorage.removeItem("uh_advisor_unlocked");
+      document.getElementById("advisor-pin").value = "";
+      document.getElementById("gate-status").textContent = "";
       document.getElementById("preview-gate").classList.remove("hidden");
       document.getElementById("advisor-bar").classList.remove("visible");
       const badge = document.getElementById("mode-indicator");
       badge.textContent = "Advisor Workbench";
       badge.classList.remove("advisor-active");
+
+      // Clean advisorKey from address bar if present so reload stays locked
+      if (window.history && window.history.replaceState) {
+        const cleanUrl = window.location.pathname;
+        window.history.replaceState({}, document.title, cleanUrl);
+      }
     }
 
     function unlockAdvisor() {
@@ -840,8 +853,11 @@
       }
     }
 
-    function promptAdvisorMode() {
-      if (isAdvisor) return;
+    function toggleAdvisorMode() {
+      if (isAdvisor) {
+        lockGate();
+        return;
+      }
       const pin = prompt("Enter Advisor Key:");
       if (pin === ADVISOR_KEY || pin === "74716") enableAdvisorMode();
     }
