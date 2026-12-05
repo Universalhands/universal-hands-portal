@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Execute Contractor Agreement — Universal Hands, LLC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #000000;
+      --card-bg: rgba(16, 14, 38, 0.85);
+      --card-border: rgba(139, 92, 246, 0.4);
+      --accent: #8b5cf6;
+      --accent-soft: #c4b5fd;
+      --text-main: #f4f5ff;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.65;
+    }
+
+    .space-backdrop {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(88, 92, 230, 0.14) 0%, rgba(28, 22, 68, 0.05) 38%, #000000 75%),
+        #000000;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      background: rgba(8, 10, 24, 0.86);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.25);
+    }
+
+    .nav-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+
+    .sign-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+    }
+
+    .kicker {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(196, 181, 253, 0.35);
+      color: var(--accent-soft);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin: 0 0 8px;
+      color: #ffffff;
+    }
+
+    .sub {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin: 0 0 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-soft);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent-soft);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #7c3aed;
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(196, 181, 253, 0.35);
+      color: #ddd6fe;
+      font-size: 0.8rem;
+      padding: 7px 13px;
+      margin-top: 8px;
+    }
+
+    .contract-box {
+      background: #141229;
+      border: 1px solid #3f3663;
+      border-radius: 14px;
+      padding: 20px;
+      margin: 20px 0;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      max-height: 340px;
+      overflow-y: auto;
+    }
+
+    .contract-box h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      color: #ffffff;
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .sow-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.85rem;
+    }
+
+    .sow-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.22);
+    }
+
+    .sow-table td:first-child {
+      color: var(--text-dim);
+      width: 38%;
+    }
+
+    canvas#sig-pad {
+      width: 100%;
+      height: 130px;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 2px solid var(--accent);
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 16px 0 18px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .status-banner {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #6ee7b7;
+      line-height: 1.5;
+    }
+
+    .status-banner.error {
+      color: #fca5a5;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .sign-card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="space-backdrop"></div>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="Arise.html">
+        <span class="brand-dot"></span>
+        <span>UNIVERSAL HANDS, LLC</span>
+      </a>
+      <span style="font-size:0.8rem; color:var(--accent-soft); font-weight:700;">Virtual Call Center Operations</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="sign-card">
+      <span class="kicker">Electronic Contract Execution</span>
+      <h1>Independent Contractor Agreement &amp; Schedule A</h1>
+      <p class="sub">
+        Review your client Statement of Work (SOW) terms and execute your agreement electronically prior to beginning live client servicing.
+      </p>
+
+      <div id="lookup-step">
+        <div class="grid-2">
+          <div>
+            <label for="signer-email">Email Address</label>
+            <input type="email" id="signer-email" placeholder="you@example.com" />
+          </div>
+          <div>
+            <label for="signer-token">Agreement Signing Code</label>
+            <input type="text" id="signer-token" placeholder="SIGN-123456" style="text-transform: uppercase; letter-spacing: 0.05em;" />
+          </div>
+        </div>
+        <button type="button" class="btn" id="load-doc-btn" style="margin-top: 14px;" onclick="loadContract()">
+          Load My Agreement
+        </button>
+      </div>
+
+      <div id="sign-step" style="display: none;">
+        <div class="contract-box" id="contract-preview"></div>
+
+        <div style="margin-bottom: 14px;">
+          <label for="typed-sig">Type Full Legal Name (Electronic Signature)</label>
+          <input type="text" id="typed-sig" placeholder="Type your full legal name exactly as shown above" />
+        </div>
+
+        <div>
+          <label>Draw Your Signature Below (Mouse or Touch)</label>
+          <canvas id="sig-pad" width="680" height="130"></canvas>
+          <button type="button" class="btn btn-ghost" onclick="clearPad()">Clear Signature Pad</button>
+        </div>
+
+        <label class="consent-row">
+          <input type="checkbox" id="esign-consent" style="margin-top: 4px;" />
+          <span>
+            I agree that my electronic signature above constitutes my legally binding signature under the U.S. ESIGN Act and UETA, and I accept all terms of the Universal Hands, LLC Independent Contractor Agreement &amp; Schedule A.
+          </span>
+        </label>
+
+        <button type="button" class="btn" id="submit-sig-btn" style="width: 100%;" onclick="submitSignature()">
+          Execute &amp; Submit Signed Agreement
+        </button>
+      </div>
+
+      <div class="status-banner" id="status-msg"></div>
+    </div>
+
+    <footer class="site-footer">
+      Universal Hands, LLC &bull; Virtual Call Center &amp; Operations &bull; Est. 2004
+    </footer>
+  </main>
+
+  <script>
+    const APPS_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+    const canvas = document.getElementById('sig-pad');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let hasDrawn = false;
+
+    ctx.strokeStyle = '#1f1d36';
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    canvas.addEventListener('mousedown', (e) => { drawing = true; hasDrawn = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener('mousemove', (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+    window.addEventListener('mouseup', () => { drawing = false; });
+
+    canvas.addEventListener('touchstart', (e) => { e.preventDefault(); drawing = true; hasDrawn = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+    canvas.addEventListener('touchmove', (e) => { e.preventDefault(); if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
+    window.addEventListener('touchend', () => { drawing = false; });
+
+    function clearPad() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hasDrawn = false;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const qEmail = params.get('email');
+      const qToken = params.get('token');
+      if (qEmail) document.getElementById('signer-email').value = qEmail;
+      if (qToken) document.getElementById('signer-token').value = qToken.toUpperCase();
+      if (qEmail && qToken) loadContract();
+    });
+
+    async function loadContract() {
+      const email = document.getElementById('signer-email').value.trim();
+      const token = document.getElementById('signer-token').value.trim().toUpperCase();
+      const status = document.getElementById('status-msg');
+      const btn = document.getElementById('load-doc-btn');
+      status.classList.remove('error');
+
+      if (!email || !token) {
+        status.classList.add('error');
+        status.textContent = 'Please enter both your email address and your Agreement Signing Code.';
+        return;
+      }
+
+      btn.disabled = true;
+      status.textContent = 'Retrieving your personalized agreement...';
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'fetch_contract_for_sign', email, token })
+        });
+        const data = await res.json();
+        if (data.status !== 'success') {
+          status.classList.add('error');
+          status.textContent = data.message || 'Agreement not found or already executed.';
+          btn.disabled = false;
+          return;
+        }
+
+        const c = data.contract;
+        document.getElementById('typed-sig').value = c.fullName || '';
+        document.getElementById('contract-preview').innerHTML = `
+          <h3>INDEPENDENT CONTRACTOR AGREEMENT &amp; SCHEDULE A</h3>
+          <p style="margin:0 0 10px;">
+            Between <strong>Universal Hands, LLC</strong> and <strong>${c.fullName}</strong> (${c.state}).
+          </p>
+          <p style="margin:0 0 12px; color:#cbd5e1;">
+            Contractor acknowledges independent 1099-NEC status, flow-down of Arise MSA and Client SOW obligations, strict PII/PCI/HIPAA confidentiality, equipment/hardwired network compliance, and bi-weekly settlement payout upon Arise disbursement.
+          </p>
+          <table class="sow-table">
+            <tr><td>Client Program:</td><td><strong>${c.clientName}</strong></td></tr>
+            <tr><td>SOW Service Window:</td><td>${c.sowStartDate} &ndash; ${c.sowEndDate}</td></tr>
+            <tr><td>Gross Arise SOW Rate:</td><td>${c.grossRate}</td></tr>
+            <tr><td>IBO Service / Admin Fee:</td><td>${c.serviceFee}</td></tr>
+            <tr><td>Net Contractor Rate:</td><td><strong style="color:#6ee7b7;">${c.netPayRate}</strong></td></tr>
+            <tr><td>Minimum Interval Commitment:</td><td>${c.minHours}</td></tr>
+            <tr><td>Client Equipment &amp; QA Demands:</td><td>${c.clientRequirements}</td></tr>
+            <tr><td>Special Program Notes:</td><td>${c.specialTerms}</td></tr>
+          </table>
+        `;
+        document.getElementById('lookup-step').style.display = 'none';
+        document.getElementById('sign-step').style.display = 'block';
+        status.textContent = '';
+      } catch (err) {
+        status.classList.add('error');
+        status.textContent = 'Connection error loading agreement. Please try again.';
+        btn.disabled = false;
+      }
+    }
+
+    async function submitSignature() {
+      const email = document.getElementById('signer-email').value.trim();
+      const token = document.getElementById('signer-token').value.trim().toUpperCase();
+      const signatureName = document.getElementById('typed-sig').value.trim();
+      const consent = document.getElementById('esign-consent').checked;
+      const status = document.getElementById('status-msg');
+      const btn = document.getElementById('submit-sig-btn');
+      status.classList.remove('error');
+
+      if (!signatureName) {
+        status.classList.add('error');
+        status.textContent = 'Please type your full legal name as your electronic signature.';
+        return;
+      }
+      if (!consent) {
+        status.classList.add('error');
+        status.textContent = 'Please check the ESIGN consent box before submitting.';
+        return;
+      }
+
+      btn.disabled = true;
+      status.textContent = 'Executing agreement and generating certified PDF...';
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'submit_esignature',
+            email,
+            token,
+            signatureName,
+            signatureImage: hasDrawn ? canvas.toDataURL('image/png') : '',
+            userAgent: navigator.userAgent
+          })
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          document.getElementById('sign-step').style.display = 'none';
+          status.textContent = `Agreement Executed (${data.auditId})! A signed PDF copy has been emailed to you and Universal Hands, LLC.`;
+        } else {
+          status.classList.add('error');
+          status.textContent = data.message || 'Unable to execute signature.';
+          btn.disabled = false;
+        }
+      } catch (err) {
+        status.classList.add('error');
+        status.textContent = 'Network error submitting signature. Please try again.';
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

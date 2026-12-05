@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Universal Hands, LLC — Arise Virtual Solutions (ID: 74716)</title>
+  <title>Universal Hands, LLC — Arise Virtual Solutions</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -34,7 +34,6 @@
       line-height: 1.65;
     }
 
-    /* Ambient Cosmic Deep Space Backdrop & Starfield Canvas */
     .space-backdrop {
       position: fixed;
       inset: 0;
@@ -55,7 +54,6 @@
       pointer-events: none;
     }
 
-    /* Top Navigation Bar */
     .site-header {
       position: sticky;
       top: 0;
@@ -114,7 +112,7 @@
       text-decoration: none;
       font-size: 0.88rem;
       font-weight: 600;
-      padding: 8px 15px;
+      padding: 8px 16px;
       border-radius: 999px;
       border: 1px solid rgba(139, 92, 246, 0.25);
       background: rgba(139, 92, 246, 0.1);
@@ -128,7 +126,6 @@
       border-color: rgba(196, 181, 253, 0.45);
     }
 
-    /* Main Container */
     .container {
       position: relative;
       z-index: 2;
@@ -138,7 +135,6 @@
       text-align: center;
     }
 
-    /* Hero Header */
     .hero-header {
       display: flex;
       flex-direction: column;
@@ -176,7 +172,6 @@
       margin: 0 auto;
     }
 
-    /* Glass Card */
     .glass-card {
       background: var(--card-bg);
       backdrop-filter: blur(18px);
@@ -356,7 +351,6 @@
       cursor: not-allowed;
     }
 
-    /* Feature List */
     .feature-list {
       list-style: none;
       margin: 0 auto 24px;
@@ -381,7 +375,6 @@
       font-weight: 700;
     }
 
-    /* Card Bottom: Buttons on Top, ID 74716 Pill on Bottom */
     .card-bottom {
       width: 100%;
       display: flex;
@@ -435,64 +428,6 @@
       background: rgba(139, 92, 246, 0.28);
       border-color: rgba(196, 181, 253, 0.55);
       transform: translateY(-1px);
-    }
-
-    /* ID Pill Positioned Below Buttons */
-    /* ID Pill Cropped to Content Proportion */
-.id-box {
-  width: fit-content;
-  max-width: 100%;
-  margin: 14px auto 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 10px 18px;
-  border-radius: 12px;
-  background: rgba(139, 92, 246, 0.12);
-  border: 1px solid rgba(139, 92, 246, 0.38);
-  text-align: center;
-}
-
-    .copy-btn {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-
-    .copy-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .id-label {
-      font-size: 0.88rem;
-      color: #ede9fe;
-    }
-
-    .id-label strong {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1rem;
-      color: #ffffff;
-      letter-spacing: 0.04em;
-    }
-
-    .register-inline-link {
-      color: var(--accent-soft);
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      transition: color 0.2s ease;
-    }
-
-    .register-inline-link:hover {
-      color: #ffffff;
     }
 
     /* Modal Backdrop & Dialog */
@@ -590,7 +525,6 @@
       color: #c4b5fd;
     }
 
-    /* Footer */
     .site-footer {
       text-align: center;
       color: var(--text-dim);
@@ -626,7 +560,6 @@
         <a href="about.html">About Us</a>
         <a href="covenant-finance.html">Covenant Finance</a>
       </nav>
-      </nav>
     </div>
   </header>
 
@@ -635,7 +568,7 @@
       <span class="kicker">Independent Business Owner &bull; Est. 2004</span>
       <h1>Work From Home with Arise</h1>
       <p class="lead">
-        Partner with Universal Hands, LLC (Service Partner ID: <strong>74716</strong>) to access flexible, work-from-home customer support opportunities for major national brands.
+        Partner with <strong>Universal Hands, LLC</strong> to access flexible, work-from-home customer support opportunities for major national brands.
       </p>
     </section>
 
@@ -650,16 +583,22 @@
       <div class="ai-agent-box" aria-label="Universal Hands AI Recruiting Assistant">
         <div class="ai-agent-header">
           <span class="ai-dot"></span>
-          <strong>Hello! how can we help you</strong>
-          </div>
+          <strong>Universal Hands AI Concierge</strong>
+          <span class="ai-badge">Universal Hands</span>
+        </div>
 
         <div class="ai-messages" id="ai-messages">
           <div class="ai-msg bot">
-            Welcome to <strong>Universal Hands, LLC</strong>! Ask me anything about partnering with us on Arise (ID <strong>74716</strong>), PC/headset requirements, eligible states, or how to register.
+            Welcome to <strong>Universal Hands, LLC</strong>! Ask me anything about partnering with us on Arise, PC/headset requirements, eligible states, or how to register.
           </div>
         </div>
 
-        
+        <div class="ai-chips">
+          <button type="button" onclick="sendQuickPrompt('How do I join Universal Hands, LLC?')">How to join</button>
+          <button type="button" onclick="sendQuickPrompt('What computer and headset do I need?')">Equipment needed</button>
+          <button type="button" onclick="sendQuickPrompt('Which states are eligible?')">Eligible states</button>
+        </div>
+
         <form class="ai-input-row" id="ai-chat-form">
           <input type="text" id="ai-user-input" placeholder="Ask a question about working with us..." autocomplete="off" required />
           <button type="submit" id="ai-send-btn">Ask</button>
@@ -672,7 +611,6 @@
         <li>Ideal for stay-at-home parents, military families, retirees, and students</li>
       </ul>
 
-      <!-- Flipped Layout: Action Buttons on Top, ID 74716 Bar on Bottom -->
       <div class="card-bottom">
         <div class="btn-row">
           <a class="btn btn-primary" href="https://portal.arise.com" target="_blank" rel="noopener noreferrer">
@@ -682,15 +620,8 @@
             Register with Us &#8599;
           </button>
           <button type="button" class="btn btn-secondary" onclick="openOpsModal('confirm')">
-            Confirm Certification (ID 74716)
+            Confirm Certification
           </button>
-        </div>
-
-        <div class="id-box">
-          <button type="button" class="copy-btn" id="copy-id-btn">Copy ID</button>
-          <span class="id-label">
-            ID: <strong id="arise-id">74716</strong> &bull; Use To Register With Us 
-            </span>
         </div>
       </div>
     </article>
@@ -700,13 +631,13 @@
     </footer>
   </main>
 
-  <!-- Lead Capture & ID 74716 Confirmation Modal -->
+  <!-- Lead Capture & Certification Access Code Modal -->
   <div class="modal-backdrop" id="ops-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-card">
       <button type="button" class="modal-close" onclick="closeOpsModal()" aria-label="Close modal">&times;</button>
       <h3 id="modal-title">Register with Universal Hands, LLC</h3>
       <p class="modal-sub" id="modal-sub">
-        Log your details below first, then complete your Arise registration using Service Partner ID <strong>74716</strong>.
+        Log your details below first, then complete your registration with <strong>Universal Hands, LLC</strong> on the Arise portal.
       </p>
 
       <!-- Form 1: Pre-Registration Lead Capture -->
@@ -745,18 +676,22 @@
           </select>
         </div>
         <button type="submit" class="btn btn-primary" style="width: 100%;" id="register-submit-btn">
-          Continue to Arise Portal (ID: 74716) &#8599;
+          Continue to Arise Portal &#8599;
         </button>
       </form>
 
-      <!-- Form 2: Confirm Service Partner ID 74716 -->
+      <!-- Form 2: Confirm Client Certification with Single-Use Access Code -->
       <form id="confirm-id-form" style="display: none;">
         <div class="form-group">
           <label for="confirm-email">Email Used on Arise</label>
           <input type="email" id="confirm-email" required placeholder="you@example.com" />
         </div>
+        <div class="form-group">
+          <label for="confirm-code">Certification Access Code (Sent by Universal Hands, LLC)</label>
+          <input type="text" id="confirm-code" required placeholder="e.g., UH-4829" style="text-transform: uppercase; letter-spacing: 0.06em;" />
+        </div>
         <button type="submit" class="btn btn-primary" style="width: 100%;" id="confirm-submit-btn">
-          Confirm ID 74716 Request
+          Verify Certification &amp; Request Agreement
         </button>
       </form>
 
@@ -766,18 +701,8 @@
 
   <script>
     // Replace with your deployed Google Apps Script Web App URL
-    const APPS_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyl0urgecsQJdoIq0J7qrAokgH4NAzjDZbNFBoVK5ZFtuWTploMDgVnvnb9awksFf_Q/exec';
     const ARISE_REGISTER_URL = 'https://oauth.arise.com/account/Register?returnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Darise_r2c4%26redirect_uri%3Dhttps%253A%252F%252Fregister.arise.com%252Fsignin-oidc%26response_type%3Dcode%26scope%3Dopenid%2520read%2520write%26state%3D56882b7c28ef4fb29ded68523df70b6d%26code_challenge%3D3zzqhXoCm-SCWIXQGFMxlbQNMhdofVEDdhrTHYD5mWc%26code_challenge_method%3DS256%26acr_values%3Dregister%25253afalse%25253butm_code%25253aarisewkfmh_lk_2015-3-3_generalcta%25253bcountry%25253aus%25253breferral%25253aundefined%26response_mode%3Dquery';
-
-    // Copy Service Partner ID 74716
-    document.getElementById('copy-id-btn').addEventListener('click', () => {
-      const idText = document.getElementById('arise-id').textContent.trim();
-      navigator.clipboard.writeText(idText).then(() => {
-        const btn = document.getElementById('copy-id-btn');
-        btn.textContent = 'Copied!';
-        setTimeout(() => { btn.textContent = 'Copy ID'; }, 1800);
-      });
-    });
 
     // AI Concierge Chat Logic
     const aiHistory = [];
@@ -816,7 +741,7 @@
           body: JSON.stringify({ action: 'ask_agent', question, history: aiHistory })
         });
         const data = await res.json();
-        const reply = data.reply || 'Please click "Register with Us" below to get started with ID 74716.';
+        const reply = data.reply || 'Please click "Register with Us" below to get started with Universal Hands, LLC.';
         thinking.textContent = reply;
         aiHistory.push({ role: 'user', text: question }, { role: 'model', text: reply });
       } catch (err) {
@@ -836,13 +761,13 @@
       document.getElementById('modal-status').textContent = '';
 
       if (mode === 'confirm') {
-        title.textContent = 'Confirm Client Certification (ID 74716)';
-        sub.innerHTML = 'Completed client certification under Service Partner ID <strong>74716</strong>? Submit your Arise email below so we can send your Independent Contractor Agreement &amp; Schedule A.';
+        title.textContent = 'Confirm Client Certification';
+        sub.innerHTML = 'Passed client certification with <strong>Universal Hands, LLC</strong>? Enter your Arise email and the single-use Certification Access Code emailed to you.';
         regForm.style.display = 'none';
         confForm.style.display = 'block';
       } else {
         title.textContent = 'Register with Universal Hands, LLC';
-        sub.innerHTML = 'Log your contact details below, then complete your Arise signup using Service Partner ID <strong>74716</strong>.';
+        sub.innerHTML = 'Log your contact details below, then complete your Arise registration with <strong>Universal Hands, LLC</strong>.';
         confForm.style.display = 'none';
         regForm.style.display = 'block';
       }
@@ -883,7 +808,7 @@
         if (data.status === 'blocked') {
           status.textContent = data.message || 'Unable to submit registration.';
         } else {
-          status.textContent = 'Saved! Opening Arise registration portal (Service Partner ID: 74716)...';
+          status.textContent = 'Saved! Opening Arise registration portal...';
           window.open(ARISE_REGISTER_URL, '_blank', 'noopener,noreferrer');
           setTimeout(closeOpsModal, 1800);
         }
@@ -895,13 +820,13 @@
       }
     });
 
-    // Submit ID 74716 Confirmation
+    // Submit Certification Verification with Access Code
     document.getElementById('confirm-id-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('confirm-submit-btn');
       const status = document.getElementById('modal-status');
       btn.disabled = true;
-      status.textContent = 'Submitting confirmation...';
+      status.textContent = 'Verifying your certification code...';
 
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
@@ -909,15 +834,16 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'confirm_74716',
-            email: document.getElementById('confirm-email').value.trim()
+            email: document.getElementById('confirm-email').value.trim(),
+            certCode: document.getElementById('confirm-code').value.trim().toUpperCase()
           })
         });
         const data = await res.json();
-        if (data.status === 'blocked') {
-          status.textContent = data.message || 'Unable to submit confirmation.';
-        } else {
-          status.textContent = 'Confirmed! Our team will approve your ID 74716 request in Arise and email your Independent Contractor Agreement.';
+        if (data.status === 'success') {
+          status.textContent = 'Certification verified! Our team will send your Independent Contractor Agreement & Schedule A shortly.';
           setTimeout(closeOpsModal, 2400);
+        } else {
+          status.textContent = data.message || 'Invalid email or Certification Access Code.';
         }
       } catch (err) {
         status.textContent = 'Connection error. Please try again in a moment.';
