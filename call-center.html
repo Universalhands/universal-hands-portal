@@ -35,7 +35,6 @@
       line-height: 1.65;
     }
 
-    /* Slowed Ambient Cosmic Deep Space Backdrop & Starfield Canvas */
     .space-backdrop {
       position: fixed;
       inset: 0;
@@ -56,7 +55,6 @@
       pointer-events: none;
     }
 
-    /* Top Navigation Bar */
     .site-header {
       position: sticky;
       top: 0;
@@ -128,7 +126,6 @@
       border-color: rgba(196, 181, 253, 0.45);
     }
 
-    /* Main Container */
     .container {
       position: relative;
       z-index: 2;
@@ -138,7 +135,6 @@
       text-align: center;
     }
 
-    /* Centered Hero Header */
     .hero-header {
       display: flex;
       flex-direction: column;
@@ -178,7 +174,6 @@
       text-align: center;
     }
 
-    /* Centered Section */
     .centered-section {
       text-align: center;
     }
@@ -194,17 +189,24 @@
       text-align: center;
     }
 
-  /* Dual Partner Grid with Subgrid Row Alignment ("Dress Right Dress") */
+    /* Dual Partner Grid */
     .partners-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: auto auto;
+      grid-template-rows: auto;
       column-gap: 22px;
       row-gap: 22px;
       margin-bottom: 36px;
     }
 
+    .card-link {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+    }
+
     .glass-card {
+      width: 100%;
       background: var(--card-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -212,11 +214,18 @@
       border-radius: 20px;
       padding: 30px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-      grid-row: span 2;
-      display: grid;
-      grid-template-rows: subgrid;
-      row-gap: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
       text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-link:hover .glass-card {
+      transform: translateY(-3px);
+      border-color: rgba(196, 181, 253, 0.65);
+      box-shadow: 0 24px 56px rgba(139, 92, 246, 0.22);
     }
 
     .card-top {
@@ -227,32 +236,36 @@
       justify-content: flex-start;
     }
 
-    .card-bottom {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
+    .partner-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 6px;
+    }
+
+    .glass-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      margin: 0 0 12px;
+      font-size: 1.45rem;
+      color: #ffffff;
+    }
+
+    .glass-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin: 0 0 16px;
     }
 
     @media (max-width: 760px) {
       .partners-grid {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto;
       }
-
-      .glass-card {
-        grid-row: auto;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 22px;
-      }
-    }}
+    }
 
     .feature-list {
       list-style: none;
-      list-style-type: none;
       margin: 0 auto;
       padding: 0;
       width: 100%;
@@ -262,8 +275,6 @@
     }
 
     .feature-list li {
-      list-style: none;
-      list-style-type: none;
       margin: 0 0 10px 0;
       padding: 0;
       text-align: center;
@@ -273,108 +284,12 @@
       margin-bottom: 0;
     }
 
-    .feature-list li::marker {
-      content: "";
-      display: none;
-    }
-
     .feature-list li::before {
       content: "• ";
       color: var(--accent-soft);
       font-weight: 700;
-    }}
-
-    /* Unified Cosmic Violet Primary Action Buttons */
-    .btn-row {
-      width: 100%;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 12px 24px;
-      border-radius: 11px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.28);
-    }
-
-    .btn-primary:hover {
-      background: #7c3aed;
-      transform: translateY(-1px);
-      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.42);
-    }
-
-    /* Left-to-Right Pill Positioned Below Arise Portal Button */
-    .id-box {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(139, 92, 246, 0.12);
-      border: 1px solid rgba(139, 92, 246, 0.38);
-      margin-top: 14px;
-      text-align: center;
-    }
-
-    .copy-btn {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-
-    .copy-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .id-label {
-      font-size: 0.88rem;
-      color: #ede9fe;
-    }
-
-    .id-label strong {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1rem;
-      color: #ffffff;
-      letter-spacing: 0.04em;
-    }
-
-    .register-inline-link {
-      color: var(--accent-soft);
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      transition: color 0.2s ease;
-    }
-
-    .register-inline-link:hover {
-      color: #ffffff;
-    }
-
-    /* Footer */
     .site-footer {
       text-align: center;
       color: var(--text-dim);
@@ -414,59 +329,41 @@
       <div class="section-heading">Independent Contractor Pathways</div>
 
       <section class="partners-grid" aria-label="Remote Work Platforms">
-        <!-- Partner 1: Arise Virtual Solutions -->
-        <article class="glass-card">
-          <div class="card-top">
-            <span class="partner-tag">Partner Network</span>
-            <h2>Arise Virtual Solutions</h2>
-            <p>
-              Provide inbound customer support, technical troubleshooting, and sales assistance for major national brands directly from your home office.
-            </p>
-            <ul class="feature-list">
-              <li>Choose your own client programs and self-selected work blocks</li>
-              <li>Operate as an independent 1099 contractor under Universal Hands, LLC</li>
-              <li>Ideal for stay-at-home parents, military families, retirees, and students</li>
-            </ul>
-          </div>
-
-          <div class="card-bottom">
-            <div class="btn-row">
-              <a class="btn btn-primary" href="https://portal.arise.com" target="_blank" rel="noopener noreferrer">
-                Arise Portal &#8599;
-              </a>
+        <!-- Partner 1: Arise Virtual Solutions -> Arise.html -->
+        <a class="card-link" href="Arise.html">
+          <article class="glass-card">
+            <div class="card-top">
+              <span class="partner-tag">Partner Network</span>
+              <h2>Arise Virtual Solutions</h2>
+              <p>
+                Provide inbound customer support, technical troubleshooting, and sales assistance for major national brands directly from your home office.
+              </p>
+              <ul class="feature-list">
+                <li>Choose your own client programs and self-selected work blocks</li>
+                <li>Operate as an independent 1099 contractor under Universal Hands, LLC</li>
+                <li>Ideal for stay-at-home parents, military families, retirees, and students</li>
+              </ul>
             </div>
-            <div class="id-box">
-              <button type="button" class="copy-btn" id="copy-id-btn">Copy ID</button>
-              <span class="id-label">
-                ID: <strong id="arise-id">74716</strong> &bull; Register with Us <a class="register-inline-link" href="https://oauth.arise.com/account/Register?returnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Darise_r2c4%26redirect_uri%3Dhttps%253A%252F%252Fregister.arise.com%252Fsignin-oidc%26response_type%3Dcode%26scope%3Dopenid%2520read%2520write%26state%3D56882b7c28ef4fb29ded68523df70b6d%26code_challenge%3D3zzqhXoCm-SCWIXQGFMxlbQNMhdofVEDdhrTHYD5mWc%26code_challenge_method%3DS256%26acr_values%3Dregister%25253afalse%25253butm_code%25253aarisewkfmh_lk_2015-3-3_generalcta%25253bcountry%25253aus%25253breferral%25253aundefined%26response_mode%3Dquery" target="_blank" rel="noopener noreferrer">Here</a>
-              </span>
-            </div>
-          </div>
-        </article>
+          </article>
+        </a>
 
-        <!-- Partner 2: Working Solutions -->
-        <article class="glass-card">
-          <div class="card-top">
-            <span class="partner-tag">Independent Network</span>
-            <h2>Working Solutions</h2>
-            <p>
-              Explore additional on-demand remote customer service, travel, healthcare, and retail support programs through a separate, established virtual network.
-            </p>
-            <ul class="feature-list">
-              <li>Independent contractor opportunities across diverse U.S. industries</li>
-              <li>Flexible scheduling built around your availability</li>
-              <li>Direct application and qualification through the Working Solutions portal</li>
-            </ul>
-          </div>
-
-          <div class="card-bottom">
-            <div class="btn-row">
-              <a class="btn btn-primary" href="https://jobs.workingsolutions.com" target="_blank" rel="noopener noreferrer">
-                Explore Working Solutions &#8599;
-              </a>
+        <!-- Partner 2: Working Solutions -> wsol.html -->
+        <a class="card-link" href="wsol.html">
+          <article class="glass-card">
+            <div class="card-top">
+              <span class="partner-tag">Independent Network</span>
+              <h2>Working Solutions</h2>
+              <p>
+                Explore additional on-demand remote customer service, travel, healthcare, and retail support programs through a separate, established virtual network.
+              </p>
+              <ul class="feature-list">
+                <li>Independent contractor opportunities across diverse U.S. industries</li>
+                <li>Flexible scheduling built around your availability</li>
+                <li>Direct application and qualification through the Working Solutions portal</li>
+              </ul>
             </div>
-          </div>
-        </article>
+          </article>
+        </a>
       </section>
     </div>
 
@@ -476,7 +373,7 @@
   </main>
 
   <script>
-    /* Slowed-Down Ambient Cosmic Starfield & Galaxies Background (Informational Page) */
+    /* Slowed-Down Ambient Cosmic Starfield & Galaxies Background */
     (function () {
       const canvas = document.getElementById('space-canvas');
       if (!canvas) return;
@@ -526,7 +423,6 @@
         const cy = height * 0.5;
         const focal = Math.min(width, height) * 0.75;
 
-        // Slow-drifting & slow-rotating galaxies
         for (let i = 0; i < galaxies.length; i++) {
           const g = galaxies[i];
           g.z -= dt * 0.004;
@@ -571,7 +467,6 @@
           }
         }
 
-        // Gentle ambient star drift
         const warpSpeed = 0.025;
         for (let i = 0; i < stars.length; i++) {
           const s = stars[i];
@@ -605,7 +500,6 @@
         }
         ctx.globalAlpha = 1;
 
-        // Occasional gentle shooting stars
         if (dt > 0 && time >= nextShootingStarTime) {
           nextShootingStarTime = time + 8.0 + Math.random() * 10.0;
           const fromLeft = Math.random() > 0.5;
@@ -664,19 +558,6 @@
       }
 
       requestAnimationFrame(draw);
-    })();
-
-    /* Copy Arise Company ID (74716) */
-    (function () {
-      const copyBtn = document.getElementById('copy-id-btn');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', () => {
-          navigator.clipboard.writeText('74716').then(() => {
-            copyBtn.textContent = 'Copied!';
-            setTimeout(() => { copyBtn.textContent = 'Copy ID'; }, 2000);
-          });
-        });
-      }
     })();
   </script>
 </body>

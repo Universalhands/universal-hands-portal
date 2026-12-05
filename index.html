@@ -188,7 +188,6 @@
       }
       const grainPattern = ctx.createPattern(grainCanvas, 'repeat');
 
-      // Gentle Rotating & Sparkling Stars
       const STAR_COUNT = 260;
       const stars = Array.from({ length: STAR_COUNT }, () => {
         const x = (Math.random() - 0.5) * 2.4;
@@ -206,14 +205,12 @@
         };
       });
 
-      // Slow Twirling Spiral Galaxies in Background
       const galaxies = [
         { bx: -0.78, by: -0.48, z: 0.35, rot: 0.45, twirlSpeed: 0.12, scale: 1.05, coreColor: 'rgba(196, 181, 253, 0.72)', armColor: 'rgba(99, 102, 241, 0.28)' },
         { bx: 0.82, by: -0.42, z: 0.68, rot: -0.62, twirlSpeed: -0.10, scale: 0.90, coreColor: 'rgba(244, 114, 182, 0.65)', armColor: 'rgba(139, 92, 246, 0.25)' },
         { bx: 0.68, by: 0.58, z: 0.50, rot: 0.28, twirlSpeed: 0.14, scale: 1.0, coreColor: 'rgba(147, 197, 253, 0.68)', armColor: 'rgba(79, 70, 229, 0.26)' }
       ];
 
-      // Streaking Star Zoom-In Filaments (Radiating Outward from Clicked Object)
       const zoomStreaks = Array.from({ length: 64 }, (_, idx) => ({
         angle: (idx / 64) * Math.PI * 2 + (Math.random() - 0.5) * 0.12,
         baseOffset: 18 + Math.random() * 90,
@@ -232,13 +229,11 @@
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
       let time = 0;
 
-      // Active in motion by default
       let hasActivated = true;
       let burstElapsed = 0;
       let burstCompleted = true;
       const BURST_DURATION = 5.4;
 
-      // Orbiting Objects Rotation State (First-step slower rate: 0.45x)
       let electronTime = 0;
       const ORBIT_RATE_SCALE = 0.45;
 
@@ -250,7 +245,6 @@
       let hoveredNodeId = null;
       const pointer = { x: -9999, y: -9999, active: false };
 
-      // Unified 1.15s Transition Rate for Streaking Star Zoom-In + Fade-Out + Fade-In
       const TRANSITION_DURATION = 1.15;
       const zoomTransition = {
         active: false,
@@ -295,7 +289,6 @@
       function drawSpaceBackground(t, dt, cx, cy) {
         const focal = Math.min(width, height) * 0.75;
 
-        // 1. Slow Twirling Spiral Galaxies in Background
         for (let i = 0; i < galaxies.length; i++) {
           const g = galaxies[i];
           g.rot += dt * g.twirlSpeed;
@@ -341,7 +334,6 @@
           }
         }
 
-        // 2. Gentle Rotating & Sparkling Stars
         const warpSpeed = 0.010;
         for (let i = 0; i < stars.length; i++) {
           const s = stars[i];
@@ -784,7 +776,6 @@
         ctx.restore();
       }
 
-      // Non-Looping Ring-Bounded "Let There Be Light" Sequence
       function drawRingBoundedLightBurst(cx, cy, S, elapsed) {
         if (!hasActivated || burstCompleted || elapsed >= BURST_DURATION) {
           if (hasActivated && elapsed >= BURST_DURATION) {
@@ -915,15 +906,13 @@
         ctx.restore();
       }
 
-      // Streaking Star Zoom-In Overlay (Synchronized to Same 1.15s Fade Rate)
       function drawStreakingStarZoom(p, fx, fy) {
-        const ease = p * p * (3 - 2 * p); // smoothstep matching CSS cubic-bezier fade rate
+        const ease = p * p * (3 - 2 * p);
         const fadeEnvelope = Math.sin(Math.min(1, p) * Math.PI * 0.85);
 
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
 
-        // Expanding warp-tunnel streaks rushing past camera from the target object
         for (let i = 0; i < zoomStreaks.length; i++) {
           const st = zoomStreaks[i];
           const travel = st.baseOffset + ease * st.speed;
@@ -949,7 +938,6 @@
           ctx.stroke();
         }
 
-        // Expanding radial star-core glow at zoom focal point
         const coreR = 16 + ease * 190;
         const coreGrad = ctx.createRadialGradient(fx, fy, 0, fx, fy, coreR);
         coreGrad.addColorStop(0, `rgba(255, 255, 255, ${(0.85 * fadeEnvelope).toFixed(3)})`);
@@ -1045,7 +1033,6 @@
         ctx.translate(x, y);
 
         if (id === 'electron1') {
-          // Slow Rotating & Sparkling Star Cluster Node
           ctx.rotate(t * 0.15);
           const halo = ctx.createRadialGradient(0, 0, r * 0.08, 0, 0, r * 1.65);
           halo.addColorStop(0, isHovered ? 'rgba(165, 180, 252, 0.68)' : 'rgba(99, 102, 241, 0.42)');
@@ -1109,7 +1096,6 @@
         }
 
         if (id === 'electron3') {
-          // Slow Twirling Spiral Galaxy Node
           const galHalo = ctx.createRadialGradient(0, 0, r * 0.08, 0, 0, r * 1.6);
           galHalo.addColorStop(0, isHovered ? 'rgba(216, 180, 254, 0.65)' : 'rgba(139, 92, 246, 0.40)');
           galHalo.addColorStop(0.6, 'rgba(79, 70, 229, 0.16)');
@@ -1174,7 +1160,6 @@
           return;
         }
 
-        // Node II (About Us): Slow Spinning Crystalline Moon Sphere
         const lightAngle = Math.atan2(starY - y, starX - x);
         const lx = Math.cos(lightAngle) * r * 0.38;
         const ly = Math.sin(lightAngle) * r * 0.38;
@@ -1316,11 +1301,10 @@
         const cx = width * 0.5;
         const cy = height * 0.49;
 
-        // Smooth Zoom-In Camera Transform Locked to Same 1.15s Fade Rate
         ctx.save();
         if (zoomTransition.active) {
           const p = Math.min(1, zoomTransition.progress);
-          const ease = p * p * (3 - 2 * p); // smoothstep synced with #page-fade-veil
+          const ease = p * p * (3 - 2 * p);
           const zoomScale = 1 + ease * 2.8;
           ctx.translate(zoomTransition.targetX, zoomTransition.targetY);
           ctx.scale(zoomScale, zoomScale);
@@ -1385,7 +1369,6 @@
 
         ctx.restore();
 
-        // Render Streaking Star Zoom-In Overlay at Same 1.15s Transition Rate
         if (zoomTransition.active) {
           drawStreakingStarZoom(
             zoomTransition.progress,
@@ -1496,7 +1479,6 @@
         canvas.style.cursor = 'default';
       });
 
-      // Clicking an interactive cosmic object triggers the streaking star zoom-in + synchronized 1.15s fade out
       canvas.addEventListener('click', (e) => {
         if (zoomTransition.active) return;
 
@@ -1512,7 +1494,6 @@
         }
       });
 
-      // Bottom navigation buttons trigger the same streaking star zoom-in + synchronized 1.15s fade out
       document.querySelectorAll('[data-nav-target]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const targetId = btn.getAttribute('data-nav-target');
