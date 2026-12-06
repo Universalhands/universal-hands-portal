@@ -7,41 +7,38 @@
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=News+Cycle:wght@400;700&family=Pathway+Gothic+One&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #000000;
-      --card-bg: rgba(16, 14, 38, 0.78);
-      --card-border: rgba(139, 92, 246, 0.34);
+      --card-bg: rgba(16, 14, 38, 0.68);
+      --card-border: rgba(139, 92, 246, 0.38);
       --accent: #8b5cf6;
+      --accent-cyan: #38bdf8;
       --accent-soft: #c4b5fd;
-      --crawl-gold: #ede9fe;
       --text-main: #f8fafc;
       --text-muted: #cbd5e1;
       --text-dim: #94a3b8;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
       min-height: 100%;
       overflow-x: hidden;
       background-color: #000000;
       color: var(--text-main);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      line-height: 1.65;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
     }
 
-    /* Ambient Cosmic Deep Space Backdrop & Starfield Canvas */
     .space-backdrop {
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 45%, rgba(88, 92, 230, 0.14) 0%, rgba(28, 22, 68, 0.06) 38%, #000000 75%),
+        radial-gradient(circle at 50% 45%, rgba(88, 92, 230, 0.13) 0%, rgba(28, 22, 68, 0.05) 38%, #000000 75%),
         #000000;
       z-index: 0;
       pointer-events: none;
@@ -57,19 +54,19 @@
       pointer-events: none;
     }
 
-    /* Top Navigation Bar */
+    /* Navigation Header */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 30;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(8, 10, 24, 0.82);
+      background: rgba(8, 10, 24, 0.76);
       border-bottom: 1px solid rgba(139, 92, 246, 0.25);
     }
 
     .nav-wrap {
-      max-width: 1060px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
@@ -89,19 +86,14 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: color 0.2s ease;
-    }
-
-    .brand:hover {
-      color: var(--accent-soft);
     }
 
     .brand-dot {
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
+      background: var(--accent-cyan);
+      box-shadow: 0 0 12px var(--accent-cyan);
     }
 
     .nav-links {
@@ -114,19 +106,20 @@
     .nav-links a {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      padding: 8px 15px;
+      padding: 7px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(139, 92, 246, 0.25);
-      background: rgba(139, 92, 246, 0.1);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      background: rgba(139, 92, 246, 0.14);
       transition: all 0.2s ease;
     }
 
-    .nav-links a:hover {
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(139, 92, 246, 0.34);
+      border-color: rgba(196, 181, 253, 0.65);
       color: #ffffff;
-      background: rgba(139, 92, 246, 0.26);
-      border-color: rgba(196, 181, 253, 0.45);
     }
 
     /* Main Container */
@@ -160,178 +153,172 @@
     h1 {
       font-family: 'Space Grotesk', sans-serif;
       font-size: clamp(2rem, 4vw, 2.85rem);
-      line-height: 1.15;
-      margin: 0 0 12px;
-      color: #ffffff;
+      line-height: 1.16;
+      margin: 0 0 14px;
     }
 
-    .lead {
-      font-size: 1.02rem;
+    .hero-lead {
       color: var(--text-muted);
       max-width: 720px;
       margin: 0 auto;
+      font-size: 1.02rem;
     }
 
-    /* Perspective Crawl Viewport (WCAG 2.2.2 Accessible) */
+    /* Wide, Bold 3D Star Wars Crawl Stage */
     .crawl-stage {
       position: relative;
       width: 100%;
-      height: 580px;
-      margin: 12px auto 36px;
+      max-width: 960px;
+      height: 620px;
+      margin: 12px auto 32px;
       overflow: hidden;
-      cursor: pointer;
-      border-radius: 16px;
-      perspective: 420px;
-      perspective-origin: 50% 20%;
+      perspective: 650px;
       -webkit-mask-image: linear-gradient(
         to bottom,
-        transparent 0%,
-        rgba(0, 0, 0, 0.3) 10%,
-        rgba(0, 0, 0, 0.92) 26%,
-        #000000 42%,
-        #000000 92%,
-        transparent 100%
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.85) 22%,
+        rgba(0, 0, 0, 1) 42%,
+        rgba(0, 0, 0, 1) 92%,
+        rgba(0, 0, 0, 0) 100%
       );
       mask-image: linear-gradient(
         to bottom,
-        transparent 0%,
-        rgba(0, 0, 0, 0.3) 10%,
-        rgba(0, 0, 0, 0.92) 26%,
-        #000000 42%,
-        #000000 92%,
-        transparent 100%
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.85) 22%,
+        rgba(0, 0, 0, 1) 42%,
+        rgba(0, 0, 0, 1) 92%,
+        rgba(0, 0, 0, 0) 100%
       );
     }
 
-    .crawl-stage:focus-visible {
-      outline: 2px solid var(--accent-soft);
-      outline-offset: 6px;
-    }
-
-    .crawl-plane {
+    .crawl-content {
       position: absolute;
-      top: 0;
-      left: 50%;
-      width: min(94vw, 840px);
+      top: 100%;
+      left: 4%;
+      right: 4%;
+      width: 92%;
+      max-width: 880px;
+      margin: 0 auto;
       transform-origin: 50% 100%;
-      transform: translateX(-50%) rotateX(19deg);
-      transform-style: preserve-3d;
+      animation: starWarsCrawl 62s linear infinite;
     }
 
-    .crawl-track {
-      will-change: transform;
-      animation: cosmicCrawl 85s linear infinite;
-      padding-bottom: 80px;
-    }
-
-    .crawl-stage:hover .crawl-track,
-    .crawl-stage:focus .crawl-track,
-    .crawl-stage.is-paused .crawl-track {
+    .crawl-stage:hover .crawl-content {
       animation-play-state: paused;
     }
 
-    @keyframes cosmicCrawl {
+    @keyframes starWarsCrawl {
       0% {
-        transform: translateY(560px);
+        top: 100%;
+        transform: rotateX(20deg) translateZ(0);
       }
       100% {
-        transform: translateY(-100%);
+        top: -340%;
+        transform: rotateX(24deg) translateZ(-260px);
       }
-    }
-
-    /* Cosmic Crawl Typography */
-    .crawl-header {
-      text-align: center;
-      margin-bottom: 42px;
     }
 
     .crawl-episode {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+      font-family: 'News Cycle', 'Space Grotesk', sans-serif;
+      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent);
-      text-shadow: 0 0 18px rgba(139, 92, 246, 0.75);
-      margin-bottom: 10px;
+      text-align: center;
+      color: var(--accent-cyan);
+      margin: 0 0 0.5rem 0;
     }
 
     .crawl-main-title {
-      font-family: 'Pathway Gothic One', 'Franklin Gothic Medium', sans-serif;
-    font-size: clamp(2.4rem, 4.8vw, 3.8rem) !important;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-align: center;
-    }
-
-    .crawl-chapter {
-      margin-bottom: 44px;
-    }
-
-    .crawl-chapter:last-child {
-      margin-bottom: 0;
+      font-family: 'Pathway Gothic One', 'Space Grotesk', sans-serif;
+      font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+      color: #ffffff;
+      margin: 0 0 2.4rem 0;
     }
 
     .crawl-era {
       font-family: 'News Cycle', 'Inter', sans-serif;
-    font-size: clamp(1.2rem, 2vw, 1.55rem) !important;
-    font-weight: 700;
-    letter-spacing: 0.14em;
+      font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin: 0 0 0.85rem 0;
+    }
+
+    .crawl-chapter {
+      margin: 0 0 2.8rem 0;
     }
 
     .crawl-chapter p {
-      font-family: 'News Cycle', 'Franklin Gothic Medium', 'Inter', sans-serif !important;
-    font-size: clamp(1.85rem, 3.5vw, 2.75rem) !important;
-    font-weight: 700;
-    line-height: 1.65 !important;
-    text-align: justify;
+      font-family: 'News Cycle', 'Inter', sans-serif;
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.65;
+      color: #f8fafc;
+      text-align: justify;
+      margin: 0;
     }
 
-    .crawl-chapter strong {
-      color: #ffffff;
-      text-shadow: 0 0 16px rgba(196, 181, 253, 0.85);
-    }
-
-    @media (max-width: 860px) {
-      .crawl-stage {
-        height: 490px;
-        perspective: 330px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .crawl-track {
-        animation: none;
-        transform: none;
-      }
-      .crawl-plane {
-        position: static;
-        transform: none;
-        width: 100%;
-      }
-      .crawl-stage {
-        height: auto;
-        cursor: default;
-        perspective: none;
-        -webkit-mask-image: none;
-        mask-image: none;
-      }
-    }
-
-    /* Footer */
-    .site-footer {
+    .crawl-hint {
       text-align: center;
       color: var(--text-dim);
       font-size: 0.82rem;
-      padding-top: 16px;
-      border-top: 1px solid rgba(139, 92, 246, 0.2);
+      margin: 0 0 36px 0;
     }
 
-    .site-footer blockquote {
-      margin: 0 0 10px;
-      font-style: italic;
+    /* Bottom Action Cards */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .pillar-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .pillar-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      margin: 0 0 8px 0;
+      color: #ffffff;
+    }
+
+    .pillar-card p {
       color: var(--text-muted);
+      font-size: 0.92rem;
+      margin: 0 0 16px 0;
+    }
+
+    .btn-link {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #7c3aed, #0284c7);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .crawl-stage {
+        height: 520px;
+        perspective: 520px;
+      }
+      .crawl-chapter p {
+        text-align: left;
+      }
     }
   </style>
 </head>
@@ -341,92 +328,77 @@
 
   <header class="site-header">
     <div class="nav-wrap">
-      <a class="brand" href="index.html" title="Return to Main Hub">
+      <a class="brand" href="index.html">
         <span class="brand-dot"></span>
         <span>UNIVERSAL HANDS, LLC</span>
       </a>
       <nav class="nav-links">
-        <a href="diagnostic.html">Covenant Finance</a>
-        <a href="call-center.html">Call Center</a>
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="diagnostic.html">Tech Stack Diagnostic</a>
+        <a href="studio.html">COA Studio</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <div class="hero-header">
+    <section class="hero-header">
       <span class="kicker">Our Story &bull; Est. 2004</span>
-      <h1>Built from the Past <br> Evolved for the Future</h1>
-      <p class="lead">
+      <h1>Built from the Past<br />Evolved for the Future</h1>
+      <p class="hero-lead">
         From hands-on service roots in Southeast Georgia to nationwide virtual operations and financial ledger architecture, Universal Hands, LLC has spent over two decades helping people and businesses work smarter.
       </p>
-    </div>
+    </section>
 
-    <section
-      class="crawl-stage"
-      id="crawl-stage"
-      role="region"
-      tabindex="0"
-      aria-label="Universal Hands Company History. Click, tap, or press Space or Enter to pause or resume scrolling."
-    >
-      <div class="crawl-plane">
-        <div class="crawl-track">
-          <div class="crawl-header">
-            <div class="crawl-episode">Our Journey &bull; Est. 2004</div>
-            <h2 class="crawl-main-title">Universal Hands, LLC</h2>
-          </div>
+    <section class="crawl-stage" aria-label="Universal Hands History">
+      <div class="crawl-content">
+        <div class="crawl-episode">Episode I &bull; 2004 &ndash; Present</div>
+        <h2 class="crawl-main-title">The Universal Hands Journey</h2>
 
-          <article class="crawl-chapter">
-            <h3 class="crawl-era">2004 &bull; The Foundation</h3>
-            <p>
-              In 2004, Jason and Florence Gray launched <strong> a small franchise called Universal Hands </strong> in Southeast Georgia with a mop, a broom, and a long-term vision. Operating initially as a reliable cleaning service, the company’s day-to-day mission was simple: take the stress out of maintaining homes and offices for hard-working clients. Beneath that hands-on service, however, was an ambitious blueprint to adapt, scale, and expand into new industries.
-            </p>
-          </article>
+        <div class="crawl-chapter">
+          <div class="crawl-era">2004 &ndash; 2012 &bull; Hands-On Service Roots</div>
+          <p>
+            Every enduring enterprise begins with a commitment to reliability. Founded in 2004 in Southeast Georgia with a mop, a broom, and a long-term vision, Universal Hands started as a dependable cleaning service dedicated to taking the stress out of maintaining homes and offices for hard-working clients. Beneath that hands-on service, however, was an ambitious blueprint to adapt, scale, and expand into new industries.
+          </p>
+        </div>
 
-          <article class="crawl-chapter">
-            <h3 class="crawl-era">2013 &ndash; 2015 &bull; Virtual Workforce Expansion</h3>
-            <p>
-              The major turning point arrived in 2013 as remote work began gaining momentum. By 2015, Universal Hands had evolved its operations to enter the virtual call center space and establishing their LLC, quickly turning it into a core pillar of the business. Through a B2B network connecting remote professionals with Fortune 500 brands to manage customer care, technical troubleshooting, and sales operations, Universal Hands opened doors for independent 1099 contractors nationwide—giving stay-at-home parents, military families, retirees, and students genuine schedule flexibility and remote income.
-            </p>
-          </article>
+        <div class="crawl-chapter">
+          <div class="crawl-era">2013 &ndash; 2015 &bull; Virtual Workforce Expansion</div>
+          <p>
+            The major turning point arrived in 2013 as remote work began gaining momentum. By 2015, Universal Hands had evolved its operations to enter the virtual call center space and establish its LLC, quickly turning remote support into a core pillar of the business. Through a B2B network connecting remote professionals with Fortune 500 brands to manage customer care, technical troubleshooting, and sales operations, Universal Hands opened doors for independent 1099 contractors nationwide&mdash;giving stay-at-home parents, military families, retirees, and students genuine schedule flexibility and remote income.
+          </p>
+        </div>
 
-          <article class="crawl-chapter">
-            <h3 class="crawl-era">Next Frontier &bull; Covenant Finance &amp; Advisory</h3>
-            <p>
-              With its virtual operations division firmly established, Universal Hands set its sights on the next frontier: business financial clarity. Recognizing that growing companies—from service firms to product- and inventory-driven businesses—face complex operational and accounting bottlenecks, the company launched <strong>Covenant Finance &amp; Advisory</strong>, its dedicated bookkeeping, Chart of Accounts architecture, and cloud workflow consulting division.
-            </p>
-          </article>
+        <div class="crawl-chapter">
+          <div class="crawl-era">Next Frontier &bull; Covenant Finance &amp; Advisory</div>
+          <p>
+            With its virtual operations division firmly established, Universal Hands set its sights on the next frontier: business financial clarity. Recognizing that growing companies&mdash;from service firms to product- and inventory-driven businesses&mdash;face complex operational and accounting bottlenecks, the company launched Covenant Finance &amp; Advisory, its dedicated bookkeeping, Chart of Accounts architecture, and cloud workflow consulting division.
+          </p>
         </div>
       </div>
     </section>
 
-    <footer class="site-footer">
-      <blockquote>&ldquo;The most important thing in communication is to hear what isn&rsquo;t being said.&rdquo; &mdash; Peter Drucker</blockquote>
-      <div>Universal Hands, LLC &bull; &ldquo;Bringing Convenience to You Since 2004&rdquo;</div>
-    </footer>
+    <p class="crawl-hint">Hover or tap over the story crawl to pause reading.</p>
+
+    <section class="pillars-grid">
+      <article class="pillar-card">
+        <h2>Virtual Call Center Network</h2>
+        <p>Connecting independent 1099 remote professionals nationwide with leading enterprise brands for customer care, tech support, and sales.</p>
+        <a href="index.html" class="btn-link">Explore Remote Opportunities &rarr;</a>
+      </article>
+
+      <article class="pillar-card">
+        <h2>Tech Stack &amp; COA Architecture</h2>
+        <p>Audit-ready Chart of Accounts design, QuickBooks Online migrations, and automated operational workflows built for growing U.S. businesses.</p>
+        <a href="diagnostic.html" class="btn-link">Run Tech Stack Diagnostic &rarr;</a>
+      </article>
+    </section>
   </main>
 
   <script>
-    /* WCAG 2.2.2 Tap & Keyboard Pause/Resume for Scrolling Text */
-    (function () {
-      const stage = document.getElementById('crawl-stage');
-      if (!stage) return;
-
-      stage.addEventListener('click', () => {
-        stage.classList.toggle('is-paused');
-      });
-
-      stage.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          stage.classList.toggle('is-paused');
-        }
-      });
-    })();
-
-    /* Ambient Cosmic Starfield & Galaxies Background */
+    /* Live Starfield & Galaxies Background */
     (function () {
       const canvas = document.getElementById('space-canvas');
-      if (!canvas) return;
       const ctx = canvas.getContext('2d');
       let width = window.innerWidth;
       let height = window.innerHeight;
@@ -459,7 +431,7 @@
       ];
 
       const shootingStars = [];
-      let nextShootingStarTime = 6.0;
+      let nextShootingStarTime = 1.4;
       let time = 0;
       let last = performance.now();
 
@@ -473,10 +445,9 @@
         const cy = height * 0.5;
         const focal = Math.min(width, height) * 0.75;
 
-        // Slow-drifting & slow-rotating galaxies
         for (let i = 0; i < galaxies.length; i++) {
           const g = galaxies[i];
-          g.z -= dt * 0.004;
+          g.z -= dt * 0.022;
           if (g.z <= 0.08) g.z = 1.0;
           const perspective = 1 / g.z;
           const sx = cx + g.bx * focal * 0.55 * perspective;
@@ -487,7 +458,7 @@
           if (r > 2 && fade > 0.02) {
             ctx.save();
             ctx.translate(sx, sy);
-            ctx.rotate(g.rot + time * 0.008 * (i % 2 === 0 ? 1 : -1));
+            ctx.rotate(g.rot + time * 0.04 * (i % 2 === 0 ? 1 : -1));
             ctx.globalAlpha = fade * 0.75;
             ctx.scale(1, 0.42);
 
@@ -518,10 +489,10 @@
           }
         }
 
-        // Gentle ambient star drift
-        const warpSpeed = 0.025;
+        const warpSpeed = 0.12;
         for (let i = 0; i < stars.length; i++) {
           const s = stars[i];
+          const prevZ = s.z;
           s.z -= dt * warpSpeed;
           if (s.z <= 0.03) {
             s.x = (Math.random() - 0.5) * 2.4;
@@ -540,34 +511,45 @@
             continue;
           }
 
+          const px = cx + (s.x / prevZ) * focal;
+          const py = cy + (s.y / prevZ) * focal;
           const depthFactor = 1 - s.z;
           const alpha = Math.min(0.95, depthFactor * 1.15);
           const radius = Math.max(0.4, s.size * (0.35 + depthFactor * 1.35));
 
           ctx.globalAlpha = alpha;
+          ctx.strokeStyle = s.tint;
           ctx.fillStyle = s.tint;
+
+          if (depthFactor > 0.45 && dt > 0) {
+            ctx.lineWidth = radius * 0.9;
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(sx, sy);
+            ctx.stroke();
+          }
+
           ctx.beginPath();
           ctx.arc(sx, sy, radius * 0.7, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.globalAlpha = 1;
 
-        // Occasional gentle shooting stars
         if (dt > 0 && time >= nextShootingStarTime) {
-          nextShootingStarTime = time + 8.0 + Math.random() * 10.0;
+          nextShootingStarTime = time + 2.8 + Math.random() * 4.2;
           const fromLeft = Math.random() > 0.5;
           const startX = fromLeft ? Math.random() * width * 0.35 : width * (0.65 + Math.random() * 0.35);
           const startY = Math.random() * height * 0.45;
           const angle = fromLeft ? (0.35 + Math.random() * 0.45) : (Math.PI - 0.35 - Math.random() * 0.45);
-          const speed = 260 + Math.random() * 180;
+          const speed = 620 + Math.random() * 420;
           shootingStars.push({
             x: startX,
             y: startY,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
             life: 0,
-            maxLife: 1.1 + Math.random() * 0.45,
-            length: 75 + Math.random() * 60
+            maxLife: 0.65 + Math.random() * 0.35,
+            length: 85 + Math.random() * 75
           });
         }
 
@@ -593,7 +575,7 @@
 
           ctx.save();
           ctx.strokeStyle = grad;
-          ctx.lineWidth = 1.8;
+          ctx.lineWidth = 2;
           ctx.lineCap = 'round';
           ctx.beginPath();
           ctx.moveTo(st.x, st.y);
@@ -602,7 +584,7 @@
 
           ctx.fillStyle = `rgba(255, 255, 255, ${fade.toFixed(3)})`;
           ctx.beginPath();
-          ctx.arc(st.x, st.y, 1.6, 0, Math.PI * 2);
+          ctx.arc(st.x, st.y, 1.8, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         }
