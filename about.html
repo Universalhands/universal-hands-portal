@@ -126,7 +126,7 @@
     .container {
       position: relative;
       z-index: 2;
-      max-width: 1020px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 5px 10px 5px;
     }
@@ -143,7 +143,7 @@
       background: rgba(139, 92, 246, 0.18);
       border: 1px solid rgba(196, 181, 253, 0.35);
       color: var(--accent-soft);
-      font-size: 0.1000rem;
+      font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -168,11 +168,12 @@
     .crawl-stage {
       position: relative;
       width: 100%;
-      max-width: 960px;
-      height: 660px;
+      max-width: 1260px;
+      height: 680px;
       margin: 12px auto 24px;
       overflow: hidden;
-      perspective: 650px;
+      perspective: 850px;
+      pointer-events: none;
       -webkit-mask-image: linear-gradient(
         to bottom,
         rgba(0, 0, 0, 0) 0%,
@@ -194,17 +195,13 @@
     .crawl-content {
       position: absolute;
       top: 100%;
-      left: 4%;
-      right: 4%;
-      width: 92%;
-      max-width: 880px;
+      left: 2%;
+      right: 2%;
+      width: 96%;
+      max-width: 1200px;
       margin: 0 auto;
       transform-origin: 50% 100%;
-      animation: starWarsCrawl 100s linear infinite;
-    }
-
-    .crawl-stage:hover .crawl-content {
-      animation-play-state: paused;
+      animation: starWarsCrawl 125s linear infinite;
     }
 
     @keyframes starWarsCrawl {
@@ -214,14 +211,14 @@
       }
       100% {
         top: 100%;
-        transform: rotateX(24deg) translateY(-108%) translateZ(-260px);
+        transform: rotateX(24deg) translateY(-165%) translateZ(-260px);
       }
     }
 
     /* Episode I Kicker — Luminous Violet & Cyan Brand Glow */
     .crawl-episode {
       font-family: 'News Cycle', 'Space Grotesk', sans-serif !important;
-      font-size: clamp(2rem, 3.5vw, 2.8rem) !important;
+      font-size: clamp(2.4rem, 4.2vw, 3.4rem) !important;
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -234,7 +231,7 @@
     /* Main Title — Full Brand Violet & Cyan Gradient */
     .crawl-main-title {
       font-family: 'Pathway Gothic One', 'Space Grotesk', sans-serif !important;
-      font-size: clamp(3.6rem, 7.2vw, 5.8rem) !important;
+      font-size: clamp(4.2rem, 8.5vw, 6.8rem) !important;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -251,7 +248,7 @@
     /* Era Headers — Electric Cyan with Luminous Violet Divider */
     .crawl-era {
       font-family: 'News Cycle', 'Inter', sans-serif !important;
-      font-size: clamp(1.45rem, 2.4vw, 1.9rem) !important;
+      font-size: clamp(1.8rem, 3vw, 2.4rem) !important;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -269,7 +266,7 @@
     /* ALL Crawl Paragraph Letters — Uniform Luminous Violet Brand Palette */
     .crawl-chapter p {
       font-family: 'News Cycle', 'Inter', sans-serif !important;
-      font-size: clamp(2rem, 3.8vw, 3.1rem) !important;
+      font-size: clamp(2.4rem, 4.5vw, 3.75rem) !important;
       font-weight: 700;
       line-height: 1.65;
       color: #c4b5fd !important;
@@ -284,11 +281,33 @@
       text-shadow: 0 0 14px rgba(56, 189, 248, 0.6), 0 0 24px rgba(139, 92, 246, 0.5);
     }
 
-    .crawl-hint {
-      text-align: center;
-      color: var(--text-dim);
+    /* Background Music Toggle Button */
+    .music-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      background: rgba(16, 14, 38, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
       font-size: 0.82rem;
-      margin: 0;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(139, 92, 246, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .music-toggle:hover {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
     }
 
     @media (max-width: 640px) {
@@ -332,7 +351,7 @@
 
     <section class="crawl-stage" aria-label="Universal Hands History">
       <div class="crawl-content">
-        <h1 class="crawl-episode">Episode I &bull; 2004 &ndash; Present</h1>
+        <h1 id="music-trigger" class="crawl-episode">Episode I &bull; 2004 &ndash; Present</h1>
         <h2 class="crawl-main-title">The Universal Hands Journey</h2>
 
         <div class="crawl-chapter">
@@ -345,7 +364,7 @@
         <div class="crawl-chapter">
           <h2 class="crawl-era">2013 &ndash; 2015 &bull; Virtual Workforce Expansion</h2>
           <p>
-            The major turning point arrived in 2013 as remote work began gaining momentum. By 2015, Universal Hands had evolved its operations to enter the virtual call center</strong> space and establish its LLC, quickly turning remote support into a core pillar of the business. Through a B2B network connecting remote professionals with Fortune 500 brands to manage customer care, technical troubleshooting, and sales operations, Universal Hands opened doors for independent 1099 contractors nationwide&mdash;giving stay-at-home parents, military families, retirees, and students genuine schedule flexibility and remote income.
+            The major turning point arrived in 2013 as remote work began gaining momentum. By 2015, Universal Hands had evolved its operations to enter the virtual call center space and establish its LLC, quickly turning remote support into a core pillar of the business. Through a B2B network connecting remote professionals with Fortune 500 brands to manage customer care, technical troubleshooting, and sales operations, Universal Hands opened doors for independent 1099 contractors nationwide&mdash;giving stay-at-home parents, military families, retirees, and students genuine schedule flexibility and remote income.
           </p>
         </div>
 
@@ -357,9 +376,17 @@
         </div>
       </div>
     </section>
-
-    <p class="crawl-hint">Hover or tap over the story crawl to pause reading.</p>
   </main>
+
+  <!-- Background Music Player -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/background-music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button id="music-btn" class="music-toggle" type="button" aria-label="Toggle Background Music">
+    <span id="music-icon">🔇</span>
+    <span id="music-label">Play Music</span>
+  </button>
 
   <script>
     /* Live Starfield & Galaxies Background */
@@ -559,6 +586,71 @@
       }
 
       requestAnimationFrame(draw);
+    })();
+
+    /* Crawl-Synced Background Music Controller */
+    (function () {
+      const audio = document.getElementById('bg-music');
+      const btn = document.getElementById('music-btn');
+      const icon = document.getElementById('music-icon');
+      const label = document.getElementById('music-label');
+      const stage = document.querySelector('.crawl-stage');
+      const triggerEl = document.getElementById('music-trigger');
+
+      audio.volume = 0.35;
+      let audioUnlocked = false;
+      let userMuted = false;
+
+      function updateButton(isPlaying) {
+        icon.textContent = isPlaying ? '🔊' : '🔇';
+        label.textContent = isPlaying ? 'Music On' : 'Play Music';
+      }
+
+      // Silently unlock audio permission on first user interaction
+      function unlockAudio() {
+        if (!audioUnlocked) {
+          audio.play().then(() => {
+            audio.pause();
+            audio.currentTime = 0;
+            audioUnlocked = true;
+          }).catch(() => {});
+        }
+        document.removeEventListener('click', unlockAudio);
+        document.removeEventListener('touchstart', unlockAudio);
+      }
+      document.addEventListener('click', unlockAudio);
+      document.addEventListener('touchstart', unlockAudio);
+
+      // Manual Play / Mute button
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        audioUnlocked = true;
+        if (audio.paused) {
+          userMuted = false;
+          audio.play().then(() => updateButton(true)).catch(() => {});
+        } else {
+          userMuted = true;
+          audio.pause();
+          updateButton(false);
+        }
+      });
+
+      // Trigger music at the exact point #music-trigger enters the crawl stage
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !userMuted && audio.paused) {
+            audio.play().then(() => updateButton(true)).catch(() => {});
+          }
+        });
+      }, {
+        root: stage,
+        rootMargin: '0px 0px -20% 0px',
+        threshold: 0.1
+      });
+
+      if (triggerEl) {
+        observer.observe(triggerEl);
+      }
     })();
   </script>
 </body>
