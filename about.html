@@ -169,8 +169,8 @@
       position: relative;
       width: 100%;
       max-width: 960px;
-      height: 620px;
-      margin: 12px auto 32px;
+      height: 660px;
+      margin: 12px auto 24px;
       overflow: hidden;
       perspective: 650px;
       -webkit-mask-image: linear-gradient(
@@ -218,6 +218,7 @@
       }
     }
 
+    /* Cyan pill-accent glow for the Episode kicker */
     .crawl-episode {
       font-family: 'News Cycle', 'Space Grotesk', sans-serif;
       font-size: clamp(1.85rem, 3.2vw, 2.6rem);
@@ -225,10 +226,12 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       text-align: center;
-      color: var(--accent-cyan);
+      color: #38bdf8;
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
       margin: 0 0 0.6rem 0;
     }
 
+    /* Luminous Violet-to-White gradient headline */
     .crawl-main-title {
       font-family: 'Pathway Gothic One', 'Space Grotesk', sans-serif;
       font-size: clamp(3.4rem, 6.8vw, 5.4rem);
@@ -236,18 +239,25 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       text-align: center;
-      color: #ffffff;
+      background: linear-gradient(180deg, #ffffff 15%, #c4b5fd 65%, #8b5cf6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 22px rgba(139, 92, 246, 0.45));
       line-height: 1.05;
       margin: 0 0 2.6rem 0;
     }
 
+    /* Soft Violet with subtle top divider for each Era header */
     .crawl-era {
       font-family: 'News Cycle', 'Inter', sans-serif;
       font-size: clamp(1.3rem, 2.2vw, 1.75rem);
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent-soft);
+      color: #c4b5fd;
+      text-shadow: 0 0 14px rgba(139, 92, 246, 0.45);
+      border-top: 1px solid rgba(139, 92, 246, 0.35);
+      padding-top: 1rem;
       margin: 0 0 0.85rem 0;
     }
 
@@ -255,66 +265,34 @@
       margin: 0 0 2.8rem 0;
     }
 
+    /* Crisp Slate-White crawl paragraphs with subtle violet ambient glow */
     .crawl-chapter p {
       font-family: 'News Cycle', 'Inter', sans-serif;
       font-size: clamp(2rem, 3.8vw, 3.1rem);
       font-weight: 700;
       line-height: 1.65;
       color: #f8fafc;
+      text-shadow: 0 2px 18px rgba(31, 29, 54, 0.9);
       text-align: justify;
       margin: 0;
+    }
+
+    /* Highlighted key milestones in brand violet */
+    .crawl-chapter p strong {
+      color: #c4b5fd;
+      text-shadow: 0 0 12px rgba(139, 92, 246, 0.4);
     }
 
     .crawl-hint {
       text-align: center;
       color: var(--text-dim);
       font-size: 0.82rem;
-      margin: 0 0 36px 0;
-    }
-
-    /* Bottom Action Cards */
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-    }
-
-    .pillar-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 24px;
-    }
-
-    .pillar-card h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.25rem;
-      margin: 0 0 8px 0;
-      color: #ffffff;
-    }
-
-    .pillar-card p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin: 0 0 16px 0;
-    }
-
-    .btn-link {
-      display: inline-block;
-      padding: 9px 16px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #7c3aed, #0284c7);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 700;
+      margin: 0;
     }
 
     @media (max-width: 640px) {
       .crawl-stage {
-        height: 520px;
+        height: 540px;
         perspective: 520px;
       }
       .crawl-chapter p {
@@ -359,41 +337,27 @@
         <div class="crawl-chapter">
           <div class="crawl-era">2004 &ndash; 2012 &bull; Hands-On Service Roots</div>
           <p>
-            Every enduring enterprise begins with a commitment to reliability. Founded in 2004 in Southeast Georgia with a mop, a broom, and a long-term vision, Universal Hands started as a dependable cleaning service dedicated to taking the stress out of maintaining homes and offices for hard-working clients. Beneath that hands-on service, however, was an ambitious blueprint to adapt, scale, and expand into new industries.
+            Every enduring enterprise begins with a commitment to reliability. Founded in <strong>2004</strong> in <strong>Southeast Georgia</strong> with a mop, a broom, and a long-term vision, <strong>Universal Hands</strong> started as a dependable cleaning service dedicated to taking the stress out of maintaining homes and offices for hard-working clients. Beneath that hands-on service, however, was an ambitious blueprint to adapt, scale, and expand into new industries.
           </p>
         </div>
 
         <div class="crawl-chapter">
           <div class="crawl-era">2013 &ndash; 2015 &bull; Virtual Workforce Expansion</div>
           <p>
-            The major turning point arrived in 2013 as remote work began gaining momentum. By 2015, Universal Hands had evolved its operations to enter the virtual call center space and establish its LLC, quickly turning remote support into a core pillar of the business. Through a B2B network connecting remote professionals with Fortune 500 brands to manage customer care, technical troubleshooting, and sales operations, Universal Hands opened doors for independent 1099 contractors nationwide&mdash;giving stay-at-home parents, military families, retirees, and students genuine schedule flexibility and remote income.
+            The major turning point arrived in <strong>2013</strong> as remote work began gaining momentum. By <strong>2015</strong>, Universal Hands had evolved its operations to enter the <strong>virtual call center</strong> space and establish its LLC, quickly turning remote support into a core pillar of the business. Through a B2B network connecting remote professionals with <strong>Fortune 500 brands</strong> to manage customer care, technical troubleshooting, and sales operations, Universal Hands opened doors for <strong>independent 1099 contractors</strong> nationwide&mdash;giving stay-at-home parents, military families, retirees, and students genuine schedule flexibility and remote income.
           </p>
         </div>
 
         <div class="crawl-chapter">
           <div class="crawl-era">Next Frontier &bull; Covenant Finance &amp; Advisory</div>
           <p>
-            With its virtual operations division firmly established, Universal Hands set its sights on the next frontier: business financial clarity. Recognizing that growing companies&mdash;from service firms to product- and inventory-driven businesses&mdash;face complex operational and accounting bottlenecks, the company launched Covenant Finance &amp; Advisory, its dedicated bookkeeping, Chart of Accounts architecture, and cloud workflow consulting division.
+            With its virtual operations division firmly established, Universal Hands set its sights on the next frontier: business financial clarity. Recognizing that growing companies&mdash;from service firms to product- and inventory-driven businesses&mdash;face complex operational and accounting bottlenecks, the company launched <strong>Covenant Finance &amp; Advisory</strong>, its dedicated bookkeeping, <strong>Chart of Accounts architecture</strong>, and cloud workflow consulting division.
           </p>
         </div>
       </div>
     </section>
 
     <p class="crawl-hint">Hover or tap over the story crawl to pause reading.</p>
-
-    <section class="pillars-grid">
-      <article class="pillar-card">
-        <h2>Virtual Call Center Network</h2>
-        <p>Connecting independent 1099 remote professionals nationwide with leading enterprise brands for customer care, tech support, and sales.</p>
-        <a href="index.html" class="btn-link">Explore Remote Opportunities &rarr;</a>
-      </article>
-
-      <article class="pillar-card">
-        <h2>Tech Stack &amp; COA Architecture</h2>
-        <p>Audit-ready Chart of Accounts design, QuickBooks Online migrations, and automated operational workflows built for growing U.S. businesses.</p>
-        <a href="diagnostic.html" class="btn-link">Run Tech Stack Diagnostic &rarr;</a>
-      </article>
-    </section>
   </main>
 
   <script>
