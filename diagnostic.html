@@ -404,299 +404,313 @@
       drawStaticSky();
     })();
   </script>
+
   <!-- Covenant Finance Concierge Floating Widget -->
-<div id="cfc-widget-root" data-source="diagnostic">
-  <button id="cfc-toggle-btn" type="button" aria-label="Open Covenant Finance Concierge">
-    Ask Covenant AI Concierge
-  </button>
+  <div id="cfc-widget-root" data-source="diagnostic">
+    <button id="cfc-toggle-btn" type="button" aria-label="Open Covenant Finance Concierge">
+      Ask Covenant AI Concierge
+    </button>
 
-  <div id="cfc-panel" hidden>
-    <div id="cfc-header">
-      <div>
-        <strong>Covenant Finance Concierge</strong>
-        <div id="cfc-sub">Universal Hands, LLC</div>
+    <div id="cfc-panel" hidden>
+      <div id="cfc-header">
+        <div>
+          <strong>Covenant Finance Concierge</strong>
+          <div id="cfc-sub">Universal Hands, LLC</div>
+        </div>
+        <button id="cfc-close-btn" type="button" aria-label="Close">&times;</button>
       </div>
-      <button id="cfc-close-btn" type="button" aria-label="Close">&times;</button>
-    </div>
 
-    <!-- Email Gate -->
-    <form id="cfc-email-gate">
-      <p>Enter your email to ask questions about QuickBooks plans, bank/processor feeds, or setup options (10 questions/day):</p>
-      <input id="cfc-email-input" type="email" placeholder="you@company.com" required />
-      <div id="cfc-gate-error" role="alert"></div>
-      <button type="submit">Unlock Concierge</button>
-    </form>
-
-    <!-- Chat Area -->
-    <div id="cfc-chat-body" hidden>
-      <div id="cfc-messages"></div>
-      <form id="cfc-chat-form">
-        <input id="cfc-question-input" type="text" maxlength="800" placeholder="Ask a QuickBooks or bank feed question..." required />
-        <button id="cfc-send-btn" type="submit">Send</button>
+      <!-- Email Gate -->
+      <form id="cfc-email-gate">
+        <p>Enter your email to ask questions about QuickBooks plans, bank/processor feeds, or setup options (6 questions/day):</p>
+        <input id="cfc-email-input" type="email" placeholder="you@company.com" required />
+        <div id="cfc-gate-error" role="alert"></div>
+        <button type="submit">Unlock Concierge</button>
       </form>
+
+      <!-- Chat Area -->
+      <div id="cfc-chat-body" hidden>
+        <div id="cfc-messages"></div>
+        <form id="cfc-chat-form">
+          <input id="cfc-question-input" type="text" maxlength="800" placeholder="Ask a QuickBooks or bank feed question..." required />
+          <button id="cfc-send-btn" type="submit">Send</button>
+        </form>
+      </div>
     </div>
   </div>
-</div>
 
-<style>
-  #cfc-widget-root {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 9999;
-    font-family: system-ui, -apple-system, sans-serif;
-  }
-  #cfc-toggle-btn {
-    background: linear-gradient(135deg, #7c3aed, #6d28d9);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 999px;
-    padding: 12px 18px;
-    font-weight: 600;
-    font-size: 14px;
-    cursor: pointer;
-    box-shadow: 0 8px 24px rgba(109, 40, 217, 0.45);
-  }
-  #cfc-toggle-btn:hover {
-    filter: brightness(1.08);
-  }
-  #cfc-panel {
-    width: 360px;
-    max-width: calc(100vw - 32px);
-    background: #111322;
-    color: #f1f5f9;
-    border: 1px solid rgba(167, 139, 250, 0.35);
-    border-radius: 14px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
-    overflow: hidden;
-    margin-bottom: 12px;
-  }
-  #cfc-header {
-    background: linear-gradient(135deg, #1e1b4b, #311068);
-    color: #fff;
-    padding: 12px 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid rgba(167, 139, 250, 0.25);
-  }
-  #cfc-sub {
-    font-size: 12px;
-    color: #c4b5fd;
-  }
-  #cfc-close-btn {
-    background: none;
-    border: none;
-    color: #fff;
-    font-size: 22px;
-    cursor: pointer;
-    line-height: 1;
-    padding: 0 4px;
-  }
-  #cfc-email-gate {
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 13px;
-    color: #cbd5e1;
-  }
-  #cfc-email-gate p {
-    margin: 0;
-    line-height: 1.45;
-  }
-  #cfc-email-gate input,
-  #cfc-chat-form input {
-    padding: 9px 11px;
-    background: #1b1e34;
-    color: #fff;
-    border: 1px solid rgba(167, 139, 250, 0.35);
-    border-radius: 8px;
-    font-size: 13px;
-  }
-  #cfc-email-gate input::placeholder,
-  #cfc-chat-form input::placeholder {
-    color: #94a3b8;
-  }
-  #cfc-email-gate button,
-  #cfc-chat-form button {
-    background: #7c3aed;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    padding: 9px 14px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  #cfc-gate-error {
-    color: #fda4af;
-    font-size: 12px;
-    min-height: 16px;
-  }
-  #cfc-messages {
-    height: 270px;
-    overflow-y: auto;
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    background: #0b0d18;
-  }
-  .cfc-msg {
-    padding: 9px 11px;
-    border-radius: 10px;
-    font-size: 13px;
-    line-height: 1.45;
-    max-width: 88%;
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
-  .cfc-user {
-    align-self: flex-end;
-    background: #6d28d9;
-    color: #fff;
-  }
-  .cfc-bot {
-    align-self: flex-start;
-    background: #181b30;
-    border: 1px solid rgba(167, 139, 250, 0.22);
-    color: #e2e8f0;
-  }
-  #cfc-chat-form {
-    display: flex;
-    gap: 6px;
-    padding: 10px;
-    border-top: 1px solid rgba(167, 139, 250, 0.2);
-    background: #111322;
-  }
-  #cfc-chat-form input {
-    flex: 1;
-  }
-</style>
-
-<script>
-(function () {
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzxvGGJmS2znVtC_bl7Vp8LbvAJ-JIGzH8o4E79gXTI5PnqKHIKGIuCuFwA2N-lhGBY/exec';
-  var STORAGE_KEY = 'cfc_concierge_email';
-  var BLOCKED_DOMAINS = [
-    'mailinator.com', 'guerrillamail.com', 'guerrillamailblock.com',
-    'temp-mail.org', 'tempmail.com', '10minutemail.com', '10minutemail.net',
-    'yopmail.com', 'throwawaymail.com', 'trashmail.com', 'getnada.com',
-    'sharklasers.com', 'dispostable.com', 'fakeinbox.com', 'maildrop.cc'
-  ];
-
-  var root = document.getElementById('cfc-widget-root');
-  var sourcePage = (root && root.getAttribute('data-source')) || 'diagnostic';
-  var toggleBtn = document.getElementById('cfc-toggle-btn');
-  var closeBtn = document.getElementById('cfc-close-btn');
-  var panel = document.getElementById('cfc-panel');
-  var gateForm = document.getElementById('cfc-email-gate');
-  var emailInput = document.getElementById('cfc-email-input');
-  var gateError = document.getElementById('cfc-gate-error');
-  var chatBody = document.getElementById('cfc-chat-body');
-  var messagesEl = document.getElementById('cfc-messages');
-  var chatForm = document.getElementById('cfc-chat-form');
-  var questionInput = document.getElementById('cfc-question-input');
-  var sendBtn = document.getElementById('cfc-send-btn');
-
-  var history = [];
-  var savedEmail = '';
-  try { savedEmail = sessionStorage.getItem(STORAGE_KEY) || ''; } catch (e) {}
-
-  function addMessage(role, text) {
-    var div = document.createElement('div');
-    div.className = 'cfc-msg ' + (role === 'user' ? 'cfc-user' : 'cfc-bot');
-    div.textContent = text;
-    messagesEl.appendChild(div);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
-    return div;
-  }
-
-  function unlockChat(email) {
-    savedEmail = email;
-    try { sessionStorage.setItem(STORAGE_KEY, email); } catch (e) {}
-    gateForm.hidden = true;
-    chatBody.hidden = false;
-    if (!messagesEl.children.length) {
-      addMessage('bot', 'Hi! Ask me about QuickBooks plans, bank/processor feeds (Stripe, Found, Relay), or our Diagnostic & Paid Discovery options.');
+  <style>
+    #cfc-widget-root {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      font-family: system-ui, -apple-system, sans-serif;
     }
-  }
-
-  if (savedEmail) unlockChat(savedEmail);
-
-  toggleBtn.addEventListener('click', function () {
-    panel.hidden = !panel.hidden;
-    if (!panel.hidden) {
-      (savedEmail ? questionInput : emailInput).focus();
+    #cfc-toggle-btn {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(109, 40, 217, 0.45);
     }
-  });
-
-  closeBtn.addEventListener('click', function () {
-    panel.hidden = true;
-  });
-
-  gateForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    gateError.textContent = '';
-    var email = emailInput.value.trim().toLowerCase();
-    var domain = email.split('@')[1] || '';
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      gateError.textContent = 'Please enter a valid email address.';
-      return;
+    #cfc-toggle-btn:hover {
+      filter: brightness(1.08);
     }
-    if (BLOCKED_DOMAINS.indexOf(domain) !== -1) {
-      gateError.textContent = 'Disposable email domains are not allowed.';
-      return;
+    #cfc-panel {
+      width: 360px;
+      max-width: calc(100vw - 32px);
+      background: #111322;
+      color: #f1f5f9;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      margin-bottom: 12px;
     }
-    unlockChat(email);
-    questionInput.focus();
-  });
+    #cfc-header {
+      background: linear-gradient(135deg, #1e1b4b, #311068);
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(167, 139, 250, 0.25);
+    }
+    #cfc-sub {
+      font-size: 12px;
+      color: #c4b5fd;
+    }
+    #cfc-close-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 4px;
+    }
+    #cfc-email-gate {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    #cfc-email-gate p {
+      margin: 0;
+      line-height: 1.45;
+    }
+    #cfc-email-gate input,
+    #cfc-chat-form input {
+      padding: 9px 11px;
+      background: #1b1e34;
+      color: #fff;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    #cfc-email-gate input::placeholder,
+    #cfc-chat-form input::placeholder {
+      color: #94a3b8;
+    }
+    #cfc-email-gate button,
+    #cfc-chat-form button {
+      background: #7c3aed;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #cfc-gate-error {
+      color: #fda4af;
+      font-size: 12px;
+      min-height: 16px;
+    }
+    #cfc-messages {
+      height: 270px;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #0b0d18;
+    }
+    .cfc-msg {
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+      max-width: 88%;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .cfc-user {
+      align-self: flex-end;
+      background: #6d28d9;
+      color: #fff;
+    }
+    .cfc-bot {
+      align-self: flex-start;
+      background: #181b30;
+      border: 1px solid rgba(167, 139, 250, 0.22);
+      color: #e2e8f0;
+    }
+    #cfc-chat-form {
+      display: flex;
+      gap: 6px;
+      padding: 10px;
+      border-top: 1px solid rgba(167, 139, 250, 0.2);
+      background: #111322;
+    }
+    #cfc-chat-form input {
+      flex: 1;
+    }
+  </style>
 
-  chatForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var q = questionInput.value.trim();
-    if (!q || !savedEmail) return;
+  <script>
+  (function () {
+    var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzxvGGJmS2znVtC_bl7Vp8LbvAJ-JIGzH8o4E79gXTI5PnqKHIKGIuCuFwA2N-lhGBY/exec';
+    var STORAGE_KEY = 'cfc_concierge_email';
+    var BLOCKED_DOMAINS = [
+      'mailinator.com', 'guerrillamail.com', 'guerrillamailblock.com',
+      'temp-mail.org', 'tempmail.com', '10minutemail.com', '10minutemail.net',
+      'yopmail.com', 'throwawaymail.com', 'trashmail.com', 'getnada.com',
+      'sharklasers.com', 'dispostable.com', 'fakeinbox.com', 'maildrop.cc'
+    ];
 
-    questionInput.value = '';
-    sendBtn.disabled = true;
-    addMessage('user', q);
-    var typingEl = addMessage('bot', 'Checking...');
+    var root = document.getElementById('cfc-widget-root');
+    var sourcePage = (root && root.getAttribute('data-source')) || 'diagnostic';
+    var toggleBtn = document.getElementById('cfc-toggle-btn');
+    var closeBtn = document.getElementById('cfc-close-btn');
+    var panel = document.getElementById('cfc-panel');
+    var gateForm = document.getElementById('cfc-email-gate');
+    var emailInput = document.getElementById('cfc-email-input');
+    var gateError = document.getElementById('cfc-gate-error');
+    var chatBody = document.getElementById('cfc-chat-body');
+    var messagesEl = document.getElementById('cfc-messages');
+    var chatForm = document.getElementById('cfc-chat-form');
+    var questionInput = document.getElementById('cfc-question-input');
+    var sendBtn = document.getElementById('cfc-send-btn');
 
-    fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
+    var history = [];
+    var savedEmail = '';
+    try { savedEmail = sessionStorage.getItem(STORAGE_KEY) || ''; } catch (e) {}
+
+    function addMessage(role, text) {
+      var div = document.createElement('div');
+      div.className = 'cfc-msg ' + (role === 'user' ? 'cfc-user' : 'cfc-bot');
+      div.textContent = text;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      return div;
+    }
+
+    function unlockChat(email) {
+      savedEmail = email;
+      try { sessionStorage.setItem(STORAGE_KEY, email); } catch (e) {}
+      gateForm.hidden = true;
+      chatBody.hidden = false;
+      if (!messagesEl.children.length) {
+        addMessage('bot', 'Hi! Ask me about QuickBooks plans, bank/processor feeds (Stripe, Found, Relay), or our Diagnostic & Paid Discovery options.');
+      }
+    }
+
+    if (savedEmail) unlockChat(savedEmail);
+
+    toggleBtn.addEventListener('click', function () {
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) {
+        (savedEmail ? questionInput : emailInput).focus();
+      }
+    });
+
+    closeBtn.addEventListener('click', function () {
+      panel.hidden = true;
+    });
+
+    gateForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      gateError.textContent = '';
+      var email = emailInput.value.trim().toLowerCase();
+      var domain = email.split('@')[1] || '';
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        gateError.textContent = 'Please enter a valid email address.';
+        return;
+      }
+      if (BLOCKED_DOMAINS.indexOf(domain) !== -1) {
+        gateError.textContent = 'Disposable email domains are not allowed.';
+        return;
+      }
+      unlockChat(email);
+      questionInput.focus();
+    });
+
+    function askConcierge(payload) {
+      return fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.json(); })
+        .catch(function () {
+          var params = new URLSearchParams({
+            email: payload.email,
+            question: payload.question,
+            history: JSON.stringify(payload.history || []),
+            page: payload.page || 'diagnostic'
+          });
+          return fetch(ENDPOINT + '?' + params.toString()).then(function (r) { return r.json(); });
+        });
+    }
+
+    chatForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = questionInput.value.trim();
+      if (!q || !savedEmail) return;
+
+      questionInput.value = '';
+      sendBtn.disabled = true;
+      addMessage('user', q);
+      var typingEl = addMessage('bot', 'Checking...');
+
+      askConcierge({
         email: savedEmail,
         question: q,
         history: history.slice(-6),
         page: sourcePage
       })
-    })
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        var reply = (data && data.reply) || 'I had trouble checking that just now.';
-        typingEl.textContent = reply;
-        if (data && data.ok) {
-          history.push({ role: 'user', text: q });
-          history.push({ role: 'model', text: reply });
-        } else if (data && data.blocked) {
-          try { sessionStorage.removeItem(STORAGE_KEY); } catch (err) {}
-          savedEmail = '';
-          gateError.textContent = reply;
-          chatBody.hidden = true;
-          gateForm.hidden = false;
-        }
-      })
-      .catch(function () {
-        typingEl.textContent = 'Connection error. Please try again or email jgray@universalhands.com.';
-      })
-      .finally(function () {
-        sendBtn.disabled = false;
-        questionInput.focus();
-      });
-  });
-})();
-</script>
+        .then(function (data) {
+          var reply = (data && data.reply) || 'I had trouble checking that just now.';
+          typingEl.textContent = reply;
+          if (data && data.ok) {
+            history.push({ role: 'user', text: q });
+            history.push({ role: 'model', text: reply });
+          } else if (data && data.blocked) {
+            try { sessionStorage.removeItem(STORAGE_KEY); } catch (err) {}
+            savedEmail = '';
+            gateError.textContent = reply;
+            chatBody.hidden = true;
+            gateForm.hidden = false;
+          }
+        })
+        .catch(function () {
+          typingEl.textContent = 'Connection error. Please try again or email jgray@universalhands.com.';
+        })
+        .finally(function () {
+          sendBtn.disabled = false;
+          questionInput.focus();
+        });
+    });
+  })();
+  </script>
 </body>
 </html>

@@ -190,7 +190,7 @@
     }
 
     .single-card-wrap {
-      max-width: 660px;
+      max-width: 680px;
       margin: 0 auto 36px;
     }
 
@@ -236,6 +236,134 @@
       color: var(--text-muted);
       font-size: 0.94rem;
       margin: 0 0 18px;
+    }
+
+    /* AI Agent Concierge Box */
+    .ai-agent-box {
+      width: 100%;
+      background: rgba(10, 9, 26, 0.88);
+      border: 1px solid rgba(139, 92, 246, 0.38);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 22px;
+      text-align: left;
+    }
+
+    .ai-agent-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.22);
+    }
+
+    .ai-agent-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #ffffff;
+    }
+
+    .ai-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+    }
+
+    .ai-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-soft);
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(196, 181, 253, 0.32);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .ai-messages {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-right: 4px;
+    }
+
+    .ai-msg {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      max-width: 88%;
+      word-wrap: break-word;
+      white-space: pre-line;
+    }
+
+    .ai-msg.bot {
+      align-self: flex-start;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      color: #f1f5f9;
+    }
+
+    .ai-msg.user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .ai-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .ai-chip {
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(196, 181, 253, 0.28);
+      color: var(--accent-soft);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .ai-chip:hover {
+      background: rgba(139, 92, 246, 0.28);
+      color: #ffffff;
+    }
+
+    .ai-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ai-input-row input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(139, 92, 246, 0.38);
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .ai-input-row input:focus {
+      outline: none;
+      border-color: var(--accent-soft);
     }
 
     .feature-list {
@@ -435,6 +563,32 @@
           <p>
             Explore additional on-demand remote customer service, travel, healthcare, and retail support programs through a separate, established virtual network.
           </p>
+
+          <!-- AI Concierge Chat -->
+          <div class="ai-agent-box">
+            <div class="ai-agent-header">
+              <div class="ai-agent-title">
+                <span class="ai-status-dot"></span>
+                <span>Hello and Welcome</span>
+              </div>
+              <span class="ai-badge">Universal Hands</span>
+            </div>
+            <div class="ai-messages" id="ai-messages">
+              <div class="ai-msg bot">
+                Welcome to <strong>Universal Hands, LLC</strong>! Ask me anything about Working Solutions vs. Arise, PC/headset requirements, or remote contractor options.
+              </div>
+            </div>
+            <div class="ai-quick-chips">
+              <button type="button" class="ai-chip" onclick="askQuickQuestion('How does Working Solutions compare to Arise?')">Working Solutions vs. Arise</button>
+              <button type="button" class="ai-chip" onclick="askQuickQuestion('What equipment and internet do I need?')">PC &amp; headset requirements</button>
+              <button type="button" class="ai-chip" onclick="askQuickQuestion('How do I partner with Universal Hands, LLC?')">Partner with Universal Hands</button>
+            </div>
+            <form class="ai-input-row" id="ai-chat-form">
+              <input type="text" id="ai-question" placeholder="Ask a question about remote opportunities..." required autocomplete="off" />
+              <button type="submit" class="btn btn-primary" style="padding: 10px 18px;" id="ai-ask-btn">Ask</button>
+            </form>
+          </div>
+
           <ul class="feature-list">
             <li>Independent contractor opportunities across diverse U.S. industries</li>
             <li>Flexible scheduling built around your availability</li>
@@ -498,8 +652,81 @@
   </div>
 
   <script>
-    const APPS_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyl0urgecsQJdoIq0J7qrAokgH4NAzjDZbNFBoVK5ZFtuWTploMDgVnvnb9awksFf_Q/exec';
 
+    /* Shared POST with automatic GET fallback for Apps Script */
+    async function callAppsScript(payload) {
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        return await res.json();
+      } catch (postErr) {
+        const params = new URLSearchParams();
+        Object.keys(payload || {}).forEach((k) => {
+          const val = payload[k];
+          params.set(k, typeof val === 'object' ? JSON.stringify(val) : String(val));
+        });
+        const getRes = await fetch(`${APPS_SCRIPT_URL}?${params.toString()}`);
+        return await getRes.json();
+      }
+    }
+
+    /* AI Concierge Chat Handler */
+    const chatHistory = [];
+
+    async function submitAiQuestion(questionText) {
+      const input = document.getElementById('ai-question');
+      const btn = document.getElementById('ai-ask-btn');
+      const messages = document.getElementById('ai-messages');
+      const question = String(questionText || '').trim();
+      if (!question) return;
+
+      const userBubble = document.createElement('div');
+      userBubble.className = 'ai-msg user';
+      userBubble.textContent = question;
+      messages.appendChild(userBubble);
+      input.value = '';
+      messages.scrollTop = messages.scrollHeight;
+
+      const typingBubble = document.createElement('div');
+      typingBubble.className = 'ai-msg bot';
+      typingBubble.textContent = 'Thinking...';
+      messages.appendChild(typingBubble);
+      messages.scrollTop = messages.scrollHeight;
+
+      btn.disabled = true;
+
+      try {
+        const data = await callAppsScript({
+          action: 'ai_concierge',
+          question: question,
+          history: chatHistory.slice(-6)
+        });
+        const reply = data.answer || data.message || 'Please email uni.hands.llc@gmail.com or click "Contact Us" below.';
+        typingBubble.textContent = reply;
+        chatHistory.push({ role: 'user', text: question });
+        chatHistory.push({ role: 'model', text: reply });
+      } catch (err) {
+        typingBubble.textContent = 'Connection error—please try again or click "Contact Us" below.';
+      } finally {
+        btn.disabled = false;
+        messages.scrollTop = messages.scrollHeight;
+      }
+    }
+
+    function askQuickQuestion(text) {
+      submitAiQuestion(text);
+    }
+
+    document.getElementById('ai-chat-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitAiQuestion(document.getElementById('ai-question').value);
+    });
+
+    /* Contact Us Modal */
     function openContactModal() {
       document.getElementById('contact-status').textContent = '';
       document.getElementById('contact-modal').classList.add('active');
@@ -520,12 +747,7 @@
       statusEl.textContent = 'Sending message...';
 
       try {
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
+        const data = await callAppsScript(payload);
         if (data.status === 'success') {
           statusEl.textContent = 'Message sent! Our team will reply to your email shortly.';
           e.target.reset();
