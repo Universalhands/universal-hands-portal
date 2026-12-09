@@ -11,7 +11,7 @@
   <style>
     :root {
       --bg-void: #000000;
-      --card-bg: rgba(16, 14, 38, 0.85);
+      --card-bg: rgba(16, 14, 38, 0.86);
       --card-border: rgba(139, 92, 246, 0.4);
       --accent: #8b5cf6;
       --accent-soft: #c4b5fd;
@@ -139,8 +139,7 @@
     }
 
     input[type="text"],
-    input[type="email"],
-    select {
+    input[type="email"] {
       width: 100%;
       padding: 11px 14px;
       border-radius: 10px;
@@ -152,15 +151,7 @@
       outline: none;
     }
 
-    select option {
-      background: #0f0d26;
-      color: #ffffff;
-    }
-
-    input:focus,
-    select:focus {
-      border-color: var(--accent-soft);
-    }
+    input:focus { border-color: var(--accent-soft); }
 
     .btn {
       display: inline-flex;
@@ -171,6 +162,7 @@
       font-family: inherit;
       font-size: 0.92rem;
       font-weight: 700;
+      text-decoration: none;
       border: none;
       cursor: pointer;
       background: var(--accent);
@@ -195,6 +187,7 @@
       color: #ddd6fe;
       font-size: 0.8rem;
       padding: 7px 13px;
+      box-shadow: none;
       margin-top: 8px;
     }
 
@@ -206,7 +199,7 @@
       margin: 20px 0;
       font-size: 0.88rem;
       color: #e2e8f0;
-      max-height: 360px;
+      max-height: 340px;
       overflow-y: auto;
     }
 
@@ -263,8 +256,35 @@
       line-height: 1.5;
     }
 
-    .status-banner.error {
-      color: #fca5a5;
+    .status-banner.error { color: #fca5a5; }
+
+    /* Stage 3 Secure Google Sites Handoff Box */
+    .stage3-box {
+      display: none;
+      margin-top: 18px;
+      padding: 22px;
+      border-radius: 16px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .stage3-box h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      margin: 0 0 8px;
+      color: #6ee7b7;
+      font-size: 1.12rem;
+    }
+
+    .stage3-box p {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .security-note {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-top: 10px;
     }
 
     .site-footer {
@@ -289,7 +309,7 @@
         <span class="brand-dot"></span>
         <span>UNIVERSAL HANDS, LLC</span>
       </a>
-      <span style="font-size:0.8rem; color:var(--accent-soft); font-weight:700;">Virtual Call Center Operations</span>
+      <span style="font-size:0.8rem; color:var(--accent-soft); font-weight:700;">Contractor Agreement Portal</span>
     </div>
   </header>
 
@@ -301,6 +321,7 @@
         Review your client Statement of Work (SOW) terms and execute your agreement electronically prior to beginning live client servicing.
       </p>
 
+      <!-- Step 1: Lookup Agreement (Auto-fills if ?email=...&code=... is in the URL) -->
       <div id="lookup-step">
         <div class="grid-2">
           <div>
@@ -308,8 +329,8 @@
             <input type="email" id="signer-email" placeholder="you@example.com" />
           </div>
           <div>
-            <label for="signer-token">Certification Access Code</label>
-            <input type="text" id="signer-token" placeholder="UH-XXXXXX" style="text-transform: uppercase; letter-spacing: 0.05em;" />
+            <label for="signer-code">Certification Access Code</label>
+            <input type="text" id="signer-code" placeholder="UH-XXXXXX" style="text-transform: uppercase; letter-spacing: 0.05em;" />
           </div>
         </div>
         <button type="button" class="btn" id="load-doc-btn" style="margin-top: 14px;" onclick="loadContract()">
@@ -317,12 +338,8 @@
         </button>
       </div>
 
+      <!-- Step 2: Review Terms & Sign -->
       <div id="sign-step" style="display: none;">
-        <div id="preset-picker-wrap" style="display: none; margin-bottom: 14px;">
-          <label for="client-program-select">Select Certified Client Program (Schedule A)</label>
-          <select id="client-program-select" onchange="renderContractPreview()"></select>
-        </div>
-
         <div class="contract-box" id="contract-preview"></div>
 
         <div style="margin-bottom: 14px;">
@@ -349,6 +366,20 @@
       </div>
 
       <div class="status-banner" id="status-msg"></div>
+
+      <!-- Step 3: Secure Google Sites Tax & Payout Handoff (Zero PII on GitHub) -->
+      <div class="stage3-box" id="stage3-handoff">
+        <h3>Final Step: Tax (Form W-9), ACH &amp; 1099 e-Delivery Setup</h3>
+        <p>
+          Your executed agreement PDF has been emailed to you! To unlock bi-weekly payouts, complete your <strong>IRS Form W-9 upload</strong>, <strong>ACH direct deposit setup</strong>, and <strong>1099-NEC electronic delivery consent</strong> inside our restricted Google Workspace Contractor Portal:
+        </p>
+        <a class="btn" id="tax-portal-link" href="https://sites.google.com/view/universal-hands/contractor-onboarding" target="_blank" rel="noopener noreferrer">
+          Complete W-9 &amp; Payout Setup (Google Workspace) &#8599;
+        </a>
+        <div class="security-note">
+          Security Notice: Universal Hands, LLC never collects Social Security Numbers, EINs, or bank routing details on public web pages. All tax and payout records are handled exclusively inside our restricted Google Workspace / payout portal.
+        </div>
+      </div>
     </div>
 
     <footer class="site-footer">
@@ -358,43 +389,17 @@
 
   <script>
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyl0urgecsQJdoIq0J7qrAokgH4NAzjDZbNFBoVK5ZFtuWTploMDgVnvnb9awksFf_Q/exec';
+    const DEFAULT_TAX_PORTAL_URL = 'https://sites.google.com/view/universal-hands/contractor-onboarding';
+
     const canvas = document.getElementById('sig-pad');
     const ctx = canvas.getContext('2d');
     let drawing = false;
     let hasDrawn = false;
-    let loadedSigner = null;
-    let loadedPresets = [];
+    let loadedContractMeta = {};
 
     ctx.strokeStyle = '#1f1d36';
     ctx.lineWidth = 2.4;
     ctx.lineCap = 'round';
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    async function callAppsScript(payload) {
-      try {
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        return await res.json();
-      } catch (postErr) {
-        const params = new URLSearchParams();
-        Object.keys(payload || {}).forEach((k) => {
-          const val = payload[k];
-          params.set(k, typeof val === 'object' ? JSON.stringify(val) : String(val));
-        });
-        const getRes = await fetch(`${APPS_SCRIPT_URL}?${params.toString()}`);
-        return await getRes.json();
-      }
-    }
 
     function getPos(e) {
       const rect = canvas.getBoundingClientRect();
@@ -419,59 +424,37 @@
       hasDrawn = false;
     }
 
+    async function callAppsScript(payload) {
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        return await res.json();
+      } catch (postErr) {
+        const params = new URLSearchParams();
+        Object.keys(payload || {}).forEach((k) => {
+          const val = payload[k];
+          params.set(k, typeof val === 'object' ? JSON.stringify(val) : String(val));
+        });
+        const getRes = await fetch(`${APPS_SCRIPT_URL}?${params.toString()}`);
+        return await getRes.json();
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       const params = new URLSearchParams(window.location.search);
       const qEmail = params.get('email');
       const qCode = params.get('code') || params.get('token');
       if (qEmail) document.getElementById('signer-email').value = qEmail;
-      if (qCode) document.getElementById('signer-token').value = qCode.toUpperCase();
+      if (qCode) document.getElementById('signer-code').value = qCode.toUpperCase();
       if (qEmail && qCode) loadContract();
     });
 
-    function renderContractPreview() {
-      if (!loadedSigner) return;
-      const selectEl = document.getElementById('client-program-select');
-      const idx = loadedPresets.length ? Number(selectEl.value || 0) : 0;
-      const preset = loadedPresets[idx] || {
-        clientName: 'Standard Inbound Customer Support',
-        sowStartDate: 'Upon Certification',
-        sowEndDate: 'Per Client SOW',
-        grossRate: 'Per Client SOW',
-        serviceFee: 'Per Schedule A',
-        netPayRate: 'Per Schedule A',
-        minHours: '15 hours (30 intervals) minimum per week',
-        clientRequirements: 'Windows 10/11 PC, hardwired Ethernet, wired USB noise-canceling headset',
-        specialTerms: 'Bi-weekly direct deposit following Arise invoice settlement.'
-      };
-
-      const windowStr = (preset.sowStartDate || preset.sowEndDate)
-        ? `${escapeHtml(preset.sowStartDate || 'Upon Certification')} &ndash; ${escapeHtml(preset.sowEndDate || 'Per Client SOW')}`
-        : 'Upon Certification &ndash; Per Client SOW';
-
-      document.getElementById('contract-preview').innerHTML = `
-        <h3>INDEPENDENT CONTRACTOR AGREEMENT &amp; SCHEDULE A</h3>
-        <p style="margin:0 0 10px;">
-          Between <strong>Universal Hands, LLC</strong> and <strong>${escapeHtml(loadedSigner.fullName)}</strong> (${escapeHtml(loadedSigner.state || 'US')}).
-        </p>
-        <p style="margin:0 0 12px; color:#cbd5e1;">
-          Contractor acknowledges independent 1099-NEC status, flow-down of Arise MSA and Client SOW obligations, strict PII/PCI/HIPAA confidentiality, equipment/hardwired network compliance, and bi-weekly settlement payout upon Arise disbursement.
-        </p>
-        <table class="sow-table">
-          <tr><td>Client Program:</td><td><strong>${escapeHtml(preset.clientName)}</strong></td></tr>
-          <tr><td>SOW Service Window:</td><td>${windowStr}</td></tr>
-          <tr><td>Gross Arise SOW Rate:</td><td>${escapeHtml(preset.grossRate)}</td></tr>
-          <tr><td>IBO Service / Admin Fee:</td><td>${escapeHtml(preset.serviceFee)}</td></tr>
-          <tr><td>Net Contractor Rate:</td><td><strong style="color:#6ee7b7;">${escapeHtml(preset.netPayRate)}</strong></td></tr>
-          <tr><td>Minimum Interval Commitment:</td><td>${escapeHtml(preset.minHours)}</td></tr>
-          <tr><td>Client Equipment &amp; QA Demands:</td><td>${escapeHtml(preset.clientRequirements)}</td></tr>
-          <tr><td>Special Program Notes:</td><td>${escapeHtml(preset.specialTerms)}</td></tr>
-        </table>
-      `;
-    }
-
     async function loadContract() {
       const email = document.getElementById('signer-email').value.trim();
-      const code = document.getElementById('signer-token').value.trim().toUpperCase();
+      const code = document.getElementById('signer-code').value.trim().toUpperCase();
       const status = document.getElementById('status-msg');
       const btn = document.getElementById('load-doc-btn');
       status.classList.remove('error');
@@ -486,46 +469,44 @@
       status.textContent = 'Retrieving your personalized agreement...';
 
       try {
-        const data = await callAppsScript({
-          action: 'get_contract_for_sign',
-          email: email,
-          code: code
-        });
-
+        const data = await callAppsScript({ action: 'get_contract_for_sign', email, code });
         if (data.status !== 'success') {
           status.classList.add('error');
-          status.textContent = data.message || 'Agreement not found or invalid access code.';
+          status.textContent = data.message || 'Agreement not found or already executed.';
           btn.disabled = false;
           return;
         }
 
-        if (data.contractStatus === 'Signed & Executed') {
-          status.textContent = 'This agreement has already been signed and executed. Check your email for your PDF copy.';
-          btn.disabled = false;
+        if (String(data.contractStatus || '').toLowerCase().includes('signed')) {
+          status.textContent = 'This agreement has already been signed and executed.';
+          document.getElementById('stage3-handoff').style.display = 'block';
           return;
         }
 
-        loadedSigner = {
-          fullName: data.fullName || '',
-          email: data.email || email,
-          state: data.state || ''
-        };
-        loadedPresets = Array.isArray(data.presets) ? data.presets : [];
+        loadedContractMeta = data;
+        const preset = (data.presets && data.presets[0]) || {};
+        const clientProgram = data.clientName || preset.clientName || 'Client Support Program';
+        const netRate = data.netPayRate || preset.netPayRate || 'Per Client Schedule A';
+        const sowEnd = data.sowEndDate || preset.sowEndDate || 'Per Client SOW';
 
-        const selectWrap = document.getElementById('preset-picker-wrap');
-        const selectEl = document.getElementById('client-program-select');
-        if (loadedPresets.length > 1) {
-          selectEl.innerHTML = loadedPresets
-            .map((p, i) => `<option value="${i}">${escapeHtml(p.clientName)}</option>`)
-            .join('');
-          selectWrap.style.display = 'block';
-        } else {
-          selectWrap.style.display = 'none';
-        }
-
-        document.getElementById('typed-sig').value = loadedSigner.fullName;
-        renderContractPreview();
-
+        document.getElementById('typed-sig').value = data.fullName || '';
+        document.getElementById('contract-preview').innerHTML = `
+          <h3>INDEPENDENT CONTRACTOR AGREEMENT &amp; SCHEDULE A</h3>
+          <p style="margin:0 0 10px;">
+            Between <strong>Universal Hands, LLC</strong> (a Georgia LLC) and <strong>${data.fullName}</strong> (${data.state || 'US'}).
+          </p>
+          <p style="margin:0 0 12px; color:#cbd5e1;">
+            Contractor acknowledges independent 1099-NEC contractor status, flow-down of platform Master Services Agreement and Client SOW obligations, strict PII/PCI/HIPAA confidentiality and clean-desk standards, hardwired PC/network compliance, and bi-weekly settlement disbursement following client invoice settlement.
+          </p>
+          <table class="sow-table">
+            <tr><td>Client Program:</td><td><strong>${clientProgram}</strong></td></tr>
+            <tr><td>SOW End Date:</td><td>${sowEnd}</td></tr>
+            <tr><td>Net Contractor Rate:</td><td><strong style="color:#6ee7b7;">${netRate}</strong></td></tr>
+            <tr><td>Minimum Interval Commitment:</td><td>${preset.minHours || '15 hours (30 intervals) minimum per week'}</td></tr>
+            <tr><td>Equipment &amp; QA Standards:</td><td>${preset.clientRequirements || 'Windows 10/11 PC, hardwired Ethernet, wired USB headset, 90% QA'}</td></tr>
+            <tr><td>Settlement Terms:</td><td>${preset.specialTerms || 'Bi-weekly direct deposit upon W-9 and ACH verification.'}</td></tr>
+          </table>
+        `;
         document.getElementById('lookup-step').style.display = 'none';
         document.getElementById('sign-step').style.display = 'block';
         status.textContent = '';
@@ -538,7 +519,7 @@
 
     async function submitSignature() {
       const email = document.getElementById('signer-email').value.trim();
-      const code = document.getElementById('signer-token').value.trim().toUpperCase();
+      const code = document.getElementById('signer-code').value.trim().toUpperCase();
       const typedSignature = document.getElementById('typed-sig').value.trim();
       const consent = document.getElementById('esign-consent').checked;
       const status = document.getElementById('status-msg');
@@ -556,27 +537,28 @@
         return;
       }
 
-      const selectEl = document.getElementById('client-program-select');
-      const selectedPreset = loadedPresets[Number(selectEl.value || 0)] || {};
-      const clientProgram = selectedPreset.clientName || 'Standard Inbound Customer Support';
-
       btn.disabled = true;
       status.textContent = 'Executing agreement and generating certified PDF...';
 
       try {
         const data = await callAppsScript({
           action: 'submit_signature',
-          email: email,
-          code: code,
-          typedSignature: typedSignature,
-          clientProgram: clientProgram,
+          email,
+          code,
+          typedSignature,
           signatureImage: hasDrawn ? canvas.toDataURL('image/png') : '',
+          clientProgram: loadedContractMeta.clientName || '',
+          sowEndDate: loadedContractMeta.sowEndDate || '',
           userAgent: navigator.userAgent
         });
 
         if (data.status === 'success') {
           document.getElementById('sign-step').style.display = 'none';
-          status.textContent = `Agreement Executed (${data.auditId})! A signed PDF copy has been emailed to you and Universal Hands, LLC.`;
+          status.textContent = `Agreement Executed (${data.auditId})! Complete your W-9 and ACH setup below to unlock payouts.`;
+          if (data.taxPortalUrl) {
+            document.getElementById('tax-portal-link').href = data.taxPortalUrl;
+          }
+          document.getElementById('stage3-handoff').style.display = 'block';
         } else {
           status.classList.add('error');
           status.textContent = data.message || 'Unable to execute signature.';
