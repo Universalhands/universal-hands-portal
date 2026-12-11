@@ -287,14 +287,17 @@
     }
 
     .ai-messages {
-      max-height: 220px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-right: 4px;
-    }
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .ai-input-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+  }
 
     .ai-msg {
       padding: 10px 14px;
@@ -574,14 +577,7 @@
               <span class="ai-badge">Universal Hands</span>
             </div>
             <div class="ai-messages" id="ai-messages">
-              <div class="ai-msg bot">
-                Welcome to <strong>Universal Hands, LLC</strong>! Ask me anything about Working Solutions vs. Arise, PC/headset requirements, or remote contractor options.
-              </div>
-            </div>
-            <div class="ai-quick-chips">
-              <button type="button" class="ai-chip" onclick="askQuickQuestion('How does Working Solutions compare to Arise?')">Working Solutions vs. Arise</button>
-              <button type="button" class="ai-chip" onclick="askQuickQuestion('What equipment and internet do I need?')">PC &amp; headset requirements</button>
-              <button type="button" class="ai-chip" onclick="askQuickQuestion('How do I partner with Universal Hands, LLC?')">Partner with Universal Hands</button>
+            <div class="ai-msg bot welcome-msg">Welcome to <strong>Universal Hands, LLC</strong>—an official Arise Virtual Solutions Service Partner since 2014 (also featuring direct referral access to Working Solutions). Ask me anything about partnering with us on Arise, PC/headset requirements, eligible states, or how to register.</div>
             </div>
             <form class="ai-input-row" id="ai-chat-form">
               <input type="text" id="ai-question" placeholder="Ask a question about remote opportunities..." required autocomplete="off" />
