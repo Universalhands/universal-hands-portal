@@ -1,1 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arise® Virtual Solutions Partner | Universal Hands, LLC</title>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <style>
+    :root {
+      --bg-void: #000000;
+      --card-bg: rgba(16, 14, 38, 0.8);
+      --card-border: rgba(139, 92, 246, 0.36);
+      --accent: #8b5cf6;
+      --accent-soft: #c4b5fd;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+      background-color: #000000;
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.65;
+    }
+
+    .space-backdrop {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(88, 92, 230, 0.13) 0%, rgba(28, 22, 68, 0.05) 38%, #000000 75%),
+        #000000;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #space-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+      pointer-events: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(8, 10, 24, 0.82);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.25);
+    }
+
+    .nav-wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      background: rgba(139, 92, 246, 0.1);
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+      background: rgba(139, 92, 246, 0.26);
+      border-color: rgba(196, 181, 253, 0.45);
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 46px 20px 72px;
+      text-align: center;
+    }
+
+    .hero-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+
+    .kicker {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(196, 181, 253, 0.35);
+      color: var(--accent-soft);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.15;
+      margin: 0 0 14px;
+      color: #ffffff;
+    }
+
+    .lead {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .page-nav-bar {
+      display: flex;
+      justify-content: center;
+      margin: 0 0 18px;
+    }
+
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #ede9fe;
+      text-decoration: none;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(196, 181, 253, 0.38);
+      transition: all 0.2s ease;
+    }
+
+    .back-pill:hover {
+      background: rgba(139, 92, 246, 0.3);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 32px 28px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7);
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .partner-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+    }
+
+    .glass-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      margin: 8px 0 10px;
+      font-size: 1.55rem;
+      color: #ffffff;
+    }
+
+    .glass-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 660px;
+      margin: 0 auto 18px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 0 auto 22px;
+      padding: 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      max-width: 620px;
+    }
+
+    .feature-list li {
+      margin-bottom: 8px;
+    }
+
+    .feature-list li::before {
+      content: "• ";
+      color: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    /* Embedded AI Concierge Box Inside Main Card (Expandable — No Inner Scrollbar) */
+    .ai-concierge-box {
+      background: rgba(9, 8, 24, 0.86);
+      border: 1px solid rgba(139, 92, 246, 0.34);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 0 auto 24px;
+      max-width: 680px;
+      text-align: left;
+    }
+
+    .ai-concierge-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.22);
+    }
+
+    .ai-concierge-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ede9fe;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ai-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+
+    .ai-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 14px;
+      padding-right: 4px;
+    }
+
+    .ai-msg {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      max-width: 88%;
+    }
+
+    .ai-msg.bot {
+      align-self: flex-start;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(196, 181, 253, 0.28);
+      color: #f1f5f9;
+    }
+
+    .ai-msg.user {
+      align-self: flex-end;
+      background: #7c3aed;
+      color: #ffffff;
+    }
+
+    .ai-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .ai-chip {
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(196, 181, 253, 0.3);
+      color: #ddd6fe;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .ai-chip:hover {
+      background: rgba(139, 92, 246, 0.28);
+      color: #ffffff;
+    }
+
+    .ai-input-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .ai-input-row input {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(139, 92, 246, 0.42);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .card-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 20px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.32);
+    }
+
+    .btn-primary:hover {
+      background: #7c3aed;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(139, 92, 246, 0.16);
+      color: #ede9fe;
+      border: 1px solid rgba(196, 181, 253, 0.35);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(139, 92, 246, 0.3);
+      color: #ffffff;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #0f0d26;
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      border-radius: 20px;
+      max-width: 460px;
+      width: 100%;
+      padding: 28px;
+      text-align: left;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.88);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.22rem;
+      color: #ffffff;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 1.45rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(139, 92, 246, 0.38);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .turnstile-wrap {
+      margin: 10px 0 12px;
+      min-height: 0;
+    }
+
+    .form-status {
+      font-size: 0.86rem;
+      margin-top: 10px;
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    .form-status.error {
+      color: #fca5a5;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      padding-top: 18px;
+      border-top: 1px solid rgba(139, 92, 246, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="space-backdrop"></div>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" title="Return to Main Hub">
+        <span class="brand-dot"></span>
+        <span>UNIVERSAL HANDS, LLC</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="about.html">About Us</a>
+        <a href="diagnostic.html">Covenant Finance</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-header">
+      <span class="kicker">Remote Operations &amp; Support Network</span>
+      <h1>Virtual Call Center Opportunities</h1>
+      <p class="lead">
+        Partner with Universal Hands, LLC as an independent 1099 contractor to deliver inbound customer support, technical troubleshooting, and sales assistance from your home office.
+      </p>
+    </div>
+
+    <div class="page-nav-bar">
+      <a class="back-pill" href="call-center.html">
+        Working Solutions &rarr;
+      </a>
+    </div>
+
+    <!-- Main Arise Partner Card -->
+    <article class="glass-card" aria-label="Arise Virtual Solutions">
+      <span class="partner-tag">Partner Network</span>
+      <h2>Arise® Virtual Solutions</h2>
+      <p>
+        Select recognized national brand programs, build self-scheduled work blocks around your life, and receive guided onboarding through Universal Hands, LLC.
+      </p>
+      <ul class="feature-list">
+        <li>Choose your own client programs and flexible servicing intervals</li>
+        <li>Operate as an independent 1099-NEC contractor with bi-weekly ACH settlements</li>
+        <li>Dedicated onboarding guidance, certification tracking, and contractor support</li>
+      </ul>
+
+      <!-- AI Recruiting & Onboarding Concierge -->
+      <div class="ai-concierge-box">
+        <div class="ai-concierge-header">
+          <span class="ai-concierge-title">
+            <span class="ai-live-dot"></span>
+            Universal Hands AI Concierge
+          </span>
+          <span style="font-size:0.75rem; color:var(--text-dim);">24/7 Candidate Assistant</span>
+        </div>
+
+        <div class="ai-messages" id="ai-messages">
+          <div class="ai-msg bot welcome-msg">Welcome to <strong>Universal Hands, LLC</strong>—an official Arise Virtual Solutions Service Partner since 2014 (also featuring direct referral access to Working Solutions). Ask me anything about partnering with us on Arise, PC/headset requirements, eligible states, or how to register.</div>
+        </div>
+
+        <div class="ai-chips">
+          <button type="button" class="ai-chip" onclick="askAiChip('How do I get started with Universal Hands on Arise?')">How to get started</button>
+          <button type="button" class="ai-chip" onclick="askAiChip('What computer and headset equipment do I need?')">Equipment &amp; PC specs</button>
+          <button type="button" class="ai-chip" onclick="askAiChip('Which U.S. states are eligible?')">Eligible states</button>
+          <button type="button" class="ai-chip" onclick="askAiChip('Can I partner with Working Solutions through you?')">Arise vs. Working Solutions</button>
+        </div>
+
+        <form class="ai-input-row" id="ai-form">
+          <input type="text" id="ai-input" placeholder="Ask about equipment, states, or onboarding..." required />
+          <button type="submit" class="btn btn-primary" id="ai-send-btn">Ask</button>
+        </form>
+      </div>
+
+      <div class="card-bottom">
+        <div class="btn-row">
+          <a class="btn btn-secondary" href="https://portal.arise.com" target="_blank" rel="noopener noreferrer">
+            Arise Portal &#8599;
+          </a>
+          <button type="button" class="btn btn-primary" onclick="openOpsModal('register')">
+            Register with Us &#8599;
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="openOpsModal('confirm')">
+            Confirm Certification
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="openContactModal()">
+            Contact Us
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <footer class="site-footer">
+      <div>Universal Hands, LLC &bull; Virtual Call Center &amp; Operations &bull; Est. 2014</div>
+    </footer>
+  </main>
+
+  <!-- Operations Modal (Register Lead / Confirm Certification) -->
+  <div class="modal-backdrop" id="ops-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="ops-modal-title">Register with Universal Hands, LLC</h3>
+        <button type="button" class="close-modal" onclick="closeOpsModal()">&times;</button>
+      </div>
+      <p id="ops-modal-desc" style="font-size:0.88rem; color:var(--text-muted); margin-top:0;"></p>
+      <form id="ops-form">
+        <input type="hidden" id="ops-action" name="action" />
+        <div class="form-group" id="group-name">
+          <label for="fullName">Full Legal Name</label>
+          <input type="text" id="fullName" name="fullName" />
+        </div>
+        <div class="form-group">
+          <label for="email">Primary Email Address</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="form-group" id="group-phone">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" />
+        </div>
+        <div class="form-group" id="group-state">
+          <label for="state">State of Residence</label>
+          <input type="text" id="state" name="state" placeholder="e.g., GA, TX, FL" maxlength="2" />
+        </div>
+        <div class="form-group" id="group-cert-code" style="display:none;">
+          <label for="certCode">Certification Verification Code (UH-XXXX)</label>
+          <input type="text" id="certCode" name="certCode" placeholder="UH-XXXX" style="text-transform:uppercase;" />
+        </div>
+        <div class="turnstile-wrap" id="ops-turnstile-wrap"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="ops-submit-btn">Continue</button>
+        <div class="form-status" id="ops-status"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contact Us Modal -->
+  <div class="modal-backdrop" id="contact-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Contact Universal Hands, LLC</h3>
+        <button type="button" class="close-modal" onclick="closeContactModal()">&times;</button>
+      </div>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0;">
+        Have a question before registering or need a callback? Send a direct message to our operations team.
+      </p>
+      <form id="contact-form">
+        <div class="form-group">
+          <label for="contactName">Your Name</label>
+          <input type="text" id="contactName" name="fullName" required />
+        </div>
+        <div class="form-group">
+          <label for="contactEmail">Email Address</label>
+          <input type="email" id="contactEmail" name="email" required />
+        </div>
+        <div class="form-group">
+          <label for="contactPhone">Phone Number (Optional — for callback)</label>
+          <input type="tel" id="contactPhone" name="phone" />
+        </div>
+        <div class="form-group">
+          <label for="contactTopic">Topic</label>
+          <input type="text" id="contactTopic" name="topic" placeholder="e.g., Onboarding, Equipment, Callback Request" />
+        </div>
+        <div class="form-group">
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" name="message" rows="3" required></textarea>
+        </div>
+        <div class="turnstile-wrap" id="contact-turnstile-wrap"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="contact-submit-btn">Send Message</button>
+        <div class="form-status" id="contact-status"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyl0urgecsQJdoIq0J7qrAokgH4NAzjDZbNFBoVK5ZFtuWTploMDgVnvnb9awksFf_Q/exec';
+    const TURNSTILE_SITE_KEY = ''; // Optional: Paste Cloudflare Turnstile Site Key here
+    const ARISE_REGISTER_URL = 'https://oauth.arise.com/account/Register?returnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Darise_r2c4%26redirect_uri%3Dhttps%253A%252F%252Fregister.arise.com%252Fsignin-oidc%26response_type%3Dcode%26scope%3Dopenid%2520read%2520write%26state%3D56882b7c28ef4fb29ded68523df70b6d%26code_challenge%3D3zzqhXoCm-SCWIXQGFMxlbQNMhdofVEDdhrTHYD5mWc%26code_challenge_method%3DS256%26acr_values%3Dregister%25253afalse%25253butm_code%25253aarisewkfmh_lk_2015-3-3_generalcta%25253bcountry%25253aus%25253breferral%25253aundefined%26response_mode%3Dquery';
+
+    let opsOpenedAt = Date.now();
+    let contactOpenedAt = Date.now();
+    const aiHistory = [];
+
+    function renderTurnstileWidget(containerId) {
+      if (!TURNSTILE_SITE_KEY || !window.turnstile) return;
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = '';
+      window.turnstile.render(el, { sitekey: TURNSTILE_SITE_KEY, theme: 'dark' });
+    }
+
+    function openContactModal() {
+      contactOpenedAt = Date.now();
+      const statusEl = document.getElementById('contact-status');
+      statusEl.textContent = '';
+      statusEl.className = 'form-status';
+      document.getElementById('contact-modal').classList.add('active');
+      renderTurnstileWidget('contact-turnstile-wrap');
+    }
+
+    function closeContactModal() {
+      document.getElementById('contact-modal').classList.remove('active');
+    }
+
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('contact-status');
+      const btn = document.getElementById('contact-submit-btn');
+      const fillDurationMs = Date.now() - contactOpenedAt;
+
+      if (fillDurationMs < 3000) {
+        statusEl.className = 'form-status error';
+        statusEl.textContent = 'Please wait a moment and try submitting again.';
+        return;
+      }
+
+      const payload = Object.fromEntries(new FormData(e.target).entries());
+      payload.action = 'general_inquiry';
+      payload.fillDurationMs = fillDurationMs;
+
+      if (TURNSTILE_SITE_KEY && !payload['cf-turnstile-response']) {
+        statusEl.className = 'form-status error';
+        statusEl.textContent = 'Please complete the security verification check.';
+        return;
+      }
+
+      btn.disabled = true;
+      statusEl.className = 'form-status';
+      statusEl.textContent = 'Sending message...';
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          statusEl.textContent = 'Message sent! Our team will reply to your email shortly.';
+          e.target.reset();
+          setTimeout(closeContactModal, 1800);
+        } else {
+          statusEl.classList.add('error');
+          statusEl.textContent = data.message || 'Unable to send message right now.';
+        }
+      } catch (err) {
+        statusEl.classList.add('error');
+        statusEl.textContent = 'Connection error. Please email uni.hands.llc@gmail.com directly.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function openOpsModal(mode) {
+      opsOpenedAt = Date.now();
+      const modal = document.getElementById('ops-modal');
+      const title = document.getElementById('ops-modal-title');
+      const desc = document.getElementById('ops-modal-desc');
+      const actionInput = document.getElementById('ops-action');
+      const submitBtn = document.getElementById('ops-submit-btn');
+      const statusEl = document.getElementById('ops-status');
+
+      statusEl.textContent = '';
+      statusEl.className = 'form-status';
+
+      const isRegister = mode === 'register';
+      document.getElementById('group-name').style.display = isRegister ? 'block' : 'none';
+      document.getElementById('group-phone').style.display = isRegister ? 'block' : 'none';
+      document.getElementById('group-state').style.display = isRegister ? 'block' : 'none';
+      document.getElementById('group-cert-code').style.display = isRegister ? 'none' : 'block';
+
+      document.getElementById('fullName').required = isRegister;
+      document.getElementById('certCode').required = !isRegister;
+
+      if (isRegister) {
+        actionInput.value = 'register_lead';
+        title.textContent = 'Register with Universal Hands, LLC';
+        desc.textContent = 'Enter your details below to log your registration with Universal Hands, LLC and proceed to the Arise portal.';
+        submitBtn.textContent = 'Save & Proceed to Arise Portal ↗';
+        renderTurnstileWidget('ops-turnstile-wrap');
+      } else {
+        actionInput.value = 'confirm_74716';
+        title.textContent = 'Confirm Client Certification';
+        desc.textContent = 'Completed client certification? Enter your registered email and single-use UH-XXXX verification code to request your Statement of Work (SOW).';
+        submitBtn.textContent = 'Verify Certification';
+        document.getElementById('ops-turnstile-wrap').innerHTML = '';
+      }
+
+      modal.classList.add('active');
+    }
+
+    function closeOpsModal() {
+      document.getElementById('ops-modal').classList.remove('active');
+    }
+
+    document.getElementById('ops-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('ops-status');
+      const submitBtn = document.getElementById('ops-submit-btn');
+      const action = document.getElementById('ops-action').value;
+      const fillDurationMs = Date.now() - opsOpenedAt;
+
+      if (action === 'register_lead' && fillDurationMs < 3000) {
+        statusEl.className = 'form-status error';
+        statusEl.textContent = 'Please wait a moment and try submitting again.';
+        return;
+      }
+
+      const rawForm = Object.fromEntries(new FormData(e.target).entries());
+      const payload = {
+        action,
+        fullName: document.getElementById('fullName').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        state: document.getElementById('state').value.trim().toUpperCase(),
+        certCode: document.getElementById('certCode').value.trim().toUpperCase(),
+        fillDurationMs: fillDurationMs,
+        'cf-turnstile-response': rawForm['cf-turnstile-response'] || ''
+      };
+
+      if (action === 'register_lead' && TURNSTILE_SITE_KEY && !payload['cf-turnstile-response']) {
+        statusEl.className = 'form-status error';
+        statusEl.textContent = 'Please complete the security verification check.';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      statusEl.className = 'form-status';
+      statusEl.textContent = 'Processing...';
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (data.status !== 'success') {
+          statusEl.classList.add('error');
+          statusEl.textContent = data.message || 'Unable to verify submission.';
+          return;
+        }
+
+        if (action === 'register_lead') {
+          statusEl.textContent = 'Registered! Check your email for your onboarding details. Opening Arise...';
+          e.target.reset();
+          setTimeout(() => {
+            window.open(ARISE_REGISTER_URL, '_blank', 'noopener,noreferrer');
+            closeOpsModal();
+          }, 1100);
+        } else {
+          statusEl.textContent = data.message || 'Certification verified! Our team will send your SOW agreement shortly.';
+          e.target.reset();
+          setTimeout(closeOpsModal, 2200);
+        }
+      } catch (err) {
+        statusEl.classList.add('error');
+        statusEl.textContent = 'Error connecting to portal backend. Please try again.';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    /* AI Concierge */
+    function appendAiMsg(role, text) {
+      const box = document.getElementById('ai-messages');
+      const div = document.createElement('div');
+      div.className = 'ai-msg ' + role;
+      div.textContent = text;
+      box.appendChild(div);
+    }
+
+    function askAiChip(question) {
+      document.getElementById('ai-input').value = question;
+      document.getElementById('ai-form').dispatchEvent(new Event('submit'));
+    }
+
+    document.getElementById('ai-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('ai-input');
+      const sendBtn = document.getElementById('ai-send-btn');
+      const question = input.value.trim();
+      if (!question) return;
+
+      appendAiMsg('user', question);
+      input.value = '';
+      sendBtn.disabled = true;
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'ai_concierge',
+            question: question,
+            history: aiHistory
+          })
+        });
+        const data = await res.json();
+        const reply = data.answer || data.reply || data.message || 'Please email uni.hands.llc@gmail.com or click Contact Us below.';
+        appendAiMsg('bot', reply);
+        aiHistory.push({ role: 'user', text: question });
+        aiHistory.push({ role: 'model', text: reply });
+      } catch (err) {
+        appendAiMsg('bot', 'Connection error—please try again or click "Contact Us" below.');
+      } finally {
+        sendBtn.disabled = false;
+      }
+    });
+
+    /* Ambient Cosmic Starfield */
+    (function () {
+      const canvas = document.getElementById('space-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      const stars = Array.from({ length: 220 }, () => ({
+        x: (Math.random() - 0.5) * 2.4,
+        y: (Math.random() - 0.5) * 2.4,
+        z: Math.random() * 1.0 + 0.05,
+        size: Math.random() * 1.6 + 0.4,
+        tint: Math.random() > 0.75 ? '#a5b4fc' : Math.random() > 0.85 ? '#f9a8d4' : '#ffffff'
+      }));
+
+      let last = performance.now();
+      function draw(now) {
+        const dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        ctx.clearRect(0, 0, width, height);
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+        const focal = Math.min(width, height) * 0.75;
+
+        for (const s of stars) {
+          s.z -= dt * 0.024;
+          if (s.z <= 0.03) {
+            s.x = (Math.random() - 0.5) * 2.4;
+            s.y = (Math.random() - 0.5) * 2.4;
+            s.z = 1.0;
+          }
+          const sx = cx + (s.x / s.z) * focal;
+          const sy = cy + (s.y / s.z) * focal;
+          if (sx < -40 || sx > width + 40 || sy < -40 || sy > height + 40) continue;
+          const depthFactor = 1 - s.z;
+          ctx.globalAlpha = Math.min(0.95, depthFactor * 1.15);
+          ctx.fillStyle = s.tint;
+          ctx.beginPath();
+          ctx.arc(sx, sy, Math.max(0.4, s.size * (0.35 + depthFactor * 1.35)) * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>
