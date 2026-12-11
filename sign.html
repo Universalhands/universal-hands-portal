@@ -451,7 +451,6 @@
       if (qCode) document.getElementById('signer-code').value = qCode.toUpperCase();
       if (qEmail && qCode) loadContract();
     });
-
     async function loadContract() {
       const email = document.getElementById('signer-email').value.trim();
       const code = document.getElementById('signer-code').value.trim().toUpperCase();
