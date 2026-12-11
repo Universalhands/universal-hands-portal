@@ -1,1 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Universal Hands, LLC</title>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=News+Cycle:wght@400;700&family=Pathway+Gothic+One&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --card-bg: rgba(16, 14, 38, 0.68);
+      --card-border: rgba(139, 92, 246, 0.38);
+      --accent: #8b5cf6;
+      --accent-cyan: #38bdf8;
+      --accent-soft: #c4b5fd;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+    }
 
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      background-color: #000000;
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+    }
+
+    .space-backdrop {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(88, 92, 230, 0.13) 0%, rgba(28, 22, 68, 0.05) 38%, #000000 75%),
+        #000000;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #space-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Navigation Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(8, 10, 24, 0.76);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.25);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 12px var(--accent-cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      background: rgba(139, 92, 246, 0.14);
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(139, 92, 246, 0.34);
+      border-color: rgba(196, 181, 253, 0.65);
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 3000px;
+      margin: 0 auto;
+      padding: 5px 10px 5px;
+    }
+
+    .hero-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .kicker {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(196, 181, 253, 0.35);
+      color: var(--accent-soft);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.16;
+      margin: 0 0 14px;
+    }
+
+    .hero-lead {
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 1.25rem;
+    }
+
+    /* Wide, Bold 3D Star Wars Crawl Stage */
+    .crawl-stage {
+      position: relative;
+      width: 100%;
+      max-width: 2000px;
+      height: 680px;
+      margin: 12px auto 24px;
+      overflow: hidden;
+      perspective: 950px;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.85) 22%,
+        rgba(0, 0, 0, 1) 42%,
+        rgba(0, 0, 0, 1) 92%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.85) 22%,
+        rgba(0, 0, 0, 1) 42%,
+        rgba(0, 0, 0, 1) 92%,
+        rgba(0, 0, 0, 0) 100%
+      );
+    }
+
+    .crawl-content {
+      position: absolute;
+      top: 100%;
+      left: 2%;
+      right: 2%;
+      width: 96%;
+      max-width: 3000px;
+      margin: 0 auto;
+      transform-origin: 50% 100%;
+      animation: starWarsCrawl 125s linear infinite;
+    }
+
+    @keyframes starWarsCrawl {
+      0% {
+        top: 100%;
+        transform: rotateX(20deg) translateY(0) translateZ(0);
+      }
+      100% {
+        top: 100%;
+        transform: rotateX(24deg) translateY(-165%) translateZ(-260px);
+      }
+    }
+
+    /* Episode I Kicker — Luminous Violet & Cyan Brand Glow */
+    .crawl-episode {
+      font-family: 'News Cycle', 'Space Grotesk', sans-serif !important;
+      font-size: clamp(2.4rem, 4.2vw, 3.4rem) !important;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-align: center;
+      color: #38bdf8 !important;
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.65), 0 0 32px rgba(139, 92, 246, 0.45);
+      margin: 0 0 0.6rem 0;
+    }
+
+    /* Main Title — Full Brand Violet & Cyan Gradient */
+    .crawl-main-title {
+      font-family: 'Pathway Gothic One', 'Space Grotesk', sans-serif !important;
+      font-size: clamp(4.2rem, 8.5vw, 6.8rem) !important;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+      background: linear-gradient(180deg, #e0f2fe 0%, #c4b5fd 48%, #8b5cf6 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 24px rgba(139, 92, 246, 0.55));
+      line-height: 1.05;
+      margin: 0 0 2.6rem 0;
+    }
+
+    /* Era Headers — Electric Cyan with Luminous Violet Divider */
+    .crawl-era {
+      font-family: 'News Cycle', 'Inter', sans-serif !important;
+      font-size: clamp(1.8rem, 3vw, 2.4rem) !important;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #38bdf8 !important;
+      text-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+      border-top: 1px solid rgba(139, 92, 246, 0.45);
+      padding-top: 1rem;
+      margin: 0 0 0.9rem 0;
+    }
+
+    .crawl-chapter {
+      margin: 0 0 2.8rem 0;
+    }
+
+    /* ALL Crawl Paragraph Letters — Uniform Luminous Violet Brand Palette */
+    .crawl-chapter p {
+      font-family: 'News Cycle', 'Inter', sans-serif !important;
+      font-size: clamp(2.4rem, 4.5vw, 3.75rem) !important;
+      font-weight: 700;
+      line-height: 1.65;
+      color: #c4b5fd !important;
+      text-shadow: 0 0 16px rgba(139, 92, 246, 0.35), 0 2px 14px rgba(31, 29, 54, 0.95);
+      text-align: justify;
+      margin: 0;
+    }
+
+    /* Highlighted Milestones — Brighter Cyan-Violet Pop */
+    .crawl-chapter p strong {
+      color: #e0f2fe !important;
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.6), 0 0 24px rgba(139, 92, 246, 0.5);
+    }
+
+    /* Background Music Toggle Button */
+    .music-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      background: rgba(16, 14, 38, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(139, 92, 246, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .music-toggle:hover {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    }
+
+    @media (max-width: 640px) {
+      .crawl-stage {
+        height: 540px;
+        perspective: 1000px;
+      }
+      .crawl-chapter p {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="space-backdrop"></div>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-dot"></span>
+        <span>UNIVERSAL HANDS, LLC</span>
+      </a>
+      <nav class="nav-links">
+        <a href="about.html" class="active">About</a>
+        <a href="diagnostic.html">Covenant Finance</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-header">
+      <span class="kicker">Our Story &bull; Est. 2014</span>
+      <h1>Built from the Past<br />Evolved for the Future</h1>
+      <p class="hero-lead">
+        What began as providing cleaning services in Southeast Georgia has grown into a practical support partner offering virtual call center operations and financial services
+      </p>
+    </section>
+
+    <section class="crawl-stage" aria-label="Universal Hands History">
+      <div class="crawl-content">
+        <h1 id="music-trigger" class="crawl-episode">Episode I &bull; 2004 &ndash; Present</h1>
+        <h2 class="crawl-main-title">The Universal Hands Journey</h2>
+
+        <div class="crawl-chapter">
+          <h2 class="crawl-era">2004 &ndash; 2012 &bull; Hands-On Service Roots</h2>
+          <p>
+            Every enduring enterprise begins with a commitment to reliability. Founded in 2004 in Southeast Georgia with a mop, a broom, and a long-term vision, Universal Hands started as a dependable cleaning service dedicated to taking the stress out of maintaining homes and offices for hard-working clients. Beneath that hands-on service, however, was an ambitious blueprint to adapt, scale, and expand into new industries.
+          </p>
+        </div>
+
+        <div class="crawl-chapter">
+          <h2 class="crawl-era">2013 &ndash; 2015 &bull; Virtual Workforce Expansion</h2>
+          <p>
+            The major turning point arrived in 2013 as remote work began gaining momentum. By 2015, Universal Hands had evolved its operations to enter the virtual call center space and establish its LLC, quickly turning remote support into a core pillar of the business. Through a B2B network connecting remote professionals with Fortune 500 brands to manage customer care, technical troubleshooting, and sales operations, Universal Hands opened doors for independent 1099 contractors nationwide&mdash;giving stay-at-home parents, military families, retirees, and students genuine schedule flexibility and remote income.
+          </p>
+        </div>
+
+        <div class="crawl-chapter">
+          <div class="crawl-era">Next Frontier &bull; Covenant Finance &amp; Advisory</div>
+          <p>
+            With its virtual operations division firmly established, Universal Hands set its sights on the next frontier: business financial clarity. Recognizing that growing companies&mdash;from service firms to product- and inventory-driven businesses&mdash;face complex operational and accounting bottlenecks, the company launched Covenant Finance &amp; Advisory, its dedicated bookkeeping, Chart of Accounts architecture, and cloud workflow consulting division.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Background Music Player -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/background-music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button id="music-btn" class="music-toggle" type="button" aria-label="Toggle Background Music">
+    <span id="music-icon">🔇</span>
+    <span id="music-label">Play Music</span>
+  </button>
+
+  <script>
+    /* Live Starfield & Galaxies Background */
+    (function () {
+      const canvas = document.getElementById('space-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      const stars = Array.from({ length: 240 }, () => ({
+        x: (Math.random() - 0.5) * 2.4,
+        y: (Math.random() - 0.5) * 2.4,
+        z: Math.random() * 1.0 + 0.05,
+        size: Math.random() * 1.6 + 0.4,
+        tint: Math.random() > 0.75 ? '#a5b4fc' : Math.random() > 0.85 ? '#f9a8d4' : '#ffffff'
+      }));
+
+      const galaxies = [
+        { bx: -0.78, by: -0.35, z: 0.35, rot: 0.45, scale: 1.0, coreColor: 'rgba(196, 181, 253, 0.55)', armColor: 'rgba(99, 102, 241, 0.22)' },
+        { bx: 0.82, by: -0.28, z: 0.72, rot: -0.62, scale: 0.85, coreColor: 'rgba(244, 114, 182, 0.48)', armColor: 'rgba(139, 92, 246, 0.2)' },
+        { bx: 0.72, by: 0.48, z: 0.52, rot: 0.28, scale: 0.95, coreColor: 'rgba(147, 197, 253, 0.5)', armColor: 'rgba(79, 70, 229, 0.2)' },
+        { bx: -0.74, by: 0.52, z: 0.62, rot: -0.35, scale: 0.9, coreColor: 'rgba(165, 180, 252, 0.48)', armColor: 'rgba(99, 102, 241, 0.2)' }
+      ];
+
+      const shootingStars = [];
+      let nextShootingStarTime = 1.4;
+      let time = 0;
+      let last = performance.now();
+
+      function draw(now) {
+        const dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        time += dt;
+
+        ctx.clearRect(0, 0, width, height);
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+        const focal = Math.min(width, height) * 0.75;
+
+        for (let i = 0; i < galaxies.length; i++) {
+          const g = galaxies[i];
+          g.z -= dt * 0.022;
+          if (g.z <= 0.08) g.z = 1.0;
+          const perspective = 1 / g.z;
+          const sx = cx + g.bx * focal * 0.55 * perspective;
+          const sy = cy + g.by * focal * 0.55 * perspective;
+          const r = 22 * g.scale * perspective;
+          const fade = Math.min(1, (1 - g.z) * 2.5) * Math.min(1, g.z * 4);
+
+          if (r > 2 && fade > 0.02) {
+            ctx.save();
+            ctx.translate(sx, sy);
+            ctx.rotate(g.rot + time * 0.04 * (i % 2 === 0 ? 1 : -1));
+            ctx.globalAlpha = fade * 0.75;
+            ctx.scale(1, 0.42);
+
+            const discGrad = ctx.createRadialGradient(0, 0, r * 0.05, 0, 0, r * 1.6);
+            discGrad.addColorStop(0, g.coreColor);
+            discGrad.addColorStop(0.45, g.armColor);
+            discGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = discGrad;
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 1.6, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = g.coreColor;
+            ctx.lineWidth = Math.max(0.8, r * 0.06);
+            for (let arm = 0; arm < 2; arm++) {
+              ctx.beginPath();
+              for (let a = 0; a < Math.PI * 2.2; a += 0.25) {
+                const armR = (a / (Math.PI * 2.2)) * r * 1.35;
+                const theta = a + arm * Math.PI;
+                const ax = Math.cos(theta) * armR;
+                const ay = Math.sin(theta) * armR;
+                if (a === 0) ctx.moveTo(ax, ay);
+                else ctx.lineTo(ax, ay);
+              }
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+        }
+
+        const warpSpeed = 0.12;
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const prevZ = s.z;
+          s.z -= dt * warpSpeed;
+          if (s.z <= 0.03) {
+            s.x = (Math.random() - 0.5) * 2.4;
+            s.y = (Math.random() - 0.5) * 2.4;
+            s.z = 1.0;
+            continue;
+          }
+
+          const sx = cx + (s.x / s.z) * focal;
+          const sy = cy + (s.y / s.z) * focal;
+
+          if (sx < -40 || sx > width + 40 || sy < -40 || sy > height + 40) {
+            s.x = (Math.random() - 0.5) * 2.4;
+            s.y = (Math.random() - 0.5) * 2.4;
+            s.z = 1.0;
+            continue;
+          }
+
+          const px = cx + (s.x / prevZ) * focal;
+          const py = cy + (s.y / prevZ) * focal;
+          const depthFactor = 1 - s.z;
+          const alpha = Math.min(0.95, depthFactor * 1.15);
+          const radius = Math.max(0.4, s.size * (0.35 + depthFactor * 1.35));
+
+          ctx.globalAlpha = alpha;
+          ctx.strokeStyle = s.tint;
+          ctx.fillStyle = s.tint;
+
+          if (depthFactor > 0.45 && dt > 0) {
+            ctx.lineWidth = radius * 0.9;
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(sx, sy);
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(sx, sy, radius * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        if (dt > 0 && time >= nextShootingStarTime) {
+          nextShootingStarTime = time + 2.8 + Math.random() * 4.2;
+          const fromLeft = Math.random() > 0.5;
+          const startX = fromLeft ? Math.random() * width * 0.35 : width * (0.65 + Math.random() * 0.35);
+          const startY = Math.random() * height * 0.45;
+          const angle = fromLeft ? (0.35 + Math.random() * 0.45) : (Math.PI - 0.35 - Math.random() * 0.45);
+          const speed = 620 + Math.random() * 420;
+          shootingStars.push({
+            x: startX,
+            y: startY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 0,
+            maxLife: 0.65 + Math.random() * 0.35,
+            length: 85 + Math.random() * 75
+          });
+        }
+
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          st.life += dt;
+          st.x += st.vx * dt;
+          st.y += st.vy * dt;
+          if (st.life >= st.maxLife) {
+            shootingStars.splice(i, 1);
+            continue;
+          }
+          const progress = st.life / st.maxLife;
+          const fade = Math.sin(progress * Math.PI);
+          const mag = Math.hypot(st.vx, st.vy);
+          const tailX = st.x - (st.vx / mag) * st.length;
+          const tailY = st.y - (st.vy / mag) * st.length;
+
+          const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${(0.95 * fade).toFixed(3)})`);
+          grad.addColorStop(0.35, `rgba(165, 180, 252, ${(0.55 * fade).toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(99, 102, 241, 0)');
+
+          ctx.save();
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(tailX, tailY);
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(255, 255, 255, ${fade.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      requestAnimationFrame(draw);
+    })();
+
+    /* Crawl-Synced Background Music Controller */
+    (function () {
+      const audio = document.getElementById('bg-music');
+      const btn = document.getElementById('music-btn');
+      const icon = document.getElementById('music-icon');
+      const label = document.getElementById('music-label');
+      const stage = document.querySelector('.crawl-stage');
+      const triggerEl = document.getElementById('music-trigger');
+
+      audio.volume = 0.35;
+      let audioUnlocked = false;
+      let userMuted = false;
+
+      function updateButton(isPlaying) {
+        icon.textContent = isPlaying ? '🔊' : '🔇';
+        label.textContent = isPlaying ? 'Music On' : 'Play Music';
+      }
+
+      // Silently unlock audio permission on first user interaction
+      function unlockAudio() {
+        if (!audioUnlocked) {
+          audio.play().then(() => {
+            audio.pause();
+            audio.currentTime = 0;
+            audioUnlocked = true;
+          }).catch(() => {});
+        }
+        document.removeEventListener('click', unlockAudio);
+        document.removeEventListener('touchstart', unlockAudio);
+      }
+      document.addEventListener('click', unlockAudio);
+      document.addEventListener('touchstart', unlockAudio);
+
+      // Manual Play / Mute button
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        audioUnlocked = true;
+        if (audio.paused) {
+          userMuted = false;
+          audio.play().then(() => updateButton(true)).catch(() => {});
+        } else {
+          userMuted = true;
+          audio.pause();
+          updateButton(false);
+        }
+      });
+
+      // Trigger music at the exact point #music-trigger enters the crawl stage
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !userMuted && audio.paused) {
+            audio.play().then(() => updateButton(true)).catch(() => {});
+          }
+        });
+      }, {
+        root: stage,
+        rootMargin: '0px 0px -20% 0px',
+        threshold: 0.1
+      });
+
+      if (triggerEl) {
+        observer.observe(triggerEl);
+      }
+    })();
+  </script>
+</body>
+</html>
