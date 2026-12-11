@@ -3,324 +3,254 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Universal Hands, LLC — Virtual Call Center (Arise)</title>
+  <title>Arise® Virtual Solutions Partner | Universal Hands, LLC</title>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <!-- Cloudflare Turnstile Bot Protection -->
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #05040d;
-      --bg-card: rgba(18, 16, 42, 0.78);
-      --border-card: rgba(139, 92, 246, 0.28);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent-primary: #8b5cf6;
-      --accent-secondary: #6366f1;
+      --bg-void: #000000;
+      --card-bg: rgba(16, 14, 38, 0.8);
+      --card-border: rgba(139, 92, 246, 0.36);
+      --accent: #8b5cf6;
       --accent-soft: #c4b5fd;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    body {
+    html, body {
       margin: 0;
-      min-height: 100vh;
-      font-family: 'Inter', sans-serif;
-      color: var(--text-main);
-      background: radial-gradient(circle at 50% 15%, #191342 0%, #09071a 48%, #030208 100%);
+      padding: 0;
+      min-height: 100%;
       overflow-x: hidden;
+      background-color: #000000;
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.65;
     }
 
-    #starfield {
+    .space-backdrop {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(88, 92, 230, 0.13) 0%, rgba(28, 22, 68, 0.05) 38%, #000000 75%),
+        #000000;
       z-index: 0;
       pointer-events: none;
     }
 
-    .top-nav {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      padding: 20px 16px 8px;
+    #space-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+      pointer-events: none;
     }
 
-    .nav-pill {
-      padding: 8px 18px;
-      border-radius: 999px;
-      background: rgba(15, 13, 38, 0.75);
-      border: 1px solid rgba(139, 92, 246, 0.35);
-      color: #e2e8f0;
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(8, 10, 24, 0.82);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.25);
+    }
+
+    .nav-wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
       text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      backdrop-filter: blur(10px);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      background: rgba(139, 92, 246, 0.1);
       transition: all 0.2s ease;
     }
 
-    .nav-pill:hover {
-      border-color: var(--accent-soft);
+    .nav-links a:hover {
       color: #ffffff;
-      box-shadow: 0 0 18px rgba(139, 92, 246, 0.35);
+      background: rgba(139, 92, 246, 0.26);
+      border-color: rgba(196, 181, 253, 0.45);
     }
 
     .container {
       position: relative;
-      z-index: 10;
-      max-width: 780px;
+      z-index: 2;
+      max-width: 860px;
       margin: 0 auto;
-      padding: 18px 20px 60px;
+      padding: 46px 20px 72px;
       text-align: center;
     }
 
     .hero-header {
-      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 32px;
     }
 
     .kicker {
       display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(196, 181, 253, 0.35);
       color: var(--accent-soft);
-      margin-bottom: 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
     }
 
     h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      margin: 0 0 12px;
-      line-height: 1.12;
-      background: linear-gradient(135deg, #ffffff 0%, #ddd6fe 55%, #a5b4fc 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .lead {
-      max-width: 600px;
-      margin: 0 auto;
-      color: var(--text-muted);
-      font-size: 1rem;
-      line-height: 1.6;
-    }
-
-    .page-nav-bar {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 22px;
-    }
-
-    .back-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 18px;
-      border-radius: 999px;
-      background: rgba(139, 92, 246, 0.14);
-      border: 1px solid rgba(196, 181, 253, 0.32);
-      color: var(--accent-soft);
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-
-    .back-pill:hover {
-      background: rgba(139, 92, 246, 0.28);
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.15;
+      margin: 0 0 14px;
       color: #ffffff;
     }
 
+    .lead {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .alt-pathway-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 0 0 22px;
+    }
+
+    .alt-pathway-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #ede9fe;
+      text-decoration: none;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(196, 181, 253, 0.38);
+      transition: all 0.2s ease;
+    }
+
+    .alt-pathway-pill:hover {
+      background: rgba(139, 92, 246, 0.3);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
     .glass-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-card);
-      border-radius: 24px;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
       padding: 32px 28px;
-      text-align: left;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7);
+      margin-bottom: 28px;
+      text-align: center;
     }
 
     .partner-tag {
-      display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--accent-soft);
-      background: rgba(139, 92, 246, 0.16);
-      border: 1px solid rgba(139, 92, 246, 0.32);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
     }
 
     .glass-card h2 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.65rem;
-      margin: 0 0 10px;
+      margin: 8px 0 10px;
+      font-size: 1.55rem;
       color: #ffffff;
     }
 
-    .glass-card > .card-top > p {
-      margin: 0 0 20px;
+    .glass-card p {
       color: var(--text-muted);
-      font-size: 0.96rem;
-      line-height: 1.6;
-    }
-
-    /* AI Concierge Widget */
-    .ai-concierge-box {
-      background: rgba(10, 8, 28, 0.85);
-      border: 1px solid rgba(139, 92, 246, 0.35);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 20px;
-    }
-
-    .ai-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--accent-soft);
-    }
-
-    .ai-status-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #34d399;
-      margin-right: 6px;
-      box-shadow: 0 0 8px #34d399;
-    }
-
-    .ai-messages {
-      max-height: 195px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-right: 4px;
-    }
-
-    .ai-msg {
-      padding: 10px 14px;
-      border-radius: 14px;
-      font-size: 0.88rem;
-      line-height: 1.5;
-      max-width: 88%;
-    }
-
-    .ai-msg.bot {
-      align-self: flex-start;
-      background: rgba(139, 92, 246, 0.16);
-      border: 1px solid rgba(139, 92, 246, 0.28);
-      color: #f1f5f9;
-    }
-
-    .ai-msg.user {
-      align-self: flex-end;
-      background: linear-gradient(135deg, #7c3aed, #4f46e5);
-      color: #ffffff;
-    }
-
-    .ai-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .ai-pill {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(196, 181, 253, 0.25);
-      color: #ddd6fe;
-      font-size: 0.76rem;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .ai-pill:hover {
-      background: rgba(139, 92, 246, 0.25);
-      color: #ffffff;
-    }
-
-    .ai-input-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .ai-input-row input {
-      flex: 1;
-      padding: 10px 13px;
-      border-radius: 12px;
-      border: 1px solid rgba(139, 92, 246, 0.35);
-      background: rgba(255, 255, 255, 0.06);
-      color: #ffffff;
-      font-size: 0.88rem;
-      font-family: inherit;
-    }
-
-    .ai-input-row button {
-      padding: 10px 16px;
-      border-radius: 12px;
-      border: none;
-      background: linear-gradient(135deg, #8b5cf6, #6366f1);
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 0.86rem;
-      cursor: pointer;
+      font-size: 0.95rem;
+      max-width: 660px;
+      margin: 0 auto 18px;
     }
 
     .feature-list {
       list-style: none;
+      margin: 0 auto 24px;
       padding: 0;
-      margin: 0 0 24px;
-      display: grid;
-      gap: 10px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      max-width: 620px;
     }
 
     .feature-list li {
-      position: relative;
-      padding-left: 24px;
-      font-size: 0.92rem;
-      color: #cbd5e1;
-      line-height: 1.5;
+      margin-bottom: 8px;
     }
 
     .feature-list li::before {
-      content: "✦";
-      position: absolute;
-      left: 0;
+      content: "• ";
       color: var(--accent-soft);
-      font-size: 0.82rem;
-    }
-
-    .card-bottom {
-      border-top: 1px solid rgba(139, 92, 246, 0.2);
-      padding-top: 20px;
+      font-weight: 700;
     }
 
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
       justify-content: center;
+      gap: 10px;
     }
 
     .btn {
@@ -328,48 +258,130 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
+      padding: 11px 20px;
+      border-radius: 11px;
       font-family: inherit;
-      transition: all 0.2s ease;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+      background: var(--accent);
       color: #ffffff;
-      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.32);
     }
 
     .btn-primary:hover {
+      background: #7c3aed;
       transform: translateY(-1px);
-      box-shadow: 0 12px 28px rgba(124, 58, 237, 0.5);
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(196, 181, 253, 0.32);
-      color: #f1f5f9;
+      background: rgba(139, 92, 246, 0.16);
+      color: #ede9fe;
+      border: 1px solid rgba(196, 181, 253, 0.35);
     }
 
     .btn-secondary:hover {
-      background: rgba(139, 92, 246, 0.2);
-      border-color: var(--accent-soft);
+      background: rgba(139, 92, 246, 0.3);
       color: #ffffff;
+    }
+
+    /* AI Recruiting & Onboarding Concierge */
+    .concierge-card {
+      text-align: left;
+    }
+
+    .concierge-head {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .chat-log {
+      background: rgba(8, 7, 22, 0.85);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      border-radius: 14px;
+      padding: 16px;
+      max-height: 280px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .msg {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      max-width: 88%;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(196, 181, 253, 0.28);
+      color: #f1f5f9;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: #7c3aed;
+      color: #ffffff;
+    }
+
+    .prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(196, 181, 253, 0.3);
+      color: #ddd6fe;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      background: rgba(139, 92, 246, 0.28);
+      color: #ffffff;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-form input {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
     }
 
     /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      z-index: 999;
+      z-index: 50;
       display: none;
       align-items: center;
       justify-content: center;
@@ -388,258 +400,202 @@
       width: 100%;
       padding: 28px;
       text-align: left;
-      color: #f8fafc;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
-      max-height: 92vh;
-      overflow-y: auto;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.88);
     }
 
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .modal-header h3 {
       margin: 0;
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.25rem;
+      font-size: 1.22rem;
+      color: #ffffff;
     }
 
     .close-modal {
       background: none;
       border: none;
-      color: #94a3b8;
-      font-size: 1.5rem;
+      color: var(--text-dim);
+      font-size: 1.45rem;
       cursor: pointer;
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .form-group label {
       display: block;
       font-size: 0.82rem;
       font-weight: 600;
-      color: #cbd5e1;
+      color: var(--text-muted);
       margin-bottom: 5px;
     }
 
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
+    .form-group input, .form-group select, .form-group textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
-      border: 1px solid rgba(139, 92, 246, 0.35);
+      border: 1px solid rgba(139, 92, 246, 0.38);
       background: rgba(255, 255, 255, 0.06);
       color: #ffffff;
       font-family: inherit;
       font-size: 0.92rem;
-    }
-
-    .form-group select option {
-      background: #0f0d26;
-      color: #ffffff;
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      margin-bottom: 14px;
-    }
-
-    .checkbox-row input {
-      width: auto;
-      margin-top: 3px;
+      outline: none;
     }
 
     .form-status {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       margin-top: 10px;
-      color: #c4b5fd;
-      line-height: 1.45;
+      color: #6ee7b7;
+      font-weight: 600;
     }
 
-    /* Off-screen Honeypot Trap (Invisible to real users, targeted by bots) */
-    .hp-trap {
-      position: absolute !important;
-      left: -9999px !important;
-      width: 1px !important;
-      height: 1px !important;
-      overflow: hidden !important;
-      opacity: 0 !important;
+    .form-status.error {
+      color: #fca5a5;
     }
 
-    .turnstile-slot {
-      margin: 10px 0 14px;
-      display: flex;
-      justify-content: center;
-    }
-
-    footer {
-      position: relative;
-      z-index: 10;
+    .site-footer {
       text-align: center;
-      padding: 24px 16px 36px;
-      color: var(--text-muted);
+      color: var(--text-dim);
       font-size: 0.82rem;
+      padding-top: 18px;
+      border-top: 1px solid rgba(139, 92, 246, 0.2);
     }
   </style>
 </head>
 <body>
-  <canvas id="starfield"></canvas>
+  <div class="space-backdrop"></div>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
 
-  <nav class="top-nav" aria-label="Primary Navigation">
-    <a class="nav-pill" href="index.html">Home</a>
-    <a class="nav-pill" href="about.html">About Us</a>
-    <a class="nav-pill" href="covenant.html">Covenant Finance</a>
-  </nav>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" title="Return to Main Hub">
+        <span class="brand-dot"></span>
+        <span>UNIVERSAL HANDS, LLC</span>
+      </a>
+      <nav class="nav-links">
+        <a href="about.html">About Us</a>
+        <a href="diagnostic.html">Covenant Finance</a>
+      </nav>
+    </div>
+  </header>
 
   <main class="container">
     <div class="hero-header">
-      <span class="kicker">Independent Business Owner &bull; Est. 2014</span>
-      <h1>Work From Home with Arise</h1>
+      <span class="kicker">Remote Operations &amp; Support Network</span>
+      <h1>Virtual Call Center Opportunities</h1>
       <p class="lead">
-        Partner with <strong>Universal Hands, LLC</strong> to access flexible, work-from-home customer support opportunities for major national brands.
+        Partner with Universal Hands, LLC as an independent 1099 contractor to deliver inbound customer support, technical troubleshooting, and sales assistance from your home office.
       </p>
     </div>
 
-    <div class="page-nav-bar">
-      <a class="back-pill" href="wsol.html">Working Solutions</a>
+    <div class="alt-pathway-wrap">
+      <a class="alt-pathway-pill" href="call-center.html">
+        Compare Pathways &bull; Working Solutions &rarr;
+      </a>
     </div>
 
-    <article class="glass-card">
-      <div class="card-top">
-        <span class="partner-tag">Partner Network</span>
-        <h2>Arise Virtual Solutions</h2>
-        <p>
-          Provide inbound customer support, technical troubleshooting, and sales assistance for major national brands directly from your home office.
+    <!-- Main Arise Partner Card -->
+    <section class="glass-card" aria-label="Arise Virtual Solutions">
+      <span class="partner-tag">Partner Network</span>
+      <h2>Arise® Virtual Solutions</h2>
+      <p>
+        Select recognized national brand programs, build self-scheduled work blocks around your life, and receive guided onboarding through Universal Hands, LLC.
+      </p>
+      <ul class="feature-list">
+        <li>Choose your own client programs and flexible servicing intervals</li>
+        <li>Operate as an independent 1099-NEC contractor with bi-weekly ACH settlements</li>
+        <li>Dedicated onboarding guidance, certification tracking, and contractor support</li>
+      </ul>
+
+      <div class="btn-row">
+        <a class="btn btn-secondary" href="https://portal.arise.com" target="_blank" rel="noopener noreferrer">
+          Arise Portal &#8599;
+        </a>
+        <button type="button" class="btn btn-primary" onclick="openOpsModal('register')">
+          Register with Us &#8599;
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="openOpsModal('confirm')">
+          Confirm Certification
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="openContactModal()">
+          Contact Us
+        </button>
+      </div>
+    </section>
+
+    <!-- AI Recruiting & Onboarding Concierge -->
+    <section class="glass-card concierge-card" aria-label="AI Recruiting Concierge">
+      <div class="concierge-head">
+        <span class="partner-tag">24/7 Candidate Assistant</span>
+        <h2>Universal Hands AI Concierge</h2>
+        <p style="margin-bottom:0;">
+          Ask about equipment requirements, eligible states, client certification, or how onboarding works.
         </p>
-
-        <!-- Interactive AI Recruiting & Onboarding Concierge -->
-        <div class="ai-concierge-box" aria-label="Universal Hands AI Concierge">
-          <div class="ai-header">
-            <span><span class="ai-status-dot"></span>Universal Hands AI Concierge</span>
-            <span style="font-size:0.74rem; color:#94a3b8;">Instant Onboarding Q&amp;A</span>
-          </div>
-          <div class="ai-messages" id="ai-messages">
-            <div class="ai-msg bot welcome-msg">Welcome to <strong>Universal Hands, LLC</strong>—an official Arise Virtual Solutions Service Partner since 2014 (also featuring direct referral access to Working Solutions). Ask me anything about partnering with us on Arise, PC/headset requirements, eligible states, or how to register.</div>
-          </div>
-          <div class="ai-pills">
-            <button type="button" class="ai-pill" onclick="askPreset('How do I sign up?')">How do I sign up?</button>
-            <button type="button" class="ai-pill" onclick="askPreset('What equipment do I need?')">Equipment needed?</button>
-            <button type="button" class="ai-pill" onclick="askPreset('Which states are eligible?')">Eligible states?</button>
-            <button type="button" class="ai-pill" onclick="askPreset('How does pay work?')">How does pay work?</button>
-          </div>
-          <form class="ai-input-row" id="ai-chat-form">
-            <input type="text" id="ai-question" maxlength="400" placeholder="Ask about requirements, schedules, or onboarding..." required />
-            <button type="submit" id="ai-send-btn">Ask</button>
-          </form>
-        </div>
-
-        <ul class="feature-list">
-          <li>Choose your own client programs and self-selected work blocks</li>
-          <li>Operate as an independent 1099 contractor under Universal Hands, LLC</li>
-          <li>Ideal for stay-at-home parents, military families, retirees, and students</li>
-        </ul>
       </div>
 
-      <div class="card-bottom">
-        <div class="btn-row">
-          <a class="btn btn-primary" href="https://portal.arise.com" target="_blank" rel="noopener noreferrer">
-            Arise Portal &#8599;
-          </a>
-          <button type="button" class="btn btn-secondary" onclick="openModal('register')">
-            Register with Us &#8599;
-          </button>
-          <button type="button" class="btn btn-secondary" onclick="openModal('confirm')">
-            Confirm Certification
-          </button>
-          <button type="button" class="btn btn-secondary" onclick="openContactModal()">
-            Contact Us
-          </button>
+      <div class="chat-log" id="chat-log">
+        <div class="msg bot">
+          Welcome to Universal Hands, LLC! Ask me about home-office equipment specs, state eligibility, 1099 contracting, or how to get started.
         </div>
       </div>
-    </article>
+
+      <div class="prompt-chips">
+        <button type="button" class="chip" onclick="askChip('What equipment and internet setup do I need?')">Equipment &amp; PC specs</button>
+        <button type="button" class="chip" onclick="askChip('Which U.S. states are eligible?')">Eligible states</button>
+        <button type="button" class="chip" onclick="askChip('How does 1099 pay and onboarding work?')">How onboarding &amp; pay work</button>
+      </div>
+
+      <form class="chat-form" id="chat-form">
+        <input type="text" id="chat-input" placeholder="Ask a question about remote opportunities..." required />
+        <button type="submit" class="btn btn-primary" id="chat-send-btn">Ask</button>
+      </form>
+    </section>
+
+    <footer class="site-footer">
+      <div>Universal Hands, LLC &bull; Virtual Call Center &amp; Operations &bull; Est. 2014</div>
+    </footer>
   </main>
 
-  <footer>
-    Universal Hands, LLC &bull; Est. 2014 &bull; Virtual Call Center Operations
-  </footer>
-
-  <!-- Lead Capture & Post-Certification Modal -->
+  <!-- Operations Modal (Register Lead / Confirm Certification) -->
   <div class="modal-backdrop" id="ops-modal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="modal-title">Register with Universal Hands, LLC</h3>
+        <h3 id="ops-modal-title">Register with Universal Hands, LLC</h3>
         <button type="button" class="close-modal" onclick="closeOpsModal()">&times;</button>
       </div>
-
-      <!-- Form 1: Register Lead (Issues Initial UH-XXXX Code for /pre-onboarding) -->
-      <form id="register-form">
-        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
-          Complete this quick intake to receive your Portal Access Code (<code>UH-XXXX</code>) and unlock your Pre-Onboarding Form.
-        </p>
-        <div class="hp-trap" aria-hidden="true">
-          <label for="reg-website">Company Website</label>
-          <input type="text" id="reg-website" name="website_url" tabindex="-1" autocomplete="off" />
+      <p id="ops-modal-desc" style="font-size:0.88rem; color:var(--text-muted); margin-top:0;"></p>
+      <form id="ops-form">
+        <input type="hidden" id="ops-action" name="action" />
+        <div class="form-group" id="group-name">
+          <label for="fullName">Full Legal Name</label>
+          <input type="text" id="fullName" name="fullName" />
         </div>
         <div class="form-group">
-          <label for="reg-name">Full Legal Name</label>
-          <input type="text" id="reg-name" required placeholder="Jane Doe" />
+          <label for="email">Primary Email Address</label>
+          <input type="email" id="email" name="email" required />
         </div>
-        <div class="form-group">
-          <label for="reg-email">Email Address</label>
-          <input type="email" id="reg-email" required placeholder="you@example.com" />
+        <div class="form-group" id="group-phone">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" />
         </div>
-        <div class="form-group">
-          <label for="reg-phone">Phone Number</label>
-          <input type="tel" id="reg-phone" required placeholder="(555) 123-4567" />
+        <div class="form-group" id="group-state">
+          <label for="state">State of Residence</label>
+          <input type="text" id="state" name="state" placeholder="e.g., GA, TX, FL" maxlength="2" />
         </div>
-        <div class="form-group">
-          <label for="reg-state">State of Residence (2-Letter Code)</label>
-          <input type="text" id="reg-state" maxlength="2" required placeholder="e.g., GA" style="text-transform:uppercase;" />
+        <div class="form-group" id="group-cert-code" style="display:none;">
+          <label for="certCode">Certification Verification Code (UH-XXXX)</label>
+          <input type="text" id="certCode" name="certCode" placeholder="UH-XXXX" style="text-transform:uppercase;" />
         </div>
-        <label class="checkbox-row">
-          <input type="checkbox" id="reg-tech" required />
-          <span>I confirm I have (or will obtain prior to class) a Windows 10/11 PC, hardwired Ethernet internet, and a wired USB headset.</span>
-        </label>
-        <div class="turnstile-slot" id="ts-register"></div>
-        <button type="submit" class="btn btn-primary" style="width:100%;" id="reg-submit-btn">
-          Get Portal Access Code &rarr;
-        </button>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="ops-submit-btn">Continue</button>
+        <div class="form-status" id="ops-status"></div>
       </form>
-
-      <!-- Form 2: Confirm Client Certification -->
-      <form id="confirm-form" style="display:none;">
-        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
-          Passed client certification? Enter your registered email and Certification Access Code to unlock your Contractor Agreement &amp; Schedule A.
-        </p>
-        <div class="hp-trap" aria-hidden="true">
-          <label for="conf-website">Company Website</label>
-          <input type="text" id="conf-website" name="website_url" tabindex="-1" autocomplete="off" />
-        </div>
-        <div class="form-group">
-          <label for="confirm-email">Registered Email Address</label>
-          <input type="email" id="confirm-email" required placeholder="you@example.com" />
-        </div>
-        <div class="form-group">
-          <label for="confirm-code">Certification Access Code</label>
-          <input type="text" id="confirm-code" required placeholder="e.g., UH-4829" style="text-transform:uppercase; letter-spacing:0.06em;" />
-        </div>
-        <div class="turnstile-slot" id="ts-confirm"></div>
-        <button type="submit" class="btn btn-primary" style="width:100%;" id="confirm-submit-btn">
-          Verify &amp; Proceed to E-Sign &rarr;
-        </button>
-      </form>
-
-      <div class="form-status" id="modal-status"></div>
     </div>
   </div>
 
@@ -650,92 +606,71 @@
         <h3>Contact Universal Hands, LLC</h3>
         <button type="button" class="close-modal" onclick="closeContactModal()">&times;</button>
       </div>
-      <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
-        Have a question before registering or need a callback? Send a direct message to our operations team.
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0;">
+        Have a question before registering or need onboarding support? Send a direct note to our team.
       </p>
       <form id="contact-form">
-        <div class="hp-trap" aria-hidden="true">
-          <label for="contact-website">Company Website</label>
-          <input type="text" id="contact-website" name="website_url" tabindex="-1" autocomplete="off" />
-        </div>
         <div class="form-group">
           <label for="contactName">Your Name</label>
-          <input type="text" id="contactName" name="fullName" required />
+          <input type="text" id="contactName" required />
         </div>
         <div class="form-group">
           <label for="contactEmail">Email Address</label>
-          <input type="email" id="contactEmail" name="email" required />
+          <input type="email" id="contactEmail" required />
         </div>
         <div class="form-group">
-          <label for="contactPhone">Phone Number (Optional)</label>
-          <input type="tel" id="contactPhone" name="phone" />
-        </div>
-        <div class="form-group">
-          <label for="contactTopic">Topic</label>
-          <input type="text" id="contactTopic" name="topic" placeholder="e.g., Onboarding, Equipment, Callback Request" />
+          <label for="contactSubject">Subject</label>
+          <input type="text" id="contactSubject" placeholder="e.g., Equipment question, Onboarding status" required />
         </div>
         <div class="form-group">
           <label for="contactMessage">Message</label>
-          <textarea id="contactMessage" name="message" rows="3" required></textarea>
+          <textarea id="contactMessage" rows="3" required></textarea>
         </div>
-        <div class="turnstile-slot" id="ts-contact"></div>
-        <button type="submit" class="btn btn-primary" style="width:100%;" id="contact-submit-btn">
-          Send Message
-        </button>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="contact-submit-btn">Send Message</button>
         <div class="form-status" id="contact-status"></div>
       </form>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // CONFIGURATION (Paste your live Apps Script URL & Cloudflare Turnstile Key)
-    // =========================================================================
     const APPS_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
-    const TURNSTILE_SITE_KEY = '0x4AAAAAAGqQ7UgagyoWyxBi';
+    const ARISE_REGISTER_URL = 'https://oauth.arise.com/account/Register?returnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Darise_r2c4%26redirect_uri%3Dhttps%253A%252F%252Fregister.arise.com%252Fsignin-oidc%26response_type%3Dcode%26scope%3Dopenid%2520read%2520write%26state%3D56882b7c28ef4fb29ded68523df70b6d%26code_challenge%3D3zzqhXoCm-SCWIXQGFMxlbQNMhdofVEDdhrTHYD5mWc%26code_challenge_method%3DS256%26acr_values%3Dregister%25253afalse%25253butm_code%25253aarisewkfmh_lk_2015-3-3_generalcta%25253bcountry%25253aus%25253breferral%25253aundefined%26response_mode%3Dquery';
+    let formOpenedAt = Date.now();
 
-    let modalOpenedAt = Date.now();
-    let contactOpenedAt = Date.now();
-    const tsWidgets = {};
-    const tsTokens = { register: '', confirm: '', contact: '' };
+    function openOpsModal(mode) {
+      formOpenedAt = Date.now();
+      const modal = document.getElementById('ops-modal');
+      const title = document.getElementById('ops-modal-title');
+      const desc = document.getElementById('ops-modal-desc');
+      const actionInput = document.getElementById('ops-action');
+      const submitBtn = document.getElementById('ops-submit-btn');
+      const statusEl = document.getElementById('ops-status');
 
-    function renderTurnstileSlot(slotKey, containerId) {
-      if (!window.turnstile || !TURNSTILE_SITE_KEY || TURNSTILE_SITE_KEY.startsWith('YOUR_')) return;
-      if (tsWidgets[slotKey] !== undefined) {
-        window.turnstile.reset(tsWidgets[slotKey]);
-        tsTokens[slotKey] = '';
-        return;
-      }
-      tsWidgets[slotKey] = window.turnstile.render('#' + containerId, {
-        sitekey: TURNSTILE_SITE_KEY,
-        theme: 'dark',
-        callback: (token) => { tsTokens[slotKey] = token; },
-        'expired-callback': () => { tsTokens[slotKey] = ''; }
-      });
-    }
+      statusEl.textContent = '';
+      statusEl.className = 'form-status';
 
-    // =========================================================================
-    // MODAL CONTROLS
-    // =========================================================================
-    function openModal(mode) {
-      modalOpenedAt = Date.now();
-      document.getElementById('modal-status').textContent = '';
-      const regForm = document.getElementById('register-form');
-      const confForm = document.getElementById('confirm-form');
-      const title = document.getElementById('modal-title');
+      const isRegister = mode === 'register';
+      document.getElementById('group-name').style.display = isRegister ? 'block' : 'none';
+      document.getElementById('group-phone').style.display = isRegister ? 'block' : 'none';
+      document.getElementById('group-state').style.display = isRegister ? 'block' : 'none';
+      document.getElementById('group-cert-code').style.display = isRegister ? 'none' : 'block';
 
-      if (mode === 'confirm') {
-        title.textContent = 'Confirm Client Certification';
-        regForm.style.display = 'none';
-        confForm.style.display = 'block';
-        renderTurnstileSlot('confirm', 'ts-confirm');
+      document.getElementById('fullName').required = isRegister;
+      document.getElementById('certCode').required = !isRegister;
+
+      if (isRegister) {
+        actionInput.value = 'register_lead';
+        title.textContent = 'Step 1: Register with Universal Hands, LLC';
+        desc.textContent = 'Enter your details below to receive your Pre-Onboarding Portal access code and proceed to Arise registration.';
+        submitBtn.textContent = 'Save & Proceed to Arise Portal ↗';
       } else {
-        title.textContent = 'Register with Universal Hands, LLC';
-        confForm.style.display = 'none';
-        regForm.style.display = 'block';
-        renderTurnstileSlot('register', 'ts-register');
+        actionInput.value = 'confirm_74716';
+        title.textContent = 'Confirm Client Certification';
+        desc.textContent = 'Completed client certification? Enter your registered email and single-use UH-XXXX verification code to request your Statement of Work (SOW).';
+        submitBtn.textContent = 'Verify Certification';
       }
-      document.getElementById('ops-modal').classList.add('active');
+
+      modal.classList.add('active');
     }
 
     function closeOpsModal() {
@@ -743,147 +678,35 @@
     }
 
     function openContactModal() {
-      contactOpenedAt = Date.now();
-      document.getElementById('contact-status').textContent = '';
+      const statusEl = document.getElementById('contact-status');
+      statusEl.textContent = '';
+      statusEl.className = 'form-status';
       document.getElementById('contact-modal').classList.add('active');
-      renderTurnstileSlot('contact', 'ts-contact');
     }
 
     function closeContactModal() {
       document.getElementById('contact-modal').classList.remove('active');
     }
 
-    // =========================================================================
-    // 1. REGISTER LEAD (Honeypot + Fill-Timer + Turnstile + UH-XXXX Code)
-    // =========================================================================
-    document.getElementById('register-form').addEventListener('submit', async (e) => {
+    document.getElementById('ops-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const btn = document.getElementById('reg-submit-btn');
-      const status = document.getElementById('modal-status');
-      const hpVal = document.getElementById('reg-website').value;
-      const elapsedMs = Date.now() - modalOpenedAt;
+      const statusEl = document.getElementById('ops-status');
+      const submitBtn = document.getElementById('ops-submit-btn');
+      const action = document.getElementById('ops-action').value;
 
-      if (hpVal || elapsedMs < 2500) {
-        status.textContent = 'Please wait a moment and verify your details before submitting.';
-        return;
-      }
+      const payload = {
+        action,
+        fullName: document.getElementById('fullName').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        state: document.getElementById('state').value.trim().toUpperCase(),
+        certCode: document.getElementById('certCode').value.trim().toUpperCase(),
+        fillDurationMs: Date.now() - formOpenedAt
+      };
 
-      btn.disabled = true;
-      status.textContent = 'Generating your Portal Access Code...';
-
-      try {
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'register_lead',
-            fullName: document.getElementById('reg-name').value.trim(),
-            email: document.getElementById('reg-email').value.trim(),
-            phone: document.getElementById('reg-phone').value.trim(),
-            state: document.getElementById('reg-state').value.trim().toUpperCase(),
-            techReady: document.getElementById('reg-tech').checked,
-            honeypot: hpVal,
-            elapsedMs: elapsedMs,
-            botToken: tsTokens.register
-          })
-        });
-        const data = await res.json();
-
-        if (data.status === 'success') {
-          status.innerHTML = `Success! Your Portal Access Code is <strong>${data.accessCode}</strong> (also emailed to you). Redirecting to Pre-Onboarding...`;
-          setTimeout(() => {
-            window.location.href = 'https://portal.universalhands.com/pre-onboarding';
-          }, 2200);
-        } else if (data.status === 'excluded_state') {
-          status.textContent = data.message;
-          if (data.redirectUrl) {
-            setTimeout(() => { window.location.href = data.redirectUrl; }, 3200);
-          }
-        } else {
-          status.textContent = data.message || 'Unable to register right now.';
-          renderTurnstileSlot('register', 'ts-register');
-        }
-      } catch (err) {
-        status.textContent = 'Connection error. Please try again in a moment.';
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    // =========================================================================
-    // 2. CONFIRM CERTIFICATION (Standardized action: 'confirm_certification')
-    // =========================================================================
-    document.getElementById('confirm-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById('confirm-submit-btn');
-      const status = document.getElementById('modal-status');
-      const hpVal = document.getElementById('conf-website').value;
-      const elapsedMs = Date.now() - modalOpenedAt;
-
-      if (hpVal || elapsedMs < 2000) {
-        status.textContent = 'Please verify your details before submitting.';
-        return;
-      }
-
-      btn.disabled = true;
-      status.textContent = 'Verifying your certification code...';
-
-      try {
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'confirm_certification',
-            email: document.getElementById('confirm-email').value.trim(),
-            accessCode: document.getElementById('confirm-code').value.trim().toUpperCase(),
-            honeypot: hpVal,
-            elapsedMs: elapsedMs,
-            botToken: tsTokens.confirm
-          })
-        });
-        const data = await res.json();
-
-        if (data.status === 'success') {
-          status.textContent = data.message || 'Verified! Redirecting to your Contractor Agreement...';
-          if (data.signUrl) {
-            setTimeout(() => { window.location.href = data.signUrl; }, 1600);
-          } else {
-            setTimeout(closeOpsModal, 2400);
-          }
-        } else {
-          status.textContent = data.message || 'Invalid email or Certification Access Code.';
-          renderTurnstileSlot('confirm', 'ts-confirm');
-        }
-      } catch (err) {
-        status.textContent = 'Connection error. Please try again in a moment.';
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    // =========================================================================
-    // 3. CONTACT US MODAL (action: 'general_inquiry')
-    // =========================================================================
-    document.getElementById('contact-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const statusEl = document.getElementById('contact-status');
-      const btn = document.getElementById('contact-submit-btn');
-      const hpVal = document.getElementById('contact-website').value;
-      const elapsedMs = Date.now() - contactOpenedAt;
-
-      if (hpVal || elapsedMs < 2500) {
-        statusEl.textContent = 'Please wait a moment before sending your message.';
-        return;
-      }
-
-      const payload = Object.fromEntries(new FormData(e.target).entries());
-      payload.action = 'general_inquiry';
-      payload.honeypot = hpVal;
-      payload.elapsedMs = elapsedMs;
-      payload.botToken = tsTokens.contact;
-
-      btn.disabled = true;
-      statusEl.textContent = 'Sending message...';
+      submitBtn.disabled = true;
+      statusEl.className = 'form-status';
+      statusEl.textContent = 'Processing...';
 
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
@@ -892,119 +715,169 @@
           body: JSON.stringify(payload)
         });
         const data = await res.json();
-        if (data.status === 'success') {
-          statusEl.textContent = 'Message sent! Our team will reply to your email shortly.';
+
+        if (data.status !== 'success') {
+          statusEl.classList.add('error');
+          statusEl.textContent = data.message || 'Unable to verify submission.';
+          return;
+        }
+
+        if (action === 'register_lead') {
+          statusEl.textContent = 'Registered! Check your email for your Pre-Onboarding code. Opening Arise...';
           e.target.reset();
-          setTimeout(closeContactModal, 1800);
+          setTimeout(() => {
+            window.open(ARISE_REGISTER_URL, '_blank', 'noopener,noreferrer');
+            closeOpsModal();
+          }, 1100);
         } else {
-          statusEl.textContent = data.message || 'Unable to send message right now.';
-          renderTurnstileSlot('contact', 'ts-contact');
+          statusEl.textContent = data.message || 'Certification verified! Our team will send your SOW agreement shortly.';
+          e.target.reset();
+          setTimeout(closeOpsModal, 2200);
         }
       } catch (err) {
-        statusEl.textContent = 'Connection error. Please email uni.hands.llc@gmail.com directly.';
+        statusEl.classList.add('error');
+        statusEl.textContent = 'Error connecting to portal backend. Please try again.';
       } finally {
-        btn.disabled = false;
+        submitBtn.disabled = false;
       }
     });
 
-    // =========================================================================
-    // 4. AI CONCIERGE CHAT (Rate-Cooldowned)
-    // =========================================================================
-    const aiHistory = [];
-    let lastAiCallAt = 0;
-
-    function appendAiBubble(role, text) {
-      const box = document.getElementById('ai-messages');
-      const div = document.createElement('div');
-      div.className = 'ai-msg ' + (role === 'user' ? 'user' : 'bot');
-      div.textContent = text;
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-      return div;
-    }
-
-    function askPreset(q) {
-      document.getElementById('ai-question').value = q;
-      document.getElementById('ai-chat-form').dispatchEvent(new Event('submit'));
-    }
-
-    document.getElementById('ai-chat-form').addEventListener('submit', async (e) => {
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const now = Date.now();
-      if (now - lastAiCallAt < 2500) return;
-
-      const input = document.getElementById('ai-question');
-      const btn = document.getElementById('ai-send-btn');
-      const question = input.value.trim();
-      if (!question) return;
-
-      lastAiCallAt = now;
-      input.value = '';
-      input.disabled = true;
-      btn.disabled = true;
-
-      appendAiBubble('user', question);
-      const typing = appendAiBubble('bot', 'Thinking...');
+      const statusEl = document.getElementById('contact-status');
+      const submitBtn = document.getElementById('contact-submit-btn');
+      statusEl.className = 'form-status';
+      statusEl.textContent = 'Sending message...';
+      submitBtn.disabled = true;
 
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            action: 'ai_concierge',
-            question: question,
-            history: aiHistory.slice(-6)
+            action: 'general_inquiry',
+            name: document.getElementById('contactName').value.trim(),
+            email: document.getElementById('contactEmail').value.trim(),
+            subject: document.getElementById('contactSubject').value.trim(),
+            message: document.getElementById('contactMessage').value.trim()
           })
         });
         const data = await res.json();
-        const reply = data.reply || data.message || 'Please click "Register with Us" below to connect with our team.';
-        typing.textContent = reply;
-        aiHistory.push({ role: 'user', text: question }, { role: 'model', text: reply });
+        if (data.status === 'success') {
+          statusEl.textContent = 'Message sent! Our operations desk will reply shortly.';
+          e.target.reset();
+          setTimeout(closeContactModal, 1800);
+        } else {
+          statusEl.classList.add('error');
+          statusEl.textContent = data.message || 'Unable to send message.';
+        }
       } catch (err) {
-        typing.textContent = 'Unable to reach the assistant right now. Click "Register with Us" below to get started.';
+        statusEl.classList.add('error');
+        statusEl.textContent = 'Connection error. Please try again.';
       } finally {
-        input.disabled = false;
-        btn.disabled = false;
-        input.focus();
+        submitBtn.disabled = false;
       }
     });
 
-    // =========================================================================
-    // 5. COSMIC STARFIELD BACKGROUND
-    // =========================================================================
-    (function initStarfield() {
-      const canvas = document.getElementById('starfield');
+    /* AI Concierge */
+    function appendChat(role, text) {
+      const log = document.getElementById('chat-log');
+      const div = document.createElement('div');
+      div.className = 'msg ' + role;
+      div.textContent = text;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function askChip(question) {
+      document.getElementById('chat-input').value = question;
+      document.getElementById('chat-form').dispatchEvent(new Event('submit'));
+    }
+
+    document.getElementById('chat-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const sendBtn = document.getElementById('chat-send-btn');
+      const question = input.value.trim();
+      if (!question) return;
+
+      appendChat('user', question);
+      input.value = '';
+      sendBtn.disabled = true;
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'ai_concierge', message: question })
+        });
+        const data = await res.json();
+        appendChat('bot', data.reply || data.message || 'Please click Register with Us or Contact Us for personalized assistance.');
+      } catch (err) {
+        appendChat('bot', 'Our AI assistant is temporarily offline. Please click Contact Us above to message our team directly.');
+      } finally {
+        sendBtn.disabled = false;
+      }
+    });
+
+    /* Ambient Cosmic Starfield */
+    (function () {
+      const canvas = document.getElementById('space-canvas');
+      if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      let stars = [];
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        stars = Array.from({ length: 110 }, () => ({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          r: Math.random() * 1.4 + 0.3,
-          a: Math.random() * 0.7 + 0.2,
-          s: Math.random() * 0.15 + 0.03
-        }));
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (const st of stars) {
-          st.y -= st.s;
-          if (st.y < 0) st.y = canvas.height;
-          ctx.beginPath();
-          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(216, 208, 255, ${st.a})`;
-          ctx.fill();
-        }
-        requestAnimationFrame(draw);
-      }
-
       window.addEventListener('resize', resize);
       resize();
-      draw();
+
+      const stars = Array.from({ length: 220 }, () => ({
+        x: (Math.random() - 0.5) * 2.4,
+        y: (Math.random() - 0.5) * 2.4,
+        z: Math.random() * 1.0 + 0.05,
+        size: Math.random() * 1.6 + 0.4,
+        tint: Math.random() > 0.75 ? '#a5b4fc' : Math.random() > 0.85 ? '#f9a8d4' : '#ffffff'
+      }));
+
+      let last = performance.now();
+      function draw(now) {
+        const dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        ctx.clearRect(0, 0, width, height);
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+        const focal = Math.min(width, height) * 0.75;
+
+        for (const s of stars) {
+          s.z -= dt * 0.024;
+          if (s.z <= 0.03) {
+            s.x = (Math.random() - 0.5) * 2.4;
+            s.y = (Math.random() - 0.5) * 2.4;
+            s.z = 1.0;
+          }
+          const sx = cx + (s.x / s.z) * focal;
+          const sy = cy + (s.y / s.z) * focal;
+          if (sx < -40 || sx > width + 40 || sy < -40 || sy > height + 40) continue;
+          const depthFactor = 1 - s.z;
+          ctx.globalAlpha = Math.min(0.95, depthFactor * 1.15);
+          ctx.fillStyle = s.tint;
+          ctx.beginPath();
+          ctx.arc(sx, sy, Math.max(0.4, s.size * (0.35 + depthFactor * 1.35)) * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
     })();
   </script>
 </body>
