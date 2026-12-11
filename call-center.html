@@ -166,12 +166,25 @@
       margin: 0 auto;
     }
 
-    .pathway-grid {
+    .centered-section {
+      margin-bottom: 36px;
+    }
+
+    .section-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 20px;
+    }
+
+    .partners-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       grid-template-rows: auto;
       gap: 24px;
-      margin-bottom: 36px;
       text-align: left;
     }
 
@@ -186,6 +199,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      grid-row: auto;
     }
 
     .partner-tag {
@@ -285,7 +299,7 @@
         <span class="brand-dot"></span>
         <span>UNIVERSAL HANDS, LLC</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary Navigation">
         <a href="about.html">About Us</a>
         <a href="diagnostic.html">Covenant Finance</a>
       </nav>
@@ -301,45 +315,49 @@
       </p>
     </div>
 
-    <section class="pathway-grid" aria-label="Call Center Pathways">
-      <!-- Arise Pathway Card -->
-      <article class="glass-card">
-        <div>
-          <span class="partner-tag">IBO Partner Network</span>
-          <h2>Arise® Virtual Solutions</h2>
-          <p>
-            Join Universal Hands, LLC as an independent 1099 contractor servicing Fortune 500 customer care, technical support, and billing programs.
-          </p>
-          <ul class="feature-list">
-            <li>Self-scheduled 30-minute servicing blocks</li>
-            <li>Bi-weekly ACH settlements &amp; guided onboarding</li>
-            <li>Dedicated certification tracking &amp; SOW support</li>
-          </ul>
-        </div>
-        <a class="btn btn-primary" href="Arise.html">
-          Explore Arise Pathway &rarr;
-        </a>
-      </article>
+    <div class="centered-section">
+      <div class="section-heading">Independent Contractor Pathways</div>
 
-      <!-- Working Solutions Pathway Card -->
-      <article class="glass-card">
-        <div>
-          <span class="partner-tag">Direct Referral Network</span>
-          <h2>Working Solutions®</h2>
-          <p>
-            Apply directly as an independent contractor on the Working Solutions platform across travel, healthcare, retail, and financial care programs.
-          </p>
-          <ul class="feature-list">
-            <li>Direct contractor engagement with zero platform fees</li>
-            <li>Flexible self-scheduled intervals &amp; free client education</li>
-            <li>100% remote home-office servicing</li>
-          </ul>
-        </div>
-        <a class="btn btn-secondary" href="wsol.html">
-          Explore Working Solutions &rarr;
-        </a>
-      </article>
-    </section>
+      <section class="partners-grid" aria-label="Remote Work Platforms">
+        <!-- Partner 1: Arise Virtual Solutions -->
+        <article class="glass-card">
+          <div class="card-top">
+            <span class="partner-tag">Partner Network</span>
+            <h2>Arise® Virtual Solutions</h2>
+            <p>
+              Provide inbound customer support, technical troubleshooting, and sales assistance for major national brands directly from your home office.
+            </p>
+            <ul class="feature-list">
+              <li>Choose your own client programs and self-selected work blocks</li>
+              <li>Operate as an independent 1099 contractor under Universal Hands, LLC</li>
+              <li>Ideal for stay-at-home parents, military families, retirees, and students</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="Arise.html">
+            Explore Arise Pathway &rarr;
+          </a>
+        </article>
+
+        <!-- Partner 2: Working Solutions -->
+        <article class="glass-card">
+          <div class="card-top">
+            <span class="partner-tag">Independent Network</span>
+            <h2>Working Solutions®</h2>
+            <p>
+              Explore additional on-demand remote customer service, travel, healthcare, and retail support programs through a separate, established virtual network.
+            </p>
+            <ul class="feature-list">
+              <li>Independent contractor opportunities across diverse U.S. industries</li>
+              <li>Flexible scheduling built around your availability</li>
+              <li>Direct application and qualification through the Working Solutions portal</li>
+            </ul>
+          </div>
+          <a class="btn btn-secondary" href="wsol.html">
+            Explore Working Solutions &rarr;
+          </a>
+        </article>
+      </section>
+    </div>
 
     <footer class="site-footer">
       <div>Universal Hands, LLC &bull; Virtual Call Center &amp; Operations &bull; Est. 2014</div>
