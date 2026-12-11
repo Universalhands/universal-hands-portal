@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <style>
     :root {
       --bg-void: #000000;
@@ -367,6 +368,11 @@
       outline: none;
     }
 
+    .turnstile-wrap {
+      margin: 10px 0 12px;
+      min-height: 0;
+    }
+
     .form-status {
       font-size: 0.86rem;
       margin-top: 10px;
@@ -479,6 +485,7 @@
           <label for="state">State of Residence</label>
           <input type="text" id="state" placeholder="e.g., GA, TX, FL" maxlength="2" />
         </div>
+        <div class="turnstile-wrap" id="wsol-turnstile-wrap"></div>
         <button type="submit" class="btn btn-primary" style="width:100%;" id="wsol-submit-btn">
           Save &amp; Continue to Working Solutions &#8599;
         </button>
@@ -514,6 +521,7 @@
           <label for="contactMessage">Message</label>
           <textarea id="contactMessage" rows="3" required></textarea>
         </div>
+        <div class="turnstile-wrap" id="contact-turnstile-wrap"></div>
         <button type="submit" class="btn btn-primary" style="width:100%;" id="contact-submit-btn">Send Message</button>
         <div class="form-status" id="contact-status"></div>
       </form>
@@ -521,9 +529,19 @@
   </div>
 
   <script>
-    const APPS_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyl0urgecsQJdoIq0J7qrAokgH4NAzjDZbNFBoVK5ZFtuWTploMDgVnvnb9awksFf_Q/exec';
+    const TURNSTILE_SITE_KEY = ''; // Optional: Paste Cloudflare Turnstile Site Key here
     const WSOL_PORTAL_URL = 'https://jobs.workingsolutions.com';
     let formOpenedAt = Date.now();
+    let contactOpenedAt = Date.now();
+
+    function renderTurnstileWidget(containerId) {
+      if (!TURNSTILE_SITE_KEY || !window.turnstile) return;
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = '';
+      window.turnstile.render(el, { sitekey: TURNSTILE_SITE_KEY, theme: 'dark' });
+    }
 
     function openWsolModal() {
       formOpenedAt = Date.now();
@@ -531,6 +549,7 @@
       statusEl.textContent = '';
       statusEl.className = 'form-status';
       document.getElementById('wsol-modal').classList.add('active');
+      renderTurnstileWidget('wsol-turnstile-wrap');
     }
 
     function closeWsolModal() {
@@ -538,10 +557,12 @@
     }
 
     function openContactModal() {
+      contactOpenedAt = Date.now();
       const statusEl = document.getElementById('contact-status');
       statusEl.textContent = '';
       statusEl.className = 'form-status';
       document.getElementById('contact-modal').classList.add('active');
+      renderTurnstileWidget('contact-turnstile-wrap');
     }
 
     function closeContactModal() {
@@ -552,6 +573,20 @@
       e.preventDefault();
       const statusEl = document.getElementById('wsol-status');
       const submitBtn = document.getElementById('wsol-submit-btn');
+      const fillDurationMs = Date.now() - formOpenedAt;
+
+      if (fillDurationMs < 3000) {
+        statusEl.className = 'form-status error';
+        statusEl.textContent = 'Please wait a moment and try submitting again.';
+        return;
+      }
+
+      const rawForm = Object.fromEntries(new FormData(e.target).entries());
+      if (TURNSTILE_SITE_KEY && !rawForm['cf-turnstile-response']) {
+        statusEl.className = 'form-status error';
+        statusEl.textContent = 'Please complete the security verification check.';
+        return;
+      }
 
       submitBtn.disabled = true;
       statusEl.className = 'form-status';
@@ -568,7 +603,8 @@
             email: document.getElementById('email').value.trim(),
             phone: document.getElementById('phone').value.trim(),
             state: document.getElementById('state').value.trim().toUpperCase(),
-            fillDurationMs: Date.now() - formOpenedAt
+            fillDurationMs: fillDurationMs,
+            'cf-turnstile-response': rawForm['cf-turnstile-response'] || ''
           })
         });
       } catch (err) {
@@ -588,6 +624,21 @@
       e.preventDefault();
       const statusEl = document.getElementById('contact-status');
       const submitBtn = document.getElementById('contact-submit-btn');
+      const fillDurationMs = Date.now() - contactOpenedAt;
+
+      if (fillDurationMs < 3000) {
+        statusEl.className = 'form-status error';
+        statusEl.textContent = 'Please wait a moment and try submitting again.';
+        return;
+      }
+
+      const rawForm = Object.fromEntries(new FormData(e.target).entries());
+      if (TURNSTILE_SITE_KEY && !rawForm['cf-turnstile-response']) {
+        statusEl.className = 'form-status error';
+        statusEl.textContent = 'Please complete the security verification check.';
+        return;
+      }
+
       statusEl.className = 'form-status';
       statusEl.textContent = 'Sending message...';
       submitBtn.disabled = true;
@@ -598,10 +649,12 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'general_inquiry',
-            name: document.getElementById('contactName').value.trim(),
+            fullName: document.getElementById('contactName').value.trim(),
             email: document.getElementById('contactEmail').value.trim(),
-            subject: document.getElementById('contactSubject').value.trim(),
-            message: document.getElementById('contactMessage').value.trim()
+            topic: document.getElementById('contactSubject').value.trim(),
+            message: document.getElementById('contactMessage').value.trim(),
+            fillDurationMs: fillDurationMs,
+            'cf-turnstile-response': rawForm['cf-turnstile-response'] || ''
           })
         });
         const data = await res.json();
