@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Execute Contractor Agreement — Universal Hands, LLC</title>
+  <title>Execute Independent Contractor Agreement | Universal Hands, LLC</title>
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,22 +11,25 @@
   <style>
     :root {
       --bg-void: #000000;
-      --card-bg: rgba(16, 14, 38, 0.86);
-      --card-border: rgba(139, 92, 246, 0.4);
+      --card-bg: rgba(16, 14, 38, 0.85);
+      --card-border: rgba(139, 92, 246, 0.38);
       --accent: #8b5cf6;
       --accent-soft: #c4b5fd;
-      --text-main: #f4f5ff;
+      --text-main: #f8fafc;
       --text-muted: #cbd5e1;
       --text-dim: #94a3b8;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     html, body {
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background-color: var(--bg-void);
+      overflow-x: hidden;
+      background-color: #000000;
       color: var(--text-main);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       line-height: 1.65;
@@ -36,9 +39,19 @@
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 40%, rgba(88, 92, 230, 0.14) 0%, rgba(28, 22, 68, 0.05) 38%, #000000 75%),
+        radial-gradient(circle at 50% 45%, rgba(88, 92, 230, 0.13) 0%, rgba(28, 22, 68, 0.05) 38%, #000000 75%),
         #000000;
       z-index: 0;
+      pointer-events: none;
+    }
+
+    #space-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
       pointer-events: none;
     }
 
@@ -47,7 +60,8 @@
       top: 0;
       z-index: 30;
       backdrop-filter: blur(16px);
-      background: rgba(8, 10, 24, 0.86);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(8, 10, 24, 0.84);
       border-bottom: 1px solid rgba(139, 92, 246, 0.25);
     }
 
@@ -58,6 +72,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
 
     .brand {
@@ -80,228 +95,234 @@
       box-shadow: 0 0 12px var(--accent);
     }
 
-    .container {
-      position: relative;
-      z-index: 2;
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 40px 20px 72px;
-    }
-
-    .sign-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--card-border);
-      border-radius: 22px;
-      padding: 32px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
-    }
-
-    .kicker {
-      display: inline-block;
-      padding: 5px 13px;
+    .badge-pill {
+      padding: 5px 12px;
       border-radius: 999px;
       background: rgba(139, 92, 246, 0.18);
       border: 1px solid rgba(196, 181, 253, 0.35);
       color: var(--accent-soft);
       font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 12px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+
+    .hero-header {
+      text-align: center;
+      margin-bottom: 28px;
     }
 
     h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      margin: 0 0 8px;
+      font-size: clamp(1.75rem, 3.6vw, 2.4rem);
+      line-height: 1.18;
+      margin: 12px 0 10px;
       color: #ffffff;
     }
 
-    .sub {
+    .lead {
+      font-size: 0.98rem;
       color: var(--text-muted);
-      font-size: 0.94rem;
-      margin: 0 0 24px;
+      max-width: 640px;
+      margin: 0 auto;
     }
 
-    .grid-2 {
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.75);
+      margin-bottom: 24px;
+    }
+
+    .glass-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      margin: 0 0 12px;
+      font-size: 1.28rem;
+      color: #ffffff;
+    }
+
+    .form-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
+      margin-bottom: 14px;
     }
 
-    label {
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
       display: block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--accent-soft);
-      margin-bottom: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
     }
 
-    input[type="text"],
-    input[type="email"] {
+    .form-group input[type="text"],
+    .form-group input[type="email"] {
       width: 100%;
-      padding: 11px 14px;
+      padding: 11px 13px;
       border-radius: 10px;
       border: 1px solid rgba(139, 92, 246, 0.4);
       background: rgba(255, 255, 255, 0.06);
       color: #ffffff;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       outline: none;
     }
-
-    input:focus { border-color: var(--accent-soft); }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       padding: 12px 22px;
       border-radius: 11px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 700;
-      text-decoration: none;
       border: none;
       cursor: pointer;
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
-      transition: background 0.2s ease, transform 0.15s ease;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn:hover:not(:disabled) {
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.34);
+    }
+
+    .btn-primary:hover:not(:disabled) {
       background: #7c3aed;
       transform: translateY(-1px);
     }
 
-    .btn:disabled {
+    .btn-primary:disabled {
       opacity: 0.55;
       cursor: not-allowed;
     }
 
-    .btn-ghost {
-      background: rgba(139, 92, 246, 0.16);
-      border: 1px solid rgba(196, 181, 253, 0.35);
-      color: #ddd6fe;
-      font-size: 0.8rem;
-      padding: 7px 13px;
-      box-shadow: none;
-      margin-top: 8px;
-    }
-
-    .contract-box {
-      background: #141229;
-      border: 1px solid #3f3663;
+    .sow-summary {
+      background: rgba(10, 9, 26, 0.85);
+      border: 1px solid rgba(139, 92, 246, 0.32);
       border-radius: 14px;
-      padding: 20px;
-      margin: 20px 0;
-      font-size: 0.88rem;
-      color: #e2e8f0;
-      max-height: 340px;
-      overflow-y: auto;
+      padding: 18px;
+      margin-bottom: 18px;
     }
 
-    .contract-box h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      color: #ffffff;
-      margin: 0 0 8px;
-      font-size: 1.05rem;
+    .sow-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.16);
+      font-size: 0.9rem;
     }
 
-    .sow-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 14px;
-      font-size: 0.85rem;
+    .sow-row:last-child {
+      border-bottom: none;
     }
 
-    .sow-table td {
-      padding: 8px 10px;
-      border-bottom: 1px solid rgba(139, 92, 246, 0.22);
-    }
-
-    .sow-table td:first-child {
+    .sow-label {
       color: var(--text-dim);
-      width: 38%;
+      font-weight: 600;
     }
 
-    canvas#sig-pad {
-      width: 100%;
-      height: 130px;
-      background: #ffffff;
+    .sow-val {
+      color: #ffffff;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .terms-box {
+      background: rgba(8, 7, 20, 0.9);
+      border: 1px solid rgba(139, 92, 246, 0.25);
       border-radius: 12px;
-      border: 2px solid var(--accent);
-      touch-action: none;
-      cursor: crosshair;
-      display: block;
+      padding: 16px;
+      max-height: 240px;
+      overflow-y: auto;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .terms-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      color: #ffffff;
     }
 
     .consent-row {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      margin: 16px 0 18px;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    .status-banner {
-      margin-top: 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #6ee7b7;
-      line-height: 1.5;
-    }
-
-    .status-banner.error { color: #fca5a5; }
-
-    /* Stage 3 Secure Google Sites Handoff Box */
-    .stage3-box {
-      display: none;
-      margin-top: 18px;
-      padding: 22px;
-      border-radius: 16px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-    }
-
-    .stage3-box h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      margin: 0 0 8px;
-      color: #6ee7b7;
-      font-size: 1.12rem;
-    }
-
-    .stage3-box p {
-      margin: 0 0 14px;
-      font-size: 0.9rem;
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(196, 181, 253, 0.3);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
       color: #e2e8f0;
     }
 
-    .security-note {
-      font-size: 0.78rem;
-      color: #94a3b8;
-      margin-top: 10px;
+    .consent-row input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .sig-preview {
+      font-family: 'Georgia', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: #ddd6fe;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(196, 181, 253, 0.35);
+      margin-bottom: 16px;
+      min-height: 48px;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #6ee7b7;
+    }
+
+    .status-msg.error {
+      color: #fca5a5;
     }
 
     .site-footer {
       text-align: center;
       color: var(--text-dim);
       font-size: 0.82rem;
-      margin-top: 28px;
-    }
-
-    @media (max-width: 600px) {
-      .grid-2 { grid-template-columns: 1fr; }
-      .sign-card { padding: 22px 18px; }
+      padding-top: 18px;
+      border-top: 1px solid rgba(139, 92, 246, 0.2);
     }
   </style>
 </head>
 <body>
   <div class="space-backdrop"></div>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
 
   <header class="site-header">
     <div class="nav-wrap">
@@ -309,266 +330,291 @@
         <span class="brand-dot"></span>
         <span>UNIVERSAL HANDS, LLC</span>
       </a>
-      <span style="font-size:0.8rem; color:var(--accent-soft); font-weight:700;">Contractor Agreement Portal</span>
+      <span class="badge-pill">ESIGN Act &amp; UETA Portal</span>
     </div>
   </header>
 
   <main class="container">
-    <div class="sign-card">
-      <span class="kicker">Electronic Contract Execution</span>
+    <div class="hero-header">
+      <span class="badge-pill">Independent Contractor Execution</span>
       <h1>Independent Contractor Agreement &amp; Schedule A</h1>
-      <p class="sub">
-        Review your client Statement of Work (SOW) terms and execute your agreement electronically prior to beginning live client servicing.
+      <p class="lead">
+        Verify your credentials below to review your client Statement of Work (Schedule A) terms and execute your agreement with Universal Hands, LLC.
       </p>
+    </div>
 
-      <!-- Step 1: Lookup Agreement (Auto-fills if ?email=...&code=... is in the URL) -->
-      <div id="lookup-step">
-        <div class="grid-2">
-          <div>
-            <label for="signer-email">Email Address</label>
-            <input type="email" id="signer-email" placeholder="you@example.com" />
+    <!-- Step 1: Lookup & Token Verification -->
+    <section class="glass-card" id="lookup-card">
+      <h2>Step 1: Load Your Agreement</h2>
+      <form id="lookup-form">
+        <div class="form-grid">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="lookupEmail">Registered Email Address</label>
+            <input type="email" id="lookupEmail" required placeholder="you@example.com" />
           </div>
-          <div>
-            <label for="signer-code">Certification Access Code</label>
-            <input type="text" id="signer-code" placeholder="UH-XXXXXX" style="text-transform: uppercase; letter-spacing: 0.05em;" />
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="lookupToken">Signing Token (SIGN-XXXXXX)</label>
+            <input type="text" id="lookupToken" required placeholder="SIGN-XXXXXX" style="text-transform:uppercase;" />
           </div>
         </div>
-        <button type="button" class="btn" id="load-doc-btn" style="margin-top: 14px;" onclick="loadContract()">
-          Load My Agreement
+        <button type="submit" class="btn btn-primary" id="lookup-btn">
+          Retrieve Agreement &amp; Schedule A
         </button>
+        <div class="status-msg" id="lookup-status"></div>
+      </form>
+    </section>
+
+    <!-- Step 2: Review & E-Sign -->
+    <section class="glass-card" id="sign-card" style="display:none;">
+      <h2>Step 2: Review Terms &amp; Execute Signature</h2>
+
+      <div class="sow-summary">
+        <div class="sow-row">
+          <span class="sow-label">Contractor Legal Name</span>
+          <span class="sow-val" id="disp-name">—</span>
+        </div>
+        <div class="sow-row">
+          <span class="sow-label">Email &amp; State</span>
+          <span class="sow-val" id="disp-email-state">—</span>
+        </div>
+        <div class="sow-row">
+          <span class="sow-label">Client Program</span>
+          <span class="sow-val" id="disp-client">—</span>
+        </div>
+        <div class="sow-row">
+          <span class="sow-label">Gross SOW Rate</span>
+          <span class="sow-val" id="disp-gross">—</span>
+        </div>
+        <div class="sow-row">
+          <span class="sow-label">IBO Service Fee</span>
+          <span class="sow-val" id="disp-fee">—</span>
+        </div>
+        <div class="sow-row">
+          <span class="sow-label">Net Contractor Rate</span>
+          <span class="sow-val" id="disp-net" style="color:#a7f3d0;">—</span>
+        </div>
+        <div class="sow-row">
+          <span class="sow-label">Minimum Weekly Commitment</span>
+          <span class="sow-val" id="disp-hours">—</span>
+        </div>
+        <div class="sow-row">
+          <span class="sow-label">Client Requirements</span>
+          <span class="sow-val" id="disp-req">—</span>
+        </div>
       </div>
 
-      <!-- Step 2: Review Terms & Sign -->
-      <div id="sign-step" style="display: none;">
-        <div class="contract-box" id="contract-preview"></div>
+      <div class="terms-box">
+        <h3>Key Independent Contractor &amp; Flow-Down Provisions</h3>
+        <p>
+          1. <strong>Independent Contractor Status (1099-NEC):</strong> Contractor is engaged by Universal Hands, LLC as an independent business contractor and not as an employee, agent, or partner. Contractor is solely responsible for federal, state, and self-employment taxes.
+        </p>
+        <p>
+          2. <strong>Client SOW Flow-Down &amp; Compliance:</strong> Contractor agrees to fulfill all servicing, quality assurance, equipment, hardwired Ethernet, clean-desk, and data privacy (PII/PCI/HIPAA) obligations governing the selected client program.
+        </p>
+        <p>
+          3. <strong>Settlement &amp; Service Fees:</strong> Universal Hands, LLC remits bi-weekly ACH contractor settlements following client invoice realization, less the flat/scheduled administrative service fee stated in Schedule A above.
+        </p>
+      </div>
 
-        <div style="margin-bottom: 14px;">
-          <label for="typed-sig">Type Full Legal Name (Electronic Signature)</label>
-          <input type="text" id="typed-sig" placeholder="Type your full legal name exactly as shown above" />
+      <form id="sign-form">
+        <div class="form-group">
+          <label for="typedSignature">Type Full Legal Name as Electronic Signature</label>
+          <input type="text" id="typedSignature" required placeholder="Type your full legal name" />
         </div>
 
-        <div>
-          <label>Draw Your Signature Below (Mouse or Touch)</label>
-          <canvas id="sig-pad" width="680" height="130"></canvas>
-          <button type="button" class="btn btn-ghost" onclick="clearPad()">Clear Signature Pad</button>
-        </div>
+        <div class="sig-preview" id="sig-preview">Your electronic signature preview will appear here</div>
 
         <label class="consent-row">
-          <input type="checkbox" id="esign-consent" style="margin-top: 4px;" />
+          <input type="checkbox" id="esignConsent" required />
           <span>
-            I agree that my electronic signature above constitutes my legally binding signature under the U.S. ESIGN Act and UETA, and I accept all terms of the Universal Hands, LLC Independent Contractor Agreement &amp; Schedule A.
+            I agree to use electronic records and signatures under the federal ESIGN Act and Georgia UETA. I confirm that I have reviewed my Independent Contractor Agreement and Schedule A with <strong>Universal Hands, LLC</strong> and intend my typed signature above to constitute my legally binding signature.
           </span>
         </label>
 
-        <button type="button" class="btn" id="submit-sig-btn" style="width: 100%;" onclick="submitSignature()">
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="sign-submit-btn">
           Execute &amp; Submit Signed Agreement
         </button>
-      </div>
-
-      <div class="status-banner" id="status-msg"></div>
-
-      <!-- Step 3: Secure Google Sites Tax & Payout Handoff (Zero PII on GitHub) -->
-      <div class="stage3-box" id="stage3-handoff">
-        <h3>Final Step: Tax (Form W-9), ACH &amp; 1099 e-Delivery Setup</h3>
-        <p>
-          Your executed agreement PDF has been emailed to you! To unlock bi-weekly payouts, complete your <strong>IRS Form W-9 upload</strong>, <strong>ACH direct deposit setup</strong>, and <strong>1099-NEC electronic delivery consent</strong> inside our restricted Google Workspace Contractor Portal:
-        </p>
-        <a class="btn" id="tax-portal-link" href="https://sites.google.com/view/universal-hands/contractor-onboarding" target="_blank" rel="noopener noreferrer">
-          Complete W-9 &amp; Payout Setup (Google Workspace) &#8599;
-        </a>
-        <div class="security-note">
-          Security Notice: Universal Hands, LLC never collects Social Security Numbers, EINs, or bank routing details on public web pages. All tax and payout records are handled exclusively inside our restricted Google Workspace / payout portal.
-        </div>
-      </div>
-    </div>
+        <div class="status-msg" id="sign-status"></div>
+      </form>
+    </section>
 
     <footer class="site-footer">
-      Universal Hands, LLC &bull; Virtual Call Center &amp; Operations &bull; Est. 2004
+      <div>Universal Hands, LLC &bull; Virtual Call Center &amp; Operations &bull; Est. 2014</div>
     </footer>
   </main>
 
   <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyl0urgecsQJdoIq0J7qrAokgH4NAzjDZbNFBoVK5ZFtuWTploMDgVnvnb9awksFf_Q/exec';
-    const DEFAULT_TAX_PORTAL_URL = 'https://sites.google.com/view/universal-hands/contractor-onboarding';
+    const APPS_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
 
-    const canvas = document.getElementById('sig-pad');
-    const ctx = canvas.getContext('2d');
-    let drawing = false;
-    let hasDrawn = false;
-    let loadedContractMeta = {};
+    const params = new URLSearchParams(window.location.search);
+    const paramEmail = (params.get('email') || '').trim();
+    const paramToken = (params.get('token') || '').trim().toUpperCase();
 
-    ctx.strokeStyle = '#1f1d36';
-    ctx.lineWidth = 2.4;
-    ctx.lineCap = 'round';
+    if (paramEmail) document.getElementById('lookupEmail').value = paramEmail;
+    if (paramToken) document.getElementById('lookupToken').value = paramToken;
 
-    function getPos(e) {
-      const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: (clientX - rect.left) * (canvas.width / rect.width),
-        y: (clientY - rect.top) * (canvas.height / rect.height)
-      };
-    }
+    document.getElementById('typedSignature').addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      document.getElementById('sig-preview').textContent = val || 'Your electronic signature preview will appear here';
+    });
 
-    canvas.addEventListener('mousedown', (e) => { drawing = true; hasDrawn = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
-    canvas.addEventListener('mousemove', (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
-    window.addEventListener('mouseup', () => { drawing = false; });
+    async function fetchAgreement(email, token) {
+      const statusEl = document.getElementById('lookup-status');
+      const btn = document.getElementById('lookup-btn');
+      statusEl.className = 'status-msg';
+      statusEl.textContent = 'Retrieving agreement details...';
+      btn.disabled = true;
 
-    canvas.addEventListener('touchstart', (e) => { e.preventDefault(); drawing = true; hasDrawn = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
-    canvas.addEventListener('touchmove', (e) => { e.preventDefault(); if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
-    window.addEventListener('touchend', () => { drawing = false; });
-
-    function clearPad() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      hasDrawn = false;
-    }
-
-    async function callAppsScript(payload) {
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            action: 'fetch_contract_for_sign',
+            email: email,
+            token: token
+          })
         });
-        return await res.json();
-      } catch (postErr) {
-        const params = new URLSearchParams();
-        Object.keys(payload || {}).forEach((k) => {
-          const val = payload[k];
-          params.set(k, typeof val === 'object' ? JSON.stringify(val) : String(val));
-        });
-        const getRes = await fetch(`${APPS_SCRIPT_URL}?${params.toString()}`);
-        return await getRes.json();
-      }
-    }
+        const data = await res.json();
 
-    window.addEventListener('DOMContentLoaded', () => {
-      const params = new URLSearchParams(window.location.search);
-      const qEmail = params.get('email');
-      const qCode = params.get('code') || params.get('token');
-      if (qEmail) document.getElementById('signer-email').value = qEmail;
-      if (qCode) document.getElementById('signer-code').value = qCode.toUpperCase();
-      if (qEmail && qCode) loadContract();
-    });
-    async function loadContract() {
-      const email = document.getElementById('signer-email').value.trim();
-      const code = document.getElementById('signer-code').value.trim().toUpperCase();
-      const status = document.getElementById('status-msg');
-      const btn = document.getElementById('load-doc-btn');
-      status.classList.remove('error');
-
-      if (!email || !code) {
-        status.classList.add('error');
-        status.textContent = 'Please enter both your email address and your Certification Access Code.';
-        return;
-      }
-
-      btn.disabled = true;
-      status.textContent = 'Retrieving your personalized agreement...';
-
-      try {
-        const data = await callAppsScript({ action: 'get_contract_for_sign', email, code });
         if (data.status !== 'success') {
-          status.classList.add('error');
-          status.textContent = data.message || 'Agreement not found or already executed.';
-          btn.disabled = false;
+          statusEl.classList.add('error');
+          statusEl.textContent = data.message || 'Unable to verify email and signing token.';
           return;
         }
 
-        if (String(data.contractStatus || '').toLowerCase().includes('signed')) {
-          status.textContent = 'This agreement has already been signed and executed.';
-          document.getElementById('stage3-handoff').style.display = 'block';
-          return;
-        }
+        const c = data.contract || data;
+        document.getElementById('disp-name').textContent = c.fullName || '—';
+        document.getElementById('disp-email-state').textContent = `${email} (${c.state || 'US'})`;
+        document.getElementById('disp-client').textContent = c.clientName || c.clientProgram || 'Standard Client Program';
+        document.getElementById('disp-gross').textContent = c.grossRate || 'Per Schedule A';
+        document.getElementById('disp-fee').textContent = c.serviceFee || 'Per Schedule A';
+        document.getElementById('disp-net').textContent = c.netPayRate || c.netRate || 'Per Schedule A';
+        document.getElementById('disp-hours').textContent = c.minHours || 'Per Client SOW';
+        document.getElementById('disp-req').textContent = c.clientRequirements || 'Windows 10/11 PC, Ethernet, USB Headset';
 
-        loadedContractMeta = data;
-        const preset = (data.presets && data.presets[0]) || {};
-        const clientProgram = data.clientName || preset.clientName || 'Client Support Program';
-        const netRate = data.netPayRate || preset.netPayRate || 'Per Client Schedule A';
-        const sowEnd = data.sowEndDate || preset.sowEndDate || 'Per Client SOW';
-
-        document.getElementById('typed-sig').value = data.fullName || '';
-        document.getElementById('contract-preview').innerHTML = `
-          <h3>INDEPENDENT CONTRACTOR AGREEMENT &amp; SCHEDULE A</h3>
-          <p style="margin:0 0 10px;">
-            Between <strong>Universal Hands, LLC</strong> (a Georgia LLC) and <strong>${data.fullName}</strong> (${data.state || 'US'}).
-          </p>
-          <p style="margin:0 0 12px; color:#cbd5e1;">
-            Contractor acknowledges independent 1099-NEC contractor status, flow-down of platform Master Services Agreement and Client SOW obligations, strict PII/PCI/HIPAA confidentiality and clean-desk standards, hardwired PC/network compliance, and bi-weekly settlement disbursement following client invoice settlement.
-          </p>
-          <table class="sow-table">
-            <tr><td>Client Program:</td><td><strong>${clientProgram}</strong></td></tr>
-            <tr><td>SOW End Date:</td><td>${sowEnd}</td></tr>
-            <tr><td>Net Contractor Rate:</td><td><strong style="color:#6ee7b7;">${netRate}</strong></td></tr>
-            <tr><td>Minimum Interval Commitment:</td><td>${preset.minHours || '15 hours (30 intervals) minimum per week'}</td></tr>
-            <tr><td>Equipment &amp; QA Standards:</td><td>${preset.clientRequirements || 'Windows 10/11 PC, hardwired Ethernet, wired USB headset, 90% QA'}</td></tr>
-            <tr><td>Settlement Terms:</td><td>${preset.specialTerms || 'Bi-weekly direct deposit upon W-9 and ACH verification.'}</td></tr>
-          </table>
-        `;
-        document.getElementById('lookup-step').style.display = 'none';
-        document.getElementById('sign-step').style.display = 'block';
-        status.textContent = '';
+        statusEl.textContent = 'Agreement loaded. Review Schedule A and sign below.';
+        document.getElementById('sign-card').style.display = 'block';
+        document.getElementById('sign-card').scrollIntoView({ behavior: 'smooth' });
       } catch (err) {
-        status.classList.add('error');
-        status.textContent = 'Connection error loading agreement. Please try again.';
+        statusEl.classList.add('error');
+        statusEl.textContent = 'Connection error retrieving agreement. Please try again.';
+      } finally {
         btn.disabled = false;
       }
     }
 
-    async function submitSignature() {
-      const email = document.getElementById('signer-email').value.trim();
-      const code = document.getElementById('signer-code').value.trim().toUpperCase();
-      const typedSignature = document.getElementById('typed-sig').value.trim();
-      const consent = document.getElementById('esign-consent').checked;
-      const status = document.getElementById('status-msg');
-      const btn = document.getElementById('submit-sig-btn');
-      status.classList.remove('error');
+    document.getElementById('lookup-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('lookupEmail').value.trim();
+      const token = document.getElementById('lookupToken').value.trim().toUpperCase();
+      fetchAgreement(email, token);
+    });
 
-      if (!typedSignature) {
-        status.classList.add('error');
-        status.textContent = 'Please type your full legal name as your electronic signature.';
-        return;
-      }
-      if (!consent) {
-        status.classList.add('error');
-        status.textContent = 'Please check the ESIGN consent box before submitting.';
-        return;
-      }
+    if (paramEmail && paramToken) {
+      fetchAgreement(paramEmail, paramToken);
+    }
 
-      btn.disabled = true;
-      status.textContent = 'Executing agreement and generating certified PDF...';
+    document.getElementById('sign-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('sign-status');
+      const submitBtn = document.getElementById('sign-submit-btn');
+      const email = document.getElementById('lookupEmail').value.trim();
+      const token = document.getElementById('lookupToken').value.trim().toUpperCase();
+      const signature = document.getElementById('typedSignature').value.trim();
+
+      statusEl.className = 'status-msg';
+      statusEl.textContent = 'Executing agreement and generating final PDF...';
+      submitBtn.disabled = true;
 
       try {
-        const data = await callAppsScript({
-          action: 'submit_signature',
-          email,
-          code,
-          typedSignature,
-          signatureImage: hasDrawn ? canvas.toDataURL('image/png') : '',
-          clientProgram: loadedContractMeta.clientName || '',
-          sowEndDate: loadedContractMeta.sowEndDate || '',
-          userAgent: navigator.userAgent
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'submit_esignature',
+            email: email,
+            token: token,
+            signature: signature,
+            userAgent: navigator.userAgent
+          })
         });
+        const data = await res.json();
 
         if (data.status === 'success') {
-          document.getElementById('sign-step').style.display = 'none';
-          status.textContent = `Agreement Executed (${data.auditId})! Complete your W-9 and ACH setup below to unlock payouts.`;
-          if (data.taxPortalUrl) {
-            document.getElementById('tax-portal-link').href = data.taxPortalUrl;
-          }
-          document.getElementById('stage3-handoff').style.display = 'block';
+          statusEl.textContent = `Executed! Audit ID: ${data.auditId || 'Recorded'}. Check your email for your signed PDF and W-9 onboarding instructions.`;
+          submitBtn.textContent = 'Agreement Executed ✓';
         } else {
-          status.classList.add('error');
-          status.textContent = data.message || 'Unable to execute signature.';
-          btn.disabled = false;
+          statusEl.classList.add('error');
+          statusEl.textContent = data.message || 'Unable to execute signature. Please verify your token.';
+          submitBtn.disabled = false;
         }
       } catch (err) {
-        status.classList.add('error');
-        status.textContent = 'Network error submitting signature. Please try again.';
-        btn.disabled = false;
+        statusEl.classList.add('error');
+        statusEl.textContent = 'Connection error submitting signature. Please try again.';
+        submitBtn.disabled = false;
       }
-    }
+    });
+
+    /* Ambient Cosmic Starfield */
+    (function () {
+      const canvas = document.getElementById('space-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      const stars = Array.from({ length: 220 }, () => ({
+        x: (Math.random() - 0.5) * 2.4,
+        y: (Math.random() - 0.5) * 2.4,
+        z: Math.random() * 1.0 + 0.05,
+        size: Math.random() * 1.6 + 0.4,
+        tint: Math.random() > 0.75 ? '#a5b4fc' : Math.random() > 0.85 ? '#f9a8d4' : '#ffffff'
+      }));
+
+      let last = performance.now();
+      function draw(now) {
+        const dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        ctx.clearRect(0, 0, width, height);
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+        const focal = Math.min(width, height) * 0.75;
+
+        for (const s of stars) {
+          s.z -= dt * 0.024;
+          if (s.z <= 0.03) {
+            s.x = (Math.random() - 0.5) * 2.4;
+            s.y = (Math.random() - 0.5) * 2.4;
+            s.z = 1.0;
+          }
+          const sx = cx + (s.x / s.z) * focal;
+          const sy = cy + (s.y / s.z) * focal;
+          if (sx < -40 || sx > width + 40 || sy < -40 || sy > height + 40) continue;
+          const depthFactor = 1 - s.z;
+          ctx.globalAlpha = Math.min(0.95, depthFactor * 1.15);
+          ctx.fillStyle = s.tint;
+          ctx.beginPath();
+          ctx.arc(sx, sy, Math.max(0.4, s.size * (0.35 + depthFactor * 1.35)) * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    })();
   </script>
 </body>
 </html>
