@@ -163,18 +163,18 @@
       color: var(--text-muted);
       max-width: 720px;
       margin: 0 auto;
-      font-size: 1.25rem;
+      font-size: 1.45rem;
     }
 
     /* Wide, Bold 3D Star Wars Crawl Stage */
     .crawl-stage {
       position: relative;
       width: 100%;
-      max-width: 2000px;
+      max-width: 1500px;
       height: 680px;
       margin: 12px auto 24px;
       overflow: hidden;
-      perspective: 950px;
+      perspective: 1500px;
       pointer-events: none;
       -webkit-mask-image: linear-gradient(
         to bottom,
@@ -312,12 +312,42 @@
       box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
     }
 
-    @media (max-width: 640px) {
+   @media (max-width: 500px) {
+      .container {
+        padding: 5px 6px 5px;
+      }
+
       .crawl-stage {
         height: 540px;
-        perspective: 1000px;
+        perspective: 2500px;
       }
+
+      .crawl-content {
+        left: 0;
+        right: 0;
+        width: 100%;
+        padding: 0 10px;
+      }
+
+      .crawl-episode {
+        font-size: clamp(1.75rem, 6.8vw, 2.35rem) !important;
+        letter-spacing: 0.1em;
+      }
+
+      .crawl-main-title {
+        font-size: clamp(3.2rem, 12.5vw, 4.6rem) !important;
+        letter-spacing: 0.05em;
+        margin-bottom: 1.8rem;
+      }
+
+      .crawl-era {
+        font-size: clamp(1.4rem, 5.6vw, 1.9rem) !important;
+        letter-spacing: 0.08em;
+      }
+
       .crawl-chapter p {
+        font-size: clamp(1.9rem, 7.2vw, 2.5rem) !important;
+        line-height: 1.52;
         text-align: left;
       }
     }
