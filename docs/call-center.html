@@ -1,1 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Call Center Pathways | Universal Hands, LLC</title>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #000000;
+      --card-bg: rgba(16, 14, 38, 0.8);
+      --card-border: rgba(139, 92, 246, 0.36);
+      --accent: #8b5cf6;
+      --accent-soft: #c4b5fd;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+      background-color: #000000;
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.65;
+    }
+
+    .space-backdrop {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(88, 92, 230, 0.13) 0%, rgba(28, 22, 68, 0.05) 38%, #000000 75%),
+        #000000;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #space-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+      pointer-events: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(8, 10, 24, 0.82);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.25);
+    }
+
+    .nav-wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      background: rgba(139, 92, 246, 0.1);
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+      background: rgba(139, 92, 246, 0.26);
+      border-color: rgba(196, 181, 253, 0.45);
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 46px 20px 72px;
+      text-align: center;
+    }
+
+    .hero-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .kicker {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(196, 181, 253, 0.35);
+      color: var(--accent-soft);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.15;
+      margin: 0 0 14px;
+      color: #ffffff;
+    }
+
+    .lead {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .centered-section {
+      margin-bottom: 36px;
+    }
+
+    .section-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 20px;
+    }
+
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-rows: auto;
+      gap: 24px;
+      text-align: left;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 30px 26px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      grid-row: auto;
+    }
+
+    .partner-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+    }
+
+    .glass-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      margin: 8px 0 10px;
+      font-size: 1.48rem;
+      color: #ffffff;
+    }
+
+    .glass-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin: 0 0 16px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .feature-list li {
+      margin-bottom: 8px;
+    }
+
+    .feature-list li::before {
+      content: "• ";
+      color: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.32);
+    }
+
+    .btn-primary:hover {
+      background: #7c3aed;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(139, 92, 246, 0.16);
+      color: #ede9fe;
+      border: 1px solid rgba(196, 181, 253, 0.35);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(139, 92, 246, 0.3);
+      color: #ffffff;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      padding-top: 18px;
+      border-top: 1px solid rgba(139, 92, 246, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="space-backdrop"></div>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" title="Return to Main Hub">
+        <span class="brand-dot"></span>
+        <span>UNIVERSAL HANDS, LLC</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="about.html">About Us</a>
+        <a href="diagnostic.html">Covenant Finance</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-header">
+      <span class="kicker">Remote Operations &amp; Support Network</span>
+      <h1>Virtual Call Center Pathways</h1>
+      <p class="lead">
+        Compare our two remote independent contractor pathways and choose the structure that fits your home-office schedule and goals.
+      </p>
+    </div>
+
+    <div class="centered-section">
+      <div class="section-heading">Independent Contractor Pathways</div>
+
+      <section class="partners-grid" aria-label="Remote Work Platforms">
+        <!-- Partner 1: Arise Virtual Solutions -->
+        <article class="glass-card">
+          <div class="card-top">
+            <span class="partner-tag">Partner Network</span>
+            <h2>Arise® Virtual Solutions</h2>
+            <p>
+              Provide inbound customer support, technical troubleshooting, and sales assistance for major national brands directly from your home office.
+            </p>
+            <ul class="feature-list">
+              <li>Choose your own client programs and self-selected work blocks</li>
+              <li>Operate as an independent 1099 contractor under Universal Hands, LLC</li>
+              <li>Ideal for stay-at-home parents, military families, retirees, and students</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="Arise.html">
+            Explore Arise Pathway &rarr;
+          </a>
+        </article>
+
+        <!-- Partner 2: Working Solutions -->
+        <article class="glass-card">
+          <div class="card-top">
+            <span class="partner-tag">Independent Network</span>
+            <h2>Working Solutions®</h2>
+            <p>
+              Explore additional on-demand remote customer service, travel, healthcare, and retail support programs through a separate, established virtual network.
+            </p>
+            <ul class="feature-list">
+              <li>Independent contractor opportunities across diverse U.S. industries</li>
+              <li>Flexible scheduling built around your availability</li>
+              <li>Direct application and qualification through the Working Solutions portal</li>
+            </ul>
+          </div>
+          <a class="btn btn-secondary" href="wsol.html">
+            Explore Working Solutions &rarr;
+          </a>
+        </article>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div>Universal Hands, LLC &bull; Virtual Call Center &amp; Operations &bull; Est. 2014</div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('space-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      const stars = Array.from({ length: 220 }, () => ({
+        x: (Math.random() - 0.5) * 2.4,
+        y: (Math.random() - 0.5) * 2.4,
+        z: Math.random() * 1.0 + 0.05,
+        size: Math.random() * 1.6 + 0.4,
+        tint: Math.random() > 0.75 ? '#a5b4fc' : Math.random() > 0.85 ? '#f9a8d4' : '#ffffff'
+      }));
+
+      let last = performance.now();
+      function draw(now) {
+        const dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        ctx.clearRect(0, 0, width, height);
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+        const focal = Math.min(width, height) * 0.75;
+
+        for (const s of stars) {
+          s.z -= dt * 0.024;
+          if (s.z <= 0.03) {
+            s.x = (Math.random() - 0.5) * 2.4;
+            s.y = (Math.random() - 0.5) * 2.4;
+            s.z = 1.0;
+          }
+          const sx = cx + (s.x / s.z) * focal;
+          const sy = cy + (s.y / s.z) * focal;
+          if (sx < -40 || sx > width + 40 || sy < -40 || sy > height + 40) continue;
+          const depthFactor = 1 - s.z;
+          ctx.globalAlpha = Math.min(0.95, depthFactor * 1.15);
+          ctx.fillStyle = s.tint;
+          ctx.beginPath();
+          ctx.arc(sx, sy, Math.max(0.4, s.size * (0.35 + depthFactor * 1.35)) * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>
