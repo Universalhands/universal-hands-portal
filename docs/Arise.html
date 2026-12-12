@@ -14,8 +14,8 @@
   <style>
     :root {
       --bg-void: #000000;
-      --card-bg: rgba(16, 14, 38, 0.8);
-      --card-border: rgba(139, 92, 246, 0.36);
+      --card-bg: transparent;
+      --card-border: transparent;
       --accent: #8b5cf6;
       --accent-soft: #c4b5fd;
       --text-main: #f8fafc;
@@ -65,7 +65,6 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       background: rgba(8, 10, 24, 0.82);
-      border-bottom: 1px solid rgba(139, 92, 246, 0.25);
     }
 
     .nav-wrap {
@@ -196,14 +195,13 @@
       transform: translateY(-1px);
     }
 
+    /* Transparent Main Card Without Border or Drop Shadow */
     .glass-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--card-border);
+      background: transparent;
+      border: none;
+      box-shadow: none;
       border-radius: 22px;
       padding: 32px 28px;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7);
       margin-bottom: 28px;
       text-align: center;
     }
@@ -249,24 +247,25 @@
       font-weight: 700;
     }
 
-    /* Embedded AI Concierge Box Inside Main Card (Expandable — No Inner Scrollbar) */
+    /* Transparent AI Concierge Box — Center Aligned */
     .ai-concierge-box {
-      background: rgba(9, 8, 24, 0.86);
-      border: 1px solid rgba(139, 92, 246, 0.34);
+      background: transparent;
+      border: none;
       border-radius: 16px;
       padding: 18px;
       margin: 0 auto 24px;
       max-width: 680px;
-      text-align: left;
+      text-align: center;
     }
 
     .ai-concierge-header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 12px;
       padding-bottom: 10px;
-      border-bottom: 1px solid rgba(139, 92, 246, 0.22);
     }
 
     .ai-concierge-title {
@@ -290,9 +289,9 @@
     .ai-messages {
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 14px;
       margin-bottom: 14px;
-      padding-right: 4px;
     }
 
     .ai-msg {
@@ -301,17 +300,17 @@
       font-size: 0.9rem;
       line-height: 1.55;
       max-width: 88%;
+      align-self: center;
+      text-align: center;
     }
 
     .ai-msg.bot {
-      align-self: flex-start;
       background: rgba(139, 92, 246, 0.16);
       border: 1px solid rgba(196, 181, 253, 0.28);
       color: #f1f5f9;
     }
 
     .ai-msg.user {
-      align-self: flex-end;
       background: #7c3aed;
       color: #ffffff;
     }
@@ -319,6 +318,7 @@
     .ai-chips {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 7px;
       margin-bottom: 12px;
     }
@@ -342,8 +342,10 @@
 
     .ai-input-row {
       display: flex;
+      justify-content: center;
       gap: 10px;
-      margin-top: 6px;
+      max-width: 540px;
+      margin: 6px auto 0;
     }
 
     .ai-input-row input {
@@ -355,6 +357,7 @@
       color: #ffffff;
       font-family: inherit;
       font-size: 0.92rem;
+      text-align: center;
       outline: none;
     }
 
@@ -505,7 +508,6 @@
       color: var(--text-dim);
       font-size: 0.82rem;
       padding-top: 18px;
-      border-top: 1px solid rgba(139, 92, 246, 0.2);
     }
   </style>
 </head>
