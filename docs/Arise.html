@@ -793,12 +793,19 @@
         desc.textContent = 'Enter your details below to log your registration with Universal Hands, LLC and proceed to the Arise portal.';
         submitBtn.textContent = 'Save & Proceed to Arise Portal ↗';
         renderTurnstileWidget('ops-turnstile-wrap');
-      } else {
+     } else {
         actionInput.value = 'confirm_74716';
         title.textContent = 'Confirm Client Certification';
         desc.textContent = 'Completed client certification? Enter your registered email and single-use UH-XXXX verification code to request your Statement of Work (SOW).';
         submitBtn.textContent = 'Verify Certification';
-        document.getElementById('ops-turnstile-wrap').innerHTML = '';
+        if (typeof turnstile !== 'undefined' && TURNSTILE_SITE_KEY) {
+          const wrap = document.getElementById('ops-turnstile-wrap');
+          wrap.innerHTML = '';
+          opsWidgetId = turnstile.render('#ops-turnstile-wrap', {
+            sitekey: TURNSTILE_SITE_KEY,
+            theme: 'dark'
+          });
+        }
       }
 
       modal.classList.add('active');
