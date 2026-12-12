@@ -234,7 +234,7 @@
       padding: 0;
       color: var(--text-muted);
       font-size: 0.92rem;
-      max-width: 620px;
+      max-width: 640px;
     }
 
     .feature-list li {
@@ -551,9 +551,9 @@
         Select recognized national brand programs, build self-scheduled work blocks around your life, and receive guided onboarding through Universal Hands, LLC.
       </p>
       <ul class="feature-list">
-        <li>Choose your own client programs and flexible servicing intervals</li>
-        <li>Operate as an independent 1099-NEC contractor with bi-weekly ACH settlements</li>
-        <li>Dedicated onboarding guidance, certification tracking, and contractor support</li>
+        <li>Step 1–2: Register with Universal Hands, link to Service Partner ID 74716 on Arise, and sign your Master Agreement before class</li>
+        <li>Step 3–4: Complete client certification, verify your UH-XXXX code, and sign your Client Schedule A (transparent net pay after percentage fee)</li>
+        <li>Step 5: Complete your W-9 &amp; 1099-NEC setup for bi-weekly direct deposit payouts as an independent 1099 contractor</li>
       </ul>
 
       <!-- AI Recruiting & Onboarding Concierge -->
@@ -790,13 +790,13 @@
       if (isRegister) {
         actionInput.value = 'register_lead';
         title.textContent = 'Register with Universal Hands, LLC';
-        desc.textContent = 'Enter your details below to log your registration with Universal Hands, LLC and proceed to the Arise portal.';
+        desc.textContent = 'Enter your details to log your registration with Universal Hands, LLC (Service Partner ID: 74716). Once linked in Arise, you will sign your Master Contractor Agreement before starting client certification.';
         submitBtn.textContent = 'Save & Proceed to Arise Portal ↗';
         renderTurnstileWidget('ops-turnstile-wrap');
      } else {
         actionInput.value = 'confirm_74716';
         title.textContent = 'Confirm Client Certification';
-        desc.textContent = 'Completed client certification? Enter your registered email and single-use UH-XXXX verification code to request your Statement of Work (SOW).';
+        desc.textContent = 'Completed client certification? Enter your registered email and single-use UH-XXXX verification code to unlock your Client Schedule A Addendum.';
         submitBtn.textContent = 'Verify Certification';
         if (typeof turnstile !== 'undefined' && TURNSTILE_SITE_KEY) {
           const wrap = document.getElementById('ops-turnstile-wrap');
@@ -872,9 +872,15 @@
             closeOpsModal();
           }, 1100);
         } else {
-          statusEl.textContent = data.message || 'Certification verified! Our team will send your SOW agreement shortly.';
+          statusEl.textContent = data.message || 'Certification verified! Our team will send your Client Schedule A shortly.';
           e.target.reset();
-          setTimeout(closeOpsModal, 2200);
+          if (data.signUrl) {
+            setTimeout(() => {
+              window.location.href = data.signUrl;
+            }, 1200);
+          } else {
+            setTimeout(closeOpsModal, 2200);
+          }
         }
       } catch (err) {
         statusEl.classList.add('error');
