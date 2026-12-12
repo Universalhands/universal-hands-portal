@@ -384,15 +384,7 @@
           <span class="sow-val" id="disp-client">—</span>
         </div>
         <div class="sow-row">
-          <span class="sow-label">Gross SOW Rate</span>
-          <span class="sow-val" id="disp-gross">—</span>
-        </div>
-        <div class="sow-row">
-          <span class="sow-label">IBO Service Fee</span>
-          <span class="sow-val" id="disp-fee">—</span>
-        </div>
-        <div class="sow-row">
-          <span class="sow-label">Net Contractor Rate</span>
+          <span class="sow-label">Your Net Pay Rate (After Percentage Fee)</span>
           <span class="sow-val" id="disp-net" style="color:#a7f3d0;">—</span>
         </div>
         <div class="sow-row">
@@ -406,15 +398,15 @@
       </div>
 
       <div class="terms-box">
-        <h3>Key Independent Contractor &amp; Flow-Down Provisions</h3>
+        <h3>Key Plain-English Work Agreement Summary</h3>
         <p>
-          1. <strong>Independent Contractor Status (1099-NEC):</strong> Contractor is engaged by Universal Hands, LLC as an independent business contractor and not as an employee, agent, or partner. Contractor is solely responsible for federal, state, and self-employment taxes.
+1. <strong>Independent Contractor Status (1099-NEC):</strong> Your agreement is directly with Universal Hands, LLC as an independent business contractor—not an employee of Universal Hands, Arise, or the Client. You choose your own work blocks in StarMatic®, use your own equipment, and handle your own taxes.
         </p>
         <p>
-          2. <strong>Client SOW Flow-Down &amp; Compliance:</strong> Contractor agrees to fulfill all servicing, quality assurance, equipment, hardwired Ethernet, clean-desk, and data privacy (PII/PCI/HIPAA) obligations governing the selected client program.
+2. <strong>Immediate Security, Clean Desk &amp; 12-Hour Incident Notice:</strong> Confidentiality, Clean Desk, Zero-Capture, and no-bypass rules apply immediately upon signing (covering both training/certification and live servicing). You must notify Universal Hands within 12 hours if your device is lost/stolen or customer data may be exposed.
         </p>
         <p>
-          3. <strong>Settlement &amp; Service Fees:</strong> Universal Hands, LLC remits bi-weekly ACH contractor settlements following client invoice realization, less the flat/scheduled administrative service fee stated in Schedule A above.
+3. <strong>Net Pay &amp; Percentage Fee:</strong> Universal Hands deducts a percentage-based platform and administrative fee before payout. The Net Pay Rate shown in Schedule A is your final take-home pay rate, paid bi-weekly via direct deposit after verified work blocks settle.
         </p>
       </div>
 
@@ -425,6 +417,13 @@
         </div>
 
         <div class="sig-preview" id="sig-preview">Your electronic signature preview will appear here</div>
+
+        <label class="consent-row">
+          <input type="checkbox" id="eligibilityConsent" required />
+          <span>
+            I confirm that I am legally authorized to work in the United States, live in an approved state, and will notify <strong>Universal Hands, LLC</strong> within 12 hours of any suspected security or data incident.
+          </span>
+        </label>
 
         <label class="consent-row">
           <input type="checkbox" id="esignConsent" required />
@@ -450,7 +449,7 @@
 
     const params = new URLSearchParams(window.location.search);
     const paramEmail = (params.get('email') || '').trim();
-    const paramToken = (params.get('token') || '').trim().toUpperCase();
+    const paramToken = (params.get('code') || params.get('token') || '').trim().toUpperCase();
 
     if (paramEmail) document.getElementById('lookupEmail').value = paramEmail;
     if (paramToken) document.getElementById('lookupToken').value = paramToken;
@@ -485,12 +484,10 @@
           return;
         }
 
-        const c = data.contract || data;
+        const c = data.contractor || data.contract || data;
         document.getElementById('disp-name').textContent = c.fullName || '—';
         document.getElementById('disp-email-state').textContent = `${email} (${c.state || 'US'})`;
         document.getElementById('disp-client').textContent = c.clientName || c.clientProgram || 'Standard Client Program';
-        document.getElementById('disp-gross').textContent = c.grossRate || 'Per Schedule A';
-        document.getElementById('disp-fee').textContent = c.serviceFee || 'Per Schedule A';
         document.getElementById('disp-net').textContent = c.netPayRate || c.netRate || 'Per Schedule A';
         document.getElementById('disp-hours').textContent = c.minHours || 'Per Client SOW';
         document.getElementById('disp-req').textContent = c.clientRequirements || 'Windows 10/11 PC, Ethernet, USB Headset';
@@ -524,6 +521,7 @@
       const email = document.getElementById('lookupEmail').value.trim();
       const token = document.getElementById('lookupToken').value.trim().toUpperCase();
       const signature = document.getElementById('typedSignature').value.trim();
+      const eligibilityAttested = document.getElementById('eligibilityConsent').checked;
 
       statusEl.className = 'status-msg';
       statusEl.textContent = 'Executing agreement and generating final PDF...';
@@ -538,13 +536,16 @@
             email: email,
             token: token,
             signature: signature,
+            eligibilityAttested: eligibilityAttested,
             userAgent: navigator.userAgent
           })
         });
         const data = await res.json();
 
         if (data.status === 'success') {
-          statusEl.textContent = `Executed! Audit ID: ${data.auditId || 'Recorded'}. Check your email for your signed PDF and W-9 onboarding instructions.`;
+          statusEl.textContent = data.isPreCertMaster
+            ? `Master Agreement Executed! Audit ID: ${data.auditId || 'Recorded'}. You are cleared for certification—check your email for next steps.`
+            : `Executed! Audit ID: ${data.auditId || 'Recorded'}. Check your email for your signed PDF and W-9 onboarding instructions.`;
           submitBtn.textContent = 'Agreement Executed ✓';
         } else {
           statusEl.classList.add('error');
