@@ -384,20 +384,6 @@
     if (paramEmail) document.getElementById('lookupEmail').value = paramEmail;
     if (paramToken) document.getElementById('lookupToken').value = paramToken;
 
-    document.getElementById('typedSignature').addEventListener('input', (e) => {
-      const val = e.target.value.trim();
-      document.getElementById('sig-preview').textContent = val || 'Your electronic signature preview will appear here';
-    });
-
-   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyl0urgecsQJdoIq0J7qrAokgH4NAzjDZbNFBoVK5ZFtuWTploMDgVnvnb9awksFf_Q/exec';
-
-    const params = new URLSearchParams(window.location.search);
-    const paramEmail = (params.get('email') || '').trim();
-    const paramToken = (params.get('code') || params.get('token') || '').trim().toUpperCase();
-
-    if (paramEmail) document.getElementById('lookupEmail').value = paramEmail;
-    if (paramToken) document.getElementById('lookupToken').value = paramToken;
-
     function bindSignFormEvents() {
       const sigInput = document.getElementById('typedSignature');
       const sigPreview = document.getElementById('sig-preview');
