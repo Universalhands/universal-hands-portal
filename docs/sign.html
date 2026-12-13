@@ -367,7 +367,7 @@
     </section>
 
     <!-- Step 2: Review & E-Sign -->
-    <section class="glass-card" id="sign-card" style="display:none;">
+    <section class="glass-card" id="sign-card" style="display:none;"></section>
       <h2>Step 2: Review Terms &amp; Execute Signature</h2>
 
       <div class="sow-summary">
@@ -459,11 +459,84 @@
       document.getElementById('sig-preview').textContent = val || 'Your electronic signature preview will appear here';
     });
 
+   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyl0urgecsQJdoIq0J7qrAokgH4NAzjDZbNFBoVK5ZFtuWTploMDgVnvnb9awksFf_Q/exec';
+
+    const params = new URLSearchParams(window.location.search);
+    const paramEmail = (params.get('email') || '').trim();
+    const paramToken = (params.get('code') || params.get('token') || '').trim().toUpperCase();
+
+    if (paramEmail) document.getElementById('lookupEmail').value = paramEmail;
+    if (paramToken) document.getElementById('lookupToken').value = paramToken;
+
+    function bindSignFormEvents() {
+      const sigInput = document.getElementById('typedSignature');
+      const sigPreview = document.getElementById('sig-preview');
+      if (sigInput && sigPreview) {
+        sigInput.addEventListener('input', (e) => {
+          const val = e.target.value.trim();
+          sigPreview.textContent = val || 'Your electronic signature preview will appear here';
+        });
+      }
+
+      const signForm = document.getElementById('sign-form');
+      if (signForm) {
+        signForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const statusEl = document.getElementById('sign-status');
+          const submitBtn = document.getElementById('sign-submit-btn');
+          const email = document.getElementById('lookupEmail').value.trim();
+          const token = document.getElementById('lookupToken').value.trim().toUpperCase();
+          const signature = document.getElementById('typedSignature').value.trim();
+          const eligibilityAttested = document.getElementById('eligibilityConsent').checked;
+
+          statusEl.className = 'status-msg';
+          statusEl.textContent = 'Executing agreement and recording audit signature...';
+          submitBtn.disabled = true;
+
+          try {
+            const res = await fetch(APPS_SCRIPT_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'submit_esignature',
+                email: email,
+                token: token,
+                signature: signature,
+                eligibilityAttested: eligibilityAttested,
+                userAgent: navigator.userAgent
+              })
+            });
+            const data = await res.json();
+
+            if (data.status === 'success') {
+              statusEl.textContent = data.isPreCertMaster
+                ? `Master Agreement Executed! Audit ID: ${data.auditId || 'Recorded'}. You are cleared for certification—check your email for next steps.`
+                : `Executed! Audit ID: ${data.auditId || 'Recorded'}. Check your email for W-9 onboarding instructions.`;
+              submitBtn.textContent = 'Agreement Executed ✓';
+              setTimeout(() => {
+                document.getElementById('sign-card').innerHTML =
+                  `<h2>Agreement Executed (${data.auditId || 'Recorded'})</h2><p style="color:#cbd5e1;">This single-use signing session is now closed and locked. Check your email for your next onboarding step.</p>`;
+              }, 2200);
+            } else {
+              statusEl.classList.add('error');
+              statusEl.textContent = data.message || 'Unable to execute signature. Please verify your token.';
+              submitBtn.disabled = false;
+            }
+          } catch (err) {
+            statusEl.classList.add('error');
+            statusEl.textContent = 'Connection error submitting signature. Please try again.';
+            submitBtn.disabled = false;
+          }
+        });
+      }
+    }
+
     async function fetchAgreement(email, token) {
       const statusEl = document.getElementById('lookup-status');
       const btn = document.getElementById('lookup-btn');
+      const signCard = document.getElementById('sign-card');
       statusEl.className = 'status-msg';
-      statusEl.textContent = 'Retrieving agreement details...';
+      statusEl.textContent = 'Verifying credentials and loading restricted agreement...';
       btn.disabled = true;
 
       try {
@@ -478,23 +551,19 @@
         });
         const data = await res.json();
 
-        if (data.status !== 'success') {
+        if (data.status !== 'success' || !data.html) {
+          signCard.style.display = 'none';
+          signCard.innerHTML = '';
           statusEl.classList.add('error');
-          statusEl.textContent = data.message || 'Unable to verify email and signing token.';
+          statusEl.textContent = data.message || 'Access denied: invalid, expired, or already-signed link.';
           return;
         }
 
-        const c = data.contractor || data.contract || data;
-        document.getElementById('disp-name').textContent = c.fullName || '—';
-        document.getElementById('disp-email-state').textContent = `${email} (${c.state || 'US'})`;
-        document.getElementById('disp-client').textContent = c.clientName || c.clientProgram || 'Standard Client Program';
-        document.getElementById('disp-net').textContent = c.netPayRate || c.netRate || 'Per Schedule A';
-        document.getElementById('disp-hours').textContent = c.minHours || 'Per Client SOW';
-        document.getElementById('disp-req').textContent = c.clientRequirements || 'Windows 10/11 PC, Ethernet, USB Headset';
-
-        statusEl.textContent = 'Agreement loaded. Review Schedule A and sign below.';
-        document.getElementById('sign-card').style.display = 'block';
-        document.getElementById('sign-card').scrollIntoView({ behavior: 'smooth' });
+        signCard.innerHTML = data.html;
+        signCard.style.display = 'block';
+        bindSignFormEvents();
+        statusEl.textContent = 'Verified. Review your full agreement below and execute your signature.';
+        signCard.scrollIntoView({ behavior: 'smooth' });
       } catch (err) {
         statusEl.classList.add('error');
         statusEl.textContent = 'Connection error retrieving agreement. Please try again.';
@@ -513,51 +582,6 @@
     if (paramEmail && paramToken) {
       fetchAgreement(paramEmail, paramToken);
     }
-
-    document.getElementById('sign-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const statusEl = document.getElementById('sign-status');
-      const submitBtn = document.getElementById('sign-submit-btn');
-      const email = document.getElementById('lookupEmail').value.trim();
-      const token = document.getElementById('lookupToken').value.trim().toUpperCase();
-      const signature = document.getElementById('typedSignature').value.trim();
-      const eligibilityAttested = document.getElementById('eligibilityConsent').checked;
-
-      statusEl.className = 'status-msg';
-      statusEl.textContent = 'Executing agreement and generating final PDF...';
-      submitBtn.disabled = true;
-
-      try {
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'submit_esignature',
-            email: email,
-            token: token,
-            signature: signature,
-            eligibilityAttested: eligibilityAttested,
-            userAgent: navigator.userAgent
-          })
-        });
-        const data = await res.json();
-
-        if (data.status === 'success') {
-          statusEl.textContent = data.isPreCertMaster
-            ? `Master Agreement Executed! Audit ID: ${data.auditId || 'Recorded'}. You are cleared for certification—check your email for next steps.`
-            : `Executed! Audit ID: ${data.auditId || 'Recorded'}. Check your email for your signed PDF and W-9 onboarding instructions.`;
-          submitBtn.textContent = 'Agreement Executed ✓';
-        } else {
-          statusEl.classList.add('error');
-          statusEl.textContent = data.message || 'Unable to execute signature. Please verify your token.';
-          submitBtn.disabled = false;
-        }
-      } catch (err) {
-        statusEl.classList.add('error');
-        statusEl.textContent = 'Connection error submitting signature. Please try again.';
-        submitBtn.disabled = false;
-      }
-    });
 
     /* Ambient Cosmic Starfield */
     (function () {
