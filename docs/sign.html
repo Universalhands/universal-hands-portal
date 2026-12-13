@@ -68,7 +68,8 @@
     }
 
     .nav-wrap {
-      max-width: 960px;
+      width: 96%;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
@@ -112,7 +113,8 @@
     .container {
       position: relative;
       z-index: 2;
-      max-width: 820px;
+      width: 96%;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 40px 20px 72px;
     }
@@ -133,57 +135,58 @@
     .lead {
       font-size: 0.98rem;
       color: var(--text-muted);
-      max-width: 640px;
+      max-width: 720px;
       margin: 0 auto;
     }
 
     .glass-card {
+      width: 100%;
       background: var(--card-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--card-border);
       border-radius: 20px;
-      padding: 28px 24px;
+      padding: 32px 30px;
       box-shadow: 0 22px 55px rgba(0, 0, 0, 0.75);
       margin-bottom: 24px;
     }
 
     .glass-card h2 {
       font-family: 'Space Grotesk', sans-serif;
-      margin: 0 0 12px;
-      font-size: 1.28rem;
+      margin: 0 0 14px;
+      font-size: 1.32rem;
       color: #ffffff;
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .form-group label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--text-muted);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .form-group input[type="text"],
     .form-group input[type="email"] {
       width: 100%;
-      padding: 11px 13px;
+      padding: 12px 14px;
       border-radius: 10px;
       border: 1px solid rgba(139, 92, 246, 0.4);
       background: rgba(255, 255, 255, 0.06);
       color: #ffffff;
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       outline: none;
     }
 
@@ -219,20 +222,21 @@
     }
 
     .sow-summary {
+      width: 100%;
       background: rgba(10, 9, 26, 0.85);
       border: 1px solid rgba(139, 92, 246, 0.32);
       border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 18px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
     }
 
     .sow-row {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
-      padding: 8px 0;
+      gap: 16px;
+      padding: 9px 0;
       border-bottom: 1px solid rgba(139, 92, 246, 0.16);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
     .sow-row:last-child {
@@ -251,60 +255,64 @@
     }
 
     .terms-box {
-      background: rgba(8, 7, 20, 0.9);
-      border: 1px solid rgba(139, 92, 246, 0.25);
-      border-radius: 12px;
-      padding: 16px;
-      max-height: 240px;
+      width: 100%;
+      background: rgba(8, 7, 20, 0.92);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 14px;
+      padding: 24px 28px;
+      max-height: 540px;
       overflow-y: auto;
-      font-size: 0.86rem;
+      font-size: 0.92rem;
+      line-height: 1.65;
       color: var(--text-muted);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .terms-box h3 {
       margin: 0 0 8px;
-      font-size: 0.95rem;
+      font-size: 1rem;
       color: #ffffff;
     }
 
     .consent-row {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 12px;
       background: rgba(139, 92, 246, 0.12);
       border: 1px solid rgba(196, 181, 253, 0.3);
       border-radius: 12px;
-      padding: 13px 14px;
+      padding: 14px 16px;
       margin-bottom: 16px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       color: #e2e8f0;
+      cursor: pointer;
     }
 
     .consent-row input[type="checkbox"] {
       margin-top: 3px;
       accent-color: var(--accent);
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       flex-shrink: 0;
     }
 
     .sig-preview {
+      width: 100%;
       font-family: 'Georgia', serif;
       font-style: italic;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       color: #ddd6fe;
-      padding: 10px 14px;
+      padding: 12px 16px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px dashed rgba(196, 181, 253, 0.35);
-      margin-bottom: 16px;
-      min-height: 48px;
+      margin-bottom: 18px;
+      min-height: 52px;
     }
 
     .status-msg {
-      margin-top: 12px;
-      font-size: 0.9rem;
+      margin-top: 14px;
+      font-size: 0.92rem;
       font-weight: 600;
       color: #6ee7b7;
     }
@@ -319,6 +327,13 @@
       font-size: 0.82rem;
       padding-top: 18px;
       border-top: 1px solid rgba(139, 92, 246, 0.2);
+    }
+
+    @media (max-width: 640px) {
+      .glass-card { padding: 22px 16px; }
+      .terms-box { padding: 16px 14px; }
+      .sow-row { flex-direction: column; gap: 4px; }
+      .sow-val { text-align: left; }
     }
   </style>
 </head>
@@ -341,7 +356,7 @@
       <span class="badge-pill">Independent Contractor Execution</span>
       <h1>Independent Contractor Agreement &amp; Schedule A</h1>
       <p class="lead">
-        Verify your credentials below to review your client Statement of Work (Schedule A) terms and execute your agreement with Universal Hands, LLC.
+        Verify your credentials below to review your agreement terms and execute your electronic signature with Universal Hands, LLC.
       </p>
     </div>
 
@@ -360,14 +375,14 @@
           </div>
         </div>
         <button type="submit" class="btn btn-primary" id="lookup-btn">
-          Retrieve Agreement &amp; Schedule A
+          Retrieve Agreement
         </button>
         <div class="status-msg" id="lookup-status"></div>
       </form>
     </section>
 
     <!-- Step 2: Review & E-Sign -->
-  <section class="glass-card" id="sign-card" style="display:none;"></section>
+    <section class="glass-card" id="sign-card" style="display:none;"></section>
 
     <footer class="site-footer">
       <div>Universal Hands, LLC &bull; Virtual Call Center &amp; Operations &bull; Est. 2014</div>
@@ -406,7 +421,7 @@
           const eligibilityAttested = document.getElementById('eligibilityConsent').checked;
 
           statusEl.className = 'status-msg';
-          statusEl.textContent = 'Executing agreement and recording audit signature...';
+          statusEl.textContent = 'Executing agreement, generating signed PDF, and recording audit signature...';
           submitBtn.disabled = true;
 
           try {
@@ -418,6 +433,7 @@
                 email: email,
                 token: token,
                 signature: signature,
+                typedSignature: signature,
                 eligibilityAttested: eligibilityAttested,
                 userAgent: navigator.userAgent
               })
@@ -425,14 +441,33 @@
             const data = await res.json();
 
             if (data.status === 'success') {
+              const downloadBtnHtml = data.pdfDownloadUrl
+                ? `<div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:12px;">
+                     <a href="${data.pdfDownloadUrl}" target="_blank" rel="noopener"
+                        style="display:inline-flex;align-items:center;gap:6px;background:#10b981;color:#052e16;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">
+                       &#11015; Download Signed Copy (PDF)
+                     </a>
+                     <a href="${data.taxPortalUrl || 'https://www.universalhands.com/Arise.html'}"
+                        style="display:inline-flex;align-items:center;gap:6px;background:#8b5cf6;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">
+                       Continue to Next Step &#8599;
+                     </a>
+                   </div>`
+                : '';
+
               statusEl.textContent = data.isPreCertMaster
-                ? `Master Agreement Executed! Audit ID: ${data.auditId || 'Recorded'}. You are cleared for certification—check your email for next steps.`
-                : `Executed! Audit ID: ${data.auditId || 'Recorded'}. Check your email for W-9 onboarding instructions.`;
+                ? `Master Agreement Executed! Audit ID: ${data.auditId || 'Recorded'}.`
+                : `Agreement & Schedule A Executed! Audit ID: ${data.auditId || 'Recorded'}.`;
               submitBtn.textContent = 'Agreement Executed ✓';
+
               setTimeout(() => {
-                document.getElementById('sign-card').innerHTML =
-                  `<h2>Agreement Executed (${data.auditId || 'Recorded'})</h2><p style="color:#cbd5e1;">This single-use signing session is now closed and locked. Check your email for your next onboarding step.</p>`;
-              }, 2200);
+                document.getElementById('sign-card').innerHTML = `
+                  <h2>Agreement Executed (${data.auditId || 'Recorded'})</h2>
+                  <p style="color:#cbd5e1; line-height:1.65;">
+                    This single-use signing session is now closed and locked. A signed PDF copy has also been emailed to you for your records.
+                  </p>
+                  ${downloadBtnHtml}
+                `;
+              }, 900);
             } else {
               statusEl.classList.add('error');
               statusEl.textContent = data.message || 'Unable to execute signature. Please verify your token.';
