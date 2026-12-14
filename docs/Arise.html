@@ -554,7 +554,7 @@
       </p>
       <ul class="feature-list">
         <li>Step 1–2: Register with Universal Hands, link to Service Partner ID 74716 on Arise, and sign your Master Agreement before class</li>
-        <li>Step 3–4: Complete client certification, verify your UH-XXXX code, and sign your Client Schedule A (transparent net pay after percentage fee)</li>
+        <li>Step 3–4: Complete client certification, verify your XX-XXXX code, and sign your Client Schedule A (transparent net pay after percentage fee)</li>
         <li>Step 5: Complete your W-9 &amp; 1099-NEC setup for bi-weekly direct deposit payouts as an independent 1099 contractor</li>
       </ul>
 
@@ -641,8 +641,8 @@
   </datalist> 
 </div>
 <div class="form-group" id="group-cert-code" style="display:none;">
-  <label for="certCode">Certification Verification Code (UH-XXXX)</label>
-  <input type="text" id="certCode" name="certCode" placeholder="UH-XXXX" style="text-transform:uppercase;" />
+  <label for="certCode">Certification Verification Code (XX-XXXX)</label>
+  <input type="text" id="certCode" name="certCode" placeholder="XX-XXXX" style="text-transform:uppercase;" />
 </div>
 <div class="turnstile-wrap" id="ops-turnstile-wrap"></div>
 <button type="submit" class="btn btn-primary" style="width:100%;" id="ops-submit-btn">Continue</button>
@@ -798,7 +798,7 @@
      } else {
         actionInput.value = 'confirm_74716';
         title.textContent = 'Confirm Client Certification';
-        desc.textContent = 'Completed client certification? Enter your registered email and single-use UH-XXXX verification code to unlock your Client Schedule A Addendum.';
+        desc.textContent = 'Completed client certification? Enter your registered email and single-use XX-XXXX verification code to unlock your Client Schedule A Addendum.';
         submitBtn.textContent = 'Verify Certification';
         if (typeof turnstile !== 'undefined' && TURNSTILE_SITE_KEY) {
           const wrap = document.getElementById('ops-turnstile-wrap');
