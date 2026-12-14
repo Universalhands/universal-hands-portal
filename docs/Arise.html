@@ -200,26 +200,15 @@
       }
     });
 
-    <!-- AI Recruiting & Onboarding Concierge -->
-      <div class="ai-concierge-box">
-        <div class="ai-concierge-header">
-          <span class="ai-concierge-title">
-            <span class="ai-live-dot"></span>
-            Universal Hands AI Concierge
-          </span>
-          <span style="font-size:0.75rem; color:var(--text-dim);">24/7 Candidate Assistant</span>
-        </div>
-
-        <!-- ADD THIS MISSING BLOCK BACK IN -->
-        <div class="ai-messages" id="ai-messages">
-          <div class="ai-msg bot welcome-msg">Welcome to <strong>Universal Hands, LLC</strong>—an official Arise Virtual Solutions Service Partner since 2015 (also featuring direct referral access to Working Solutions). Ask me anything about partnering with us on Arise, PC/headset requirements, eligible states, or how to register.</div>
-        </div>
-
-        <form class="ai-input-row" id="ai-form">
-          <input type="text" id="ai-input" placeholder="Ask about equipment, states, or onboarding..." required />
-          <button type="submit" class="btn btn-primary" id="ai-send-btn">Ask</button>
-        </form>
-      </div>
+    /* AI Concierge */
+    function appendAiMsg(role, text) {
+      const box = document.getElementById('ai-messages');
+      if (!box) return null;
+      const div = document.createElement('div');
+      div.className = 'ai-msg ' + role;
+      div.textContent = text;
+      box.appendChild(div);
+      return div;
     }
 
     function askAiChip(question) {
@@ -235,12 +224,14 @@
       if (!question) return;
 
       const box = document.getElementById('ai-messages');
-      box.querySelectorAll('.ai-msg:not(.welcome-msg)').forEach(el => el.remove());
+      if (box) {
+        box.querySelectorAll('.ai-msg:not(.welcome-msg)').forEach(el => el.remove());
+      }
 
       appendAiMsg('user', question);
       const botBubble = appendAiMsg('bot', 'Thinking...');
       input.value = '';
-      sendBtn.disabled = true;
+      if (sendBtn) sendBtn.disabled = true;
 
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
@@ -254,13 +245,13 @@
         });
         const data = await res.json();
         const reply = data.answer || data.reply || data.message || 'Please email uni.hands.llc@gmail.com or click Contact Us below.';
-        botBubble.textContent = reply;
+        if (botBubble) botBubble.textContent = reply;
         aiHistory.push({ role: 'user', text: question });
         aiHistory.push({ role: 'model', text: reply });
       } catch (err) {
-        botBubble.textContent = 'Connection error—please try again or click "Contact Us" below.';
+        if (botBubble) botBubble.textContent = 'Connection error—please try again or click "Contact Us" below.';
       } finally {
-        sendBtn.disabled = false;
+        if (sendBtn) sendBtn.disabled = false;
       }
     });
 
