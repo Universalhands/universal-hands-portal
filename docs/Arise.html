@@ -898,6 +898,7 @@
       div.className = 'ai-msg ' + role;
       div.textContent = text;
       box.appendChild(div);
+      return div;
     }
 
     function askAiChip(question) {
@@ -912,9 +913,36 @@
       const question = input.value.trim();
       if (!question) return;
 
+      // Clear previous question & answer (keeps only the initial welcome message)
+      const box = document.getElementById('ai-messages');
+      box.querySelectorAll('.ai-msg:not(.welcome-msg)').forEach(el => el.remove());
+
       appendAiMsg('user', question);
+      const botBubble = appendAiMsg('bot', 'Thinking...');
       input.value = '';
       sendBtn.disabled = true;
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'ai_concierge',
+            question: question,
+            history: aiHistory
+          })
+        });
+        const data = await res.json();
+        const reply = data.answer || data.reply || data.message || 'Please email uni.hands.llc@gmail.com or click Contact Us below.';
+        botBubble.textContent = reply;
+        aiHistory.push({ role: 'user', text: question });
+        aiHistory.push({ role: 'model', text: reply });
+      } catch (err) {
+        botBubble.textContent = 'Connection error—please try again or click "Contact Us" below.';
+      } finally {
+        sendBtn.disabled = false;
+      }
+    });
 
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
