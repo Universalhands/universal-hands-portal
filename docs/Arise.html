@@ -200,14 +200,26 @@
       }
     });
 
-    /* AI Concierge (Single Active Q&A — Previous Question Disappears on New Ask) */
-    function appendAiMsg(role, text) {
-      const box = document.getElementById('ai-messages');
-      const div = document.createElement('div');
-      div.className = 'ai-msg ' + role;
-      div.textContent = text;
-      box.appendChild(div);
-      return div;
+    <!-- AI Recruiting & Onboarding Concierge -->
+      <div class="ai-concierge-box">
+        <div class="ai-concierge-header">
+          <span class="ai-concierge-title">
+            <span class="ai-live-dot"></span>
+            Universal Hands AI Concierge
+          </span>
+          <span style="font-size:0.75rem; color:var(--text-dim);">24/7 Candidate Assistant</span>
+        </div>
+
+        <!-- ADD THIS MISSING BLOCK BACK IN -->
+        <div class="ai-messages" id="ai-messages">
+          <div class="ai-msg bot welcome-msg">Welcome to <strong>Universal Hands, LLC</strong>—an official Arise Virtual Solutions Service Partner since 2015 (also featuring direct referral access to Working Solutions). Ask me anything about partnering with us on Arise, PC/headset requirements, eligible states, or how to register.</div>
+        </div>
+
+        <form class="ai-input-row" id="ai-form">
+          <input type="text" id="ai-input" placeholder="Ask about equipment, states, or onboarding..." required />
+          <button type="submit" class="btn btn-primary" id="ai-send-btn">Ask</button>
+        </form>
+      </div>
     }
 
     function askAiChip(question) {
