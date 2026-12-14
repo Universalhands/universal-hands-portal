@@ -222,22 +222,22 @@
     }
 
     .glass-card p {
-  color: var(--text-muted);
-  font-size: 1.05rem;
-  line-height: 1.65;
-  max-width: 680px;
-  margin: 0 auto 20px;
-}
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      max-width: 680px;
+      margin: 0 auto 20px;
+    }
 
-.feature-list {
-  list-style: none;
-  margin: 0 auto 24px;
-  padding: 0;
-  color: var(--text-muted);
-  font-size: 1rem;
-  line-height: 1.6;
-  max-width: 660px;
-}
+    .feature-list {
+      list-style: none;
+      margin: 0 auto 24px;
+      padding: 0;
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      max-width: 660px;
+    }
 
     .feature-list li {
       margin-bottom: 8px;
@@ -624,29 +624,29 @@
           <input type="tel" id="phone" name="phone" />
         </div>
         <div class="form-group" id="group-state">
-  <label for="state">State of Residence</label>
-  <input type="text" id="state" name="state" list="eligible-states" placeholder="e.g., GA, TX, FL" maxlength="2" autocomplete="off" oninput="this.value = this.value.toUpperCase()" />
-  <datalist id="eligible-states">
-    <option value="AL"><option value="AK"><option value="AZ"><option value="AR">
-    <option value="CO"><option value="DE"><option value="ID"><option value="IL"> 
-    <option value="GA"><option value="HI"><option value="KS"><option value="KY">
-    <option value="IN"><option value="IA"><option value="MI"><option value="MN">
-    <option value="LA"><option value="ME"><option value="MT"><option value="NE">
-    <option value="MS"><option value="MO"><option value="NJ"><option value="NM">
-    <option value="NV"><option value="NH"><option value="OH"><option value="OK">
-    <option value="NC"><option value="ND"><option value="SC"><option value="SD">
-    <option value="PA"><option value="RI"><option value="UT"><option value="VT">
-    <option value="TN"><option value="TX"><option value="WV"><option value="WY">
-    <option value="VA"><option value="WA"><option value="FL">
-  </datalist> 
-</div>
-<div class="form-group" id="group-cert-code" style="display:none;">
-  <label for="certCode">Certification Verification Code (XX-XXXX)</label>
-  <input type="text" id="certCode" name="certCode" placeholder="XX-XXXX" style="text-transform:uppercase;" />
-</div>
-<div class="turnstile-wrap" id="ops-turnstile-wrap"></div>
-<button type="submit" class="btn btn-primary" style="width:100%;" id="ops-submit-btn">Continue</button>
-<div class="form-status" id="ops-status"></div>
+          <label for="state">State of Residence</label>
+          <input type="text" id="state" name="state" list="eligible-states" placeholder="e.g., GA, TX, FL" maxlength="2" autocomplete="off" oninput="this.value = this.value.toUpperCase()" />
+          <datalist id="eligible-states">
+            <option value="AL"><option value="AK"><option value="AZ"><option value="AR">
+            <option value="CO"><option value="DE"><option value="ID"><option value="IL"> 
+            <option value="GA"><option value="HI"><option value="KS"><option value="KY">
+            <option value="IN"><option value="IA"><option value="MI"><option value="MN">
+            <option value="LA"><option value="ME"><option value="MT"><option value="NE">
+            <option value="MS"><option value="MO"><option value="NJ"><option value="NM">
+            <option value="NV"><option value="NH"><option value="OH"><option value="OK">
+            <option value="NC"><option value="ND"><option value="SC"><option value="SD">
+            <option value="PA"><option value="RI"><option value="UT"><option value="VT">
+            <option value="TN"><option value="TX"><option value="WV"><option value="WY">
+            <option value="VA"><option value="WA"><option value="FL">
+          </datalist> 
+        </div>
+        <div class="form-group" id="group-cert-code" style="display:none;">
+          <label for="certCode">Certification Verification Code (XX-XXXX)</label>
+          <input type="text" id="certCode" name="certCode" placeholder="XX-XXXX" style="text-transform:uppercase;" />
+        </div>
+        <div class="turnstile-wrap" id="ops-turnstile-wrap"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="ops-submit-btn">Complete Registration</button>
+        <div class="form-status" id="ops-status"></div>
       </form>
     </div>
   </div>
@@ -692,10 +692,10 @@
   <script>
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyl0urgecsQJdoIq0J7qrAokgH4NAzjDZbNFBoVK5ZFtuWTploMDgVnvnb9awksFf_Q/exec';
     const TURNSTILE_SITE_KEY = '0x4AAAAAAGqQ7UgagyoWyxBi';
-    const ARISE_REGISTER_URL = 'https://oauth.arise.com/account/Register?returnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Darise_r2c4%26redirect_uri%3Dhttps%253A%252F%252Fregister.arise.com%252Fsignin-oidc%26response_type%3Dcode%26scope%3Dopenid%2520read%2520write%26state%3D56882b7c28ef4fb29ded68523df70b6d%26code_challenge%3D3zzqhXoCm-SCWIXQGFMxlbQNMhdofVEDdhrTHYD5mWc%26code_challenge_method%3DS256%26acr_values%3Dregister%25253afalse%25253butm_code%25253aarisewkfmh_lk_2015-3-3_generalcta%25253bcountry%25253aus%25253breferral%25253aundefined%26response_mode%3Dquery';
 
     let opsOpenedAt = Date.now();
     let contactOpenedAt = Date.now();
+    let opsWidgetId = null;
     const aiHistory = [];
 
     function renderTurnstileWidget(containerId) {
@@ -792,10 +792,10 @@
       if (isRegister) {
         actionInput.value = 'register_lead';
         title.textContent = 'Register with Universal Hands, LLC';
-        desc.textContent = 'Thank you for your interest in joining Universal Hands, LLC. After filling out your details below please check your email or spam folder for further instruction to start the journey with us. We look forward to working with you';
-        submitBtn.textContent = 'Save & Proceed to Arise Portal ↗';
+        desc.textContent = 'Thank you for your interest in joining Universal Hands, LLC. After filling out your details below please check your email or spam folder for further instruction and your direct Arise® Portal link to start the journey with us. We look forward to working with you.';
+        submitBtn.textContent = 'Complete Registration';
         renderTurnstileWidget('ops-turnstile-wrap');
-     } else {
+      } else {
         actionInput.value = 'confirm_74716';
         title.textContent = 'Confirm Client Certification';
         desc.textContent = 'Completed client certification? Enter your registered email and single-use XX-XXXX verification code to unlock your Client Schedule A Addendum.';
@@ -867,12 +867,11 @@
         }
 
         if (action === 'register_lead') {
-          statusEl.textContent = 'Registered! Check your email for your onboarding details. Opening Arise...';
+          statusEl.textContent = 'Registered! Check your email for your welcome instructions and Arise® Portal link.';
           e.target.reset();
           setTimeout(() => {
-            window.open(ARISE_REGISTER_URL, '_blank', 'noopener,noreferrer');
             closeOpsModal();
-          }, 1100);
+          }, 2500);
         } else {
           statusEl.textContent = data.message || 'Certification verified! Our team will send your Client Schedule A shortly.';
           e.target.reset();
