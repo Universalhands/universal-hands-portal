@@ -266,37 +266,91 @@
       </div>
     </div>
 
-    <section id="diagnostic-form-shell" class="glass-shell">
-      <iframe
-        id="diagnostic-form-frame"
-        class="form-frame"
-        src="https://docs.google.com/forms/d/e/1FAIpQLSd49NIDAzIkiconxS5GZq5q_qZfd5-BPYuw7aFR7uVrsxIGPw/viewform?embedded=true"
-        frameborder="0"
-        marginheight="0"
-        marginwidth="0"
-        scrolling="no"
-        title="Find Your Best-Fit Accounting Setup Form"
-      >Loading Diagnostic Form…</iframe>
-    </section>
+    <script>
+    (function () {
+      // Paste the deployed Web App /exec URL from your Six Questions Apps Script project:
+      const DIAGNOSTIC_SCRIPT_URL = 'YOUR_SIX_QUESTIONS_APPS_SCRIPT_EXEC_URL';
+
+      const form = document.getElementById('native-diagnostic-form');
+      const btn = document.getElementById('diag-submit-btn');
+      const statusEl = document.getElementById('diag-status');
+      const shell = document.getElementById('diagnostic-form-shell');
+
+      if (!form) return;
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.style.opacity = '0.65';
+        statusEl.style.color = '#c4b5fd';
+        statusEl.textContent = 'Analyzing your setup and sending your Chart of Accounts roadmap...';
+
+        const payload = {
+          action: 'diagnostic_submit',
+          fullName: document.getElementById('diag-name').value.trim(),
+          email: document.getElementById('diag-email').value.trim(),
+          industry: document.getElementById('diag-industry').value,
+          volume: document.getElementById('diag-volume').value,
+          currentSetup: document.getElementById('diag-current').value,
+          goal: document.getElementById('diag-goal').value.trim()
+        };
+
+        try {
+          const res = await fetch(DIAGNOSTIC_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+
+          if (data.status === 'success' || data.ok) {
+            form.innerHTML = `
+              <div style="padding: 20px; border-radius: 14px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.45); text-align: left;">
+                <h3 style="margin: 0 0 8px; color: #6ee7b7; font-family: 'Space Grotesk', sans-serif;">&#10003; Diagnostic Complete — Check Your Inbox</h3>
+                <p style="margin: 0 0 14px; color: #e2e8f0; font-size: 0.94rem;">
+                  We sent your recommended platform match and introductory <strong>Chart of Accounts roadmap</strong> to <strong>${payload.email}</strong>.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                  <a href="/studio/" class="btn btn-violet">Explore COA Studio &rarr;</a>
+                  <a href="https://sites.google.com/view/universalhands/paid-discovery" target="_blank" rel="noopener noreferrer"
+                     style="display: inline-flex; align-items: center; padding: 12px 18px; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.16); color: #bae6fd; font-weight: 700; font-size: 0.9rem; text-decoration: none;">
+                    Book Paid Discovery &#8599;
+                  </a>
+                </div>
+              </div>
+            `;
+            shell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            throw new Error(data.message || 'Submission could not be processed.');
+          }
+        } catch (err) {
+          statusEl.style.color = '#fca5a5';
+          statusEl.textContent = err.message || 'Network error. Please try again.';
+          btn.disabled = false;
+          btn.style.opacity = '1';
+        }
+      });
+    })();
+  </script>
   </main>
 
   <script>
     /* Auto-Scroll Back to Top of Form When Google Form Advances or Submits */
-    (function () {
-      const formFrame = document.getElementById('diagnostic-form-frame');
-      const formShell = document.getElementById('diagnostic-form-shell');
-      let iframeLoads = 0;
+    <script>
+  (function () {
+    const formFrame = document.getElementById('diagnostic-form-frame');
+    const formShell = document.getElementById('diagnostic-form-shell');
+    let iframeLoads = 0;
 
-      if (formFrame && formShell) {
-        formFrame.addEventListener('load', () => {
-          iframeLoads += 1;
-          // Skip the initial page load; scroll smoothly to top of form on Next/Submit
-          if (iframeLoads > 1) {
-            formShell.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      }
-    })();
+    if (formFrame && formShell) {
+      formFrame.addEventListener('load', () => {
+        iframeLoads += 1;
+        if (iframeLoads > 1) {
+          formShell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+  })();
 
     /* Frozen Static Cosmic Starfield & Galaxies Background (Form Input Page) */
     (function () {
