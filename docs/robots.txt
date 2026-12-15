@@ -1,1 +1,12 @@
+User-agent: *
+Disallow: /studio/
+Disallow: /sign/
+Disallow: /assets/
+Disallow: /icons/
+Disallow: /css/
+Disallow: /js/
+Disallow: /manifest.json
+Disallow: /sw.js
+Disallow: /CNAME
 
+Sitemap: https://universalhands.com/sitemap.xml
