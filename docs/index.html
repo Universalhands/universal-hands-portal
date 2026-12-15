@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bringing Convenience to you | Universal Hands, LLC</title>
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <link rel="manifest" href="/manifest.json" />  
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,7 +18,7 @@
       --accent-plasma: #ff4d79;
     }
 
-- {
+* {
       box-sizing: border-box;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -255,22 +256,22 @@
       const hudTarget = document.getElementById('hud-target');
 
       const SECTIONS = {
-  electron2: {
-    id: 'electron2',
-    title: 'About Us',
-    url: 'about.html'
-  },
-  electron1: {
-    id: 'electron1',
-    title: 'Virtual Call Center',
-    url: 'call-center.html'
-  },
-  electron3: {
-    id: 'electron3',
-    title: 'Covenant Finance',
-    url: 'diagnostic.html'
-  }
-};
+        electron2: {
+          id: 'electron2',
+          title: 'About Us',
+          url: '/about/'
+        },
+        electron1: {
+          id: 'electron1',
+          title: 'Virtual Call Center',
+          url: '/call-center/'
+        },
+        electron3: {
+          id: 'electron3',
+          title: 'Covenant Finance',
+          url: '/diagnostic/'
+        }
+      };
 
       const grainCanvas = document.createElement('canvas');
       grainCanvas.width = 96;
