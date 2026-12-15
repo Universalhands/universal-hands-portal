@@ -569,12 +569,12 @@
 
   <header class="site-header">
     <div class="nav-wrap">
-      <a class="brand" href="Welcome">
+      <a class="brand" href="/">
         <span class="brand-dot"></span>
         <span>UNIVERSAL HANDS, LLC</span>
       </a>
       <nav class="nav-links">
-        <a href="/diagnostic">&larr; Tech Stack Diagnostic</a>
+        <a href="/diagnostic/">&larr; Tech Stack Diagnostic</a>
         <button type="button" id="mode-indicator" class="mode-btn" onclick="toggleAdvisorMode()" title="Click to lock or unlock Advisor Workbench">
           Advisor Workbench
         </button>
@@ -597,7 +597,7 @@
         <button type="button" class="ind-btn active" onclick="loadTemplate('service', this)">Service &amp; Consulting COA</button>
         <button type="button" class="ind-btn" onclick="loadTemplate('inventory', this)">Product &amp; Inventory / COGS COA</button>
       </div>
-      <a href="https://universalhands.com/paid-discovery.html" class="btn-paid-portal">
+      <a href="/diagnostic/" class="btn-paid-portal paid-discovery-link">
         Book Paid Discovery / Continue to Paid Services &#8599;
       </a>
     </div>
@@ -623,7 +623,7 @@
           <div id="gate-status" class="gate-status"></div>
 
           <div class="gate-divider">
-            <a href="https://universalhands.com/paid-discovery.html" class="btn-paid-portal">
+            <a href="/diagnostic/" class="btn-paid-portal paid-discovery-link">
               Book Paid Discovery / Continue to Paid Services &#8599;
             </a>
 
@@ -904,7 +904,7 @@
     /* COA Studio & Domain Verification Logic */
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzj9BHl-up6kxmz-a51mMFtLseWpnITlLhhm-baYRsg-907x2jhP_ZA3p09eoMpY9N-/exec";
     const ADVISOR_KEY = "UH-ADVISOR-2026";
-    const PAID_DISCOVERY_URL = "https://universalhands.com/paid-discovery.html";
+    const PAID_DISCOVERY_URL = "/diagnostic/";
 
     const TEMPLATES = {
       service: [
@@ -932,17 +932,27 @@
 
     function renderTable() {
       const tbody = document.getElementById("coa-tbody");
-      tbody.innerHTML = currentRows
-        .map(
-          (r) => `
-          <tr>
-            <td class="code-col">${r.code}</td>
-            <td class="name-col">${r.name}</td>
-            <td>${r.cat}</td>
-            <td>${r.desc}</td>
-          </tr>`
-        )
-        .join("");
+      const rows = currentRows.map((r) => {
+        const tr = document.createElement("tr");
+
+        const tdCode = document.createElement("td");
+        tdCode.className = "code-col";
+        tdCode.textContent = r.code;
+
+        const tdName = document.createElement("td");
+        tdName.className = "name-col";
+        tdName.textContent = r.name;
+
+        const tdCat = document.createElement("td");
+        tdCat.textContent = r.cat;
+
+        const tdDesc = document.createElement("td");
+        tdDesc.textContent = r.desc;
+
+        tr.append(tdCode, tdName, tdCat, tdDesc);
+        return tr;
+      });
+      tbody.replaceChildren(...rows);
     }
 
     function loadTemplate(key, btn) {
@@ -1054,20 +1064,29 @@
       document.getElementById("new-desc").value = "";
     }
 
+    function escapeCsvCell(val) {
+      return `"${String(val || "").replace(/"/g, '""')}"`;
+    }
+
     function exportCoaCsv() {
       const csv = ["Account Code,Account Name,Category,Operational Purpose"]
-        .concat(currentRows.map((r) => `"${r.code}","${r.name}","${r.cat}","${r.desc}"`))
+        .concat(currentRows.map((r) => [r.code, r.name, r.cat, r.desc].map(escapeCsvCell).join(",")))
         .join("\n");
-      const blob = new Blob([csv], { type: "text/csv" });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = "Universal_Hands_COA.csv";
       a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     (function initStudio() {
       renderTable();
+      document.querySelectorAll(".paid-discovery-link").forEach((link) => {
+        link.href = PAID_DISCOVERY_URL;
+      });
+
       const params = new URLSearchParams(window.location.search);
       const ref = params.get("ref");
       const client = params.get("client");
