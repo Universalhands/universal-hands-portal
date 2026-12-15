@@ -378,9 +378,14 @@
       box-shadow: 0 6px 20px rgba(139, 92, 246, 0.32);
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: #7c3aed;
       transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
     .btn-secondary {
@@ -502,8 +507,8 @@
         <span>UNIVERSAL HANDS, LLC</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="/about">About Us</a>
-        <a href="/diagnostic">Covenant Finance</a>
+        <a href="/about/">About Us</a>
+        <a href="/diagnostic/">Covenant Finance</a>
       </nav>
     </div>
   </header>
@@ -518,7 +523,7 @@
     </div>
 
     <div class="page-nav-bar">
-      <a class="back-pill" href="/wsol">
+      <a class="back-pill" href="/wsol/">
         Working Solutions &rarr;
       </a>
     </div>
@@ -532,8 +537,7 @@
       <ul class="feature-list">
         <li>Step 1–2: Register with Universal Hands and the Arise platform</li>
         <li>Step 3–4: Once properly registered, choose a client and complete client certification</li>
-        <li>Step 5: Complete your W-9 & 1099-NEC setup for bi-weekly direct deposit payouts as an independent 1099 contractor
-</li>
+        <li>Step 5: Complete your W-9 &amp; 1099-NEC setup for bi-weekly direct deposit payouts as an independent 1099 contractor</li>
       </ul>
 
       <div class="ai-concierge-box">
@@ -736,10 +740,12 @@
         } else {
           statusEl.classList.add('error');
           statusEl.textContent = data.message || 'Unable to send message right now.';
+          if (window.turnstile) window.turnstile.reset();
         }
       } catch (err) {
         statusEl.classList.add('error');
         statusEl.textContent = 'Connection error. Please email uni.hands.llc@gmail.com directly.';
+        if (window.turnstile) window.turnstile.reset();
       } finally {
         btn.disabled = false;
       }
@@ -864,6 +870,7 @@
       } catch (err) {
         statusEl.classList.add('error');
         statusEl.textContent = 'Error connecting to portal backend. Please try again.';
+        if (window.turnstile) window.turnstile.reset();
       } finally {
         submitBtn.disabled = false;
       }
