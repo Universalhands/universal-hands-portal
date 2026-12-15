@@ -1,4 +1,4 @@
-const CACHE_NAME = 'custom-domain-app-v1';
+const CACHE_NAME = 'custom-domain-app-v2';
 const ASSETS = [
   '/',
   '/index.html',
