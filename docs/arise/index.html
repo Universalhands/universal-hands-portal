@@ -840,6 +840,7 @@
         if (data.status !== 'success') {
           statusEl.classList.add('error');
           statusEl.textContent = data.message || 'Unable to verify submission.';
+          if (window.turnstile) window.turnstile.reset();
           return;
         }
 
