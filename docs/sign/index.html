@@ -441,13 +441,15 @@
             const data = await res.json();
 
             if (data.status === 'success') {
+              const safeAuditId = String(data.auditId || 'Recorded').replace(/[<>"'&]/g, '');
+              const nextUrl = data.taxPortalUrl || 'https://universalhands.com/arise/';
               const downloadBtnHtml = data.pdfDownloadUrl
                 ? `<div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:12px;">
-                     <a href="${data.pdfDownloadUrl}" target="_blank" rel="noopener"
+                     <a href="${encodeURI(data.pdfDownloadUrl)}" target="_blank" rel="noopener noreferrer"
                         style="display:inline-flex;align-items:center;gap:6px;background:#10b981;color:#052e16;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">
                        &#11015; Download Signed Copy (PDF)
                      </a>
-                     <a href="${data.taxPortalUrl || 'https://www.universalhands.com/arise'}"
+                     <a href="${encodeURI(nextUrl)}"
                         style="display:inline-flex;align-items:center;gap:6px;background:#8b5cf6;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">
                        Continue to Next Step &#8599;
                      </a>
@@ -455,19 +457,20 @@
                 : '';
 
               statusEl.textContent = data.isPreCertMaster
-                ? `Master Agreement Executed! Audit ID: ${data.auditId || 'Recorded'}.`
-                : `Agreement & Schedule A Executed! Audit ID: ${data.auditId || 'Recorded'}.`;
+                ? `Master Agreement Executed! Audit ID: ${safeAuditId}.`
+                : `Agreement & Schedule A Executed! Audit ID: ${safeAuditId}.`;
               submitBtn.textContent = 'Agreement Executed ✓';
 
               setTimeout(() => {
                 document.getElementById('sign-card').innerHTML = `
-                  <h2>Agreement Executed (${data.auditId || 'Recorded'})</h2>
+                  <h2>Agreement Executed (${safeAuditId})</h2>
                   <p style="color:#cbd5e1; line-height:1.65;">
                     This single-use signing session is now closed and locked. A signed PDF copy has also been emailed to you for your records.
                   </p>
                   ${downloadBtnHtml}
                 `;
               }, 900);
+            }
             } else {
               statusEl.classList.add('error');
               statusEl.textContent = data.message || 'Unable to execute signature. Please verify your token.';
