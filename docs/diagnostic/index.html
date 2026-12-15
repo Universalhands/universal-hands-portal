@@ -123,12 +123,6 @@
       background: rgba(139, 92, 246, 0.28);
     }
 
-    .nav-links a.bypass-pill {
-      border-color: rgba(56, 189, 248, 0.45);
-      background: rgba(56, 189, 248, 0.16);
-      color: #bae6fd;
-    }
-
     .container {
       max-width: 1080px;
       margin: 0 auto;
@@ -170,7 +164,6 @@
       margin: 0 auto 22px;
     }
 
-    /* Action Bar Positioned Directly Under Discovery Interview & Above Form */
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
@@ -203,7 +196,6 @@
       box-shadow: 0 14px 32px rgba(139, 92, 246, 0.48);
     }
 
-    /* Responsive Form Shell & Frame Fitted Without Inner Scrollbar */
     .glass-shell {
       width: min(100%, 676px);
       margin: 0 auto;
@@ -213,25 +205,9 @@
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--card-border);
       border-radius: 22px;
-      padding: clamp(8px, 1.8vw, 14px);
+      padding: clamp(22px, 3vw, 34px);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), 0 0 36px rgba(99, 102, 241, 0.14);
       overflow: hidden;
-    }
-
-    .form-frame {
-      display: block;
-      width: 100%;
-      height: 2650px;
-      border: none;
-      border-radius: 14px;
-      background: #0b0e23;
-      overflow: hidden;
-    }
-
-    @media (min-width: 720px) {
-      .form-frame {
-        height: 2300px;
-      }
     }
   </style>
 </head>
@@ -266,10 +242,105 @@
       </div>
     </div>
 
-    <script>
+    <section id="diagnostic-form-shell" class="glass-shell">
+      <h2 style="font-family: 'Space Grotesk', sans-serif; margin: 0 0 6px; font-size: 1.45rem; color: #f8fafc;">
+        Find Your Best-Fit Accounting Setup
+      </h2>
+      <p style="margin: 0 0 22px; font-size: 0.92rem; color: #cbd5e1;">
+        Answer five quick questions below to receive your matched platform, side-by-side comparison, and introductory Chart of Accounts roadmap by email.
+      </p>
+
+      <form id="native-diagnostic-form" style="display: grid; gap: 16px;">
+        <input type="text" id="diag-hp" name="website" autocomplete="off" tabindex="-1" style="display:none;" />
+
+        <div>
+          <label for="diag-q1" style="display: block; font-size: 0.82rem; font-weight: 600; color: #c4b5fd; margin-bottom: 6px;">1. How does your business make money? *</label>
+          <select id="diag-q1" required style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(139, 92, 246, 0.38); background: #0b0e23; color: #f8fafc; font-size: 0.92rem;">
+            <option value="">Select your primary revenue model...</option>
+            <option value="I sell services or bill for my expertise (Consulting, accounting, marketing, IT, and other professional services)">I sell services or bill for my expertise (Consulting, accounting, marketing, IT, and other professional services)</option>
+            <option value="I sell physical products or manage inventory (E-commerce, retail, wholesale, manufacturing, food &amp; beverage)">I sell physical products or manage inventory (E-commerce, retail, wholesale, manufacturing, food &amp; beverage)</option>
+            <option value="I run construction, trades, real estate, or field projects (Contractors, property management, repair and field services)">I run construction, trades, real estate, or field projects (Contractors, property management, repair and field services)</option>
+            <option value="I run a healthcare, personal care &amp; wellness, education, or entertainment business">I run a healthcare, personal care &amp; wellness, education, or entertainment business</option>
+            <option value="I run a nonprofit, religious organization, or grant- and member-funded group">I run a nonprofit, religious organization, or grant- and member-funded group</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="diag-q2" style="display: block; font-size: 0.82rem; font-weight: 600; color: #c4b5fd; margin-bottom: 6px;">2. Which operational workflow matters most to your business? *</label>
+          <select id="diag-q2" required style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(139, 92, 246, 0.38); background: #0b0e23; color: #f8fafc; font-size: 0.92rem;">
+            <option value="">Select your top workflow priority...</option>
+            <option value="Contracts &amp; proposals, billable time tracking, and invoicing clients on retainer">Contracts &amp; proposals, billable time tracking, and invoicing clients on retainer</option>
+            <option value="Inventory management, purchasing, and sales tracking across channels">Inventory management, purchasing, and sales tracking across channels</option>
+            <option value="Job &amp; project tracking, contractor 1099s, and progress invoicing">Job &amp; project tracking, contractor 1099s, and progress invoicing</option>
+            <option value="Staying tax-ready with clean financial reporting and compliance">Staying tax-ready with clean financial reporting and compliance</option>
+            <option value="Keeping business and personal money separate with simple invoicing &amp; billing">Keeping business and personal money separate with simple invoicing &amp; billing</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="diag-q3" style="display: block; font-size: 0.82rem; font-weight: 600; color: #c4b5fd; margin-bottom: 6px;">3. Besides you and your bookkeeper, who else needs access to your books? *</label>
+          <select id="diag-q3" required style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(139, 92, 246, 0.38); background: #0b0e23; color: #f8fafc; font-size: 0.92rem;">
+            <option value="">Select user access level...</option>
+            <option value="Just me (Solopreneur or single-member LLC)">Just me (Solopreneur or single-member LLC)</option>
+            <option value="1 to 5 team members (Small team needing basic permissions)">1 to 5 team members (Small team needing basic permissions)</option>
+            <option value="6 or more staff or department leads needing custom roles &amp; advanced permissions">6 or more staff or department leads needing custom roles &amp; advanced permissions</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="diag-q4" style="display: block; font-size: 0.82rem; font-weight: 600; color: #c4b5fd; margin-bottom: 6px;">4. What is the #1 headache you want your accounting software to solve first? *</label>
+          <select id="diag-q4" required style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(139, 92, 246, 0.38); background: #0b0e23; color: #f8fafc; font-size: 0.92rem;">
+            <option value="">Select primary goal...</option>
+            <option value="Connecting payroll &amp; time tracking, taxes, and my favorite business apps seamlessly">Connecting payroll &amp; time tracking, taxes, and my favorite business apps seamlessly</option>
+            <option value="Keeping monthly software costs as low as possible">Keeping monthly software costs as low as possible</option>
+            <option value="Getting paid faster with polished invoices and automatic payment reminders">Getting paid faster with polished invoices and automatic payment reminders</option>
+            <option value="Automating repetitive data entry, customer follow-ups, and inventory reorder alerts">Automating repetitive data entry, customer follow-ups, and inventory reorder alerts</option>
+            <option value="Financial collaboration across a larger team, or handling multiple currencies">Financial collaboration across a larger team, or handling multiple currencies</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="diag-q5" style="display: block; font-size: 0.82rem; font-weight: 600; color: #c4b5fd; margin-bottom: 6px;">5. What is your approximate annual revenue and monthly transaction volume? *</label>
+          <select id="diag-q5" required style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(139, 92, 246, 0.38); background: #0b0e23; color: #f8fafc; font-size: 0.92rem;">
+            <option value="">Select revenue &amp; volume stage...</option>
+            <option value="Under $250K/year and under 250 transactions/month (Micro / Starter stage)">Under $250K/year and under 250 transactions/month (Micro / Starter stage)</option>
+            <option value="$250K - $3M/year and 250 - 2,500 transactions/month (Growing Small Business)">$250K - $3M/year and 250 - 2,500 transactions/month (Growing Small Business)</option>
+            <option value="$3M - $10M/year and 2,500 - 10,000 transactions/month (Scale / Complex SMB)">$3M - $10M/year and 2,500 - 10,000 transactions/month (Scale / Complex SMB)</option>
+            <option value="Over $10M/year or 10,000+ transactions/month (Mid-Market / Multi-Entity)">Over $10M/year or 10,000+ transactions/month (Mid-Market / Multi-Entity)</option>
+          </select>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+          <div>
+            <label for="diag-name" style="display: block; font-size: 0.82rem; font-weight: 600; color: #c4b5fd; margin-bottom: 6px;">Business or Contact Name *</label>
+            <input id="diag-name" type="text" required placeholder="e.g., Apex Goods Co."
+              style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(139, 92, 246, 0.38); background: #0b0e23; color: #f8fafc; font-size: 0.92rem;" />
+          </div>
+          <div>
+            <label for="diag-email" style="display: block; font-size: 0.82rem; font-weight: 600; color: #c4b5fd; margin-bottom: 6px;">Business Email Address *</label>
+            <input id="diag-email" type="email" required placeholder="you@company.com"
+              style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(139, 92, 246, 0.38); background: #0b0e23; color: #f8fafc; font-size: 0.92rem;" />
+          </div>
+        </div>
+
+        <div>
+          <label for="diag-notes" style="display: block; font-size: 0.82rem; font-weight: 600; color: #c4b5fd; margin-bottom: 6px;">Optional: Share a quick note about what you are using right now</label>
+          <textarea id="diag-notes" rows="3" placeholder="e.g., Selling online via Shopify, switching from spreadsheets, or managing 1099 subcontractors..."
+            style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(139, 92, 246, 0.38); background: #0b0e23; color: #f8fafc; font-size: 0.92rem; font-family: inherit;"></textarea>
+        </div>
+
+        <button id="diag-submit-btn" type="submit" class="btn btn-violet" style="width: 100%; border: none; cursor: pointer; font-size: 0.98rem; margin-top: 6px;">
+          Generate My Free Diagnostic &amp; COA Roadmap &rarr;
+        </button>
+
+        <div id="diag-status" role="status" style="font-size: 0.9rem; text-align: center; min-height: 22px;"></div>
+      </form>
+    </section>
+  </main>
+
+  <script>
     (function () {
-      // Paste the deployed Web App /exec URL from your Six Questions Apps Script project:
-      const DIAGNOSTIC_SCRIPT_URL = 'YOUR_SIX_QUESTIONS_APPS_SCRIPT_EXEC_URL';
+      const DIAGNOSTIC_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIm9rpVt4bnEeKjBO0dxb_36ziJ3LlVuhXCFVLl5-2zNnzWx8Yk6LnpCsPJdbFtqAo/exec';
 
       const form = document.getElementById('native-diagnostic-form');
       const btn = document.getElementById('diag-submit-btn');
@@ -283,16 +354,18 @@
         btn.disabled = true;
         btn.style.opacity = '0.65';
         statusEl.style.color = '#c4b5fd';
-        statusEl.textContent = 'Analyzing your setup and sending your Chart of Accounts roadmap...';
+        statusEl.textContent = 'Analyzing your workflow and sending your Chart of Accounts roadmap...';
 
         const payload = {
-          action: 'diagnostic_submit',
+          honeypot: document.getElementById('diag-hp').value,
+          revAnswer: document.getElementById('diag-q1').value,
+          flowAnswer: document.getElementById('diag-q2').value,
+          teamAnswer: document.getElementById('diag-q3').value,
+          prioAnswer: document.getElementById('diag-q4').value,
+          scaleAnswer: document.getElementById('diag-q5').value,
           fullName: document.getElementById('diag-name').value.trim(),
           email: document.getElementById('diag-email').value.trim(),
-          industry: document.getElementById('diag-industry').value,
-          volume: document.getElementById('diag-volume').value,
-          currentSetup: document.getElementById('diag-current').value,
-          goal: document.getElementById('diag-goal').value.trim()
+          userNotes: document.getElementById('diag-notes').value.trim()
         };
 
         try {
@@ -303,15 +376,19 @@
           });
           const data = await res.json();
 
-          if (data.status === 'success' || data.ok) {
+          if (data.status === 'success') {
+            const safeEmail = payload.email.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const safeWinner = String(data.winnerName || 'Your Matched Platform').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const studioHref = data.studioUrl || '/studio/';
+
             form.innerHTML = `
-              <div style="padding: 20px; border-radius: 14px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.45); text-align: left;">
-                <h3 style="margin: 0 0 8px; color: #6ee7b7; font-family: 'Space Grotesk', sans-serif;">&#10003; Diagnostic Complete — Check Your Inbox</h3>
-                <p style="margin: 0 0 14px; color: #e2e8f0; font-size: 0.94rem;">
-                  We sent your recommended platform match and introductory <strong>Chart of Accounts roadmap</strong> to <strong>${payload.email}</strong>.
+              <div style="padding: 22px; border-radius: 14px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.45); text-align: left;">
+                <h3 style="margin: 0 0 8px; color: #6ee7b7; font-family: 'Space Grotesk', sans-serif;">&#10003; Diagnostic #${data.refNumber || ''} Complete — Check Your Inbox</h3>
+                <p style="margin: 0 0 12px; color: #e2e8f0; font-size: 0.95rem;">
+                  Your <strong>#1 Best-Fit Platform</strong> is <strong>${safeWinner}</strong>. We just sent your full side-by-side comparison and introductory <strong>Chart of Accounts roadmap</strong> to <strong>${safeEmail}</strong>.
                 </p>
-                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                  <a href="/studio/" class="btn btn-violet">Explore COA Studio &rarr;</a>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;">
+                  <a href="${studioHref}" class="btn btn-violet">Open COA Studio (1-Time Preview) &rarr;</a>
                   <a href="https://sites.google.com/view/universalhands/paid-discovery" target="_blank" rel="noopener noreferrer"
                      style="display: inline-flex; align-items: center; padding: 12px 18px; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.16); color: #bae6fd; font-weight: 700; font-size: 0.9rem; text-decoration: none;">
                     Book Paid Discovery &#8599;
@@ -331,26 +408,6 @@
         }
       });
     })();
-  </script>
-  </main>
-
-  <script>
-    /* Auto-Scroll Back to Top of Form When Google Form Advances or Submits */
-    <script>
-  (function () {
-    const formFrame = document.getElementById('diagnostic-form-frame');
-    const formShell = document.getElementById('diagnostic-form-shell');
-    let iframeLoads = 0;
-
-    if (formFrame && formShell) {
-      formFrame.addEventListener('load', () => {
-        iframeLoads += 1;
-        if (iframeLoads > 1) {
-          formShell.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-    }
-  })();
 
     /* Frozen Static Cosmic Starfield & Galaxies Background (Form Input Page) */
     (function () {
