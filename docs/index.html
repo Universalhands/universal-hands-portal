@@ -1,27 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="manifest" href="./manifest.json" />
-<meta name="theme-color" content="#000000" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="apple-mobile-web-app-title" content="Universal Hands" />
-<link rel="apple-touch-icon" href="/icons/icon-192.png" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bringing Convenience to you | Universal Hands, LLC</title>
-  <link rel="icon" type="image/x-icon" href="assets/favicon.ico?v=3" />
-  <link rel="shortcut icon" type="image/x-icon" href="assets/favicon.ico?v=3" />
-  <link rel="icon" type="image/png" href="assets/logo.png?v=3" />
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bringing Convenience to you | Universal Hands, LLC</title>
-  <link rel="shortcut icon" type="image/x-icon" href="assets/favicon.ico" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-void: #000000;
@@ -30,7 +17,7 @@
       --accent-plasma: #ff4d79;
     }
 
-    * {
+- {
       box-sizing: border-box;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -88,6 +75,80 @@
       font-family: 'Space Grotesk', sans-serif;
     }
 
+    /* Corner Coordinates Telemetry Overlay */
+    .coords-hud {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(165, 180, 252, 0.72);
+      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hud-corner {
+      position: fixed;
+      padding: 8px 12px;
+      line-height: 1.45;
+    }
+
+    .hud-tl {
+      top: 56px;
+      left: 16px;
+      border-top: 1px solid rgba(139, 92, 246, 0.45);
+      border-left: 1px solid rgba(139, 92, 246, 0.45);
+    }
+
+    .hud-tr {
+      top: 56px;
+      right: 16px;
+      text-align: right;
+      border-top: 1px solid rgba(139, 92, 246, 0.45);
+      border-right: 1px solid rgba(139, 92, 246, 0.45);
+    }
+
+    .hud-bl {
+      bottom: 68px;
+      left: 16px;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.45);
+      border-left: 1px solid rgba(139, 92, 246, 0.45);
+    }
+
+    .hud-br {
+      bottom: 68px;
+      right: 16px;
+      text-align: right;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.45);
+      border-right: 1px solid rgba(139, 92, 246, 0.45);
+    }
+
+    .hud-accent {
+      color: #38bdf8;
+    }
+
+    .hud-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    @media (max-width: 640px) {
+      .coords-hud {
+        font-size: 0.58rem;
+      }
+      .hud-bl, .hud-br {
+        bottom: 92px;
+      }
+    }
+
     /* Synchronized Fade-In & Fade-Out Veil (Locked to 1.15s Transition Rate) */
     #page-fade-veil {
       position: fixed;
@@ -113,7 +174,8 @@
       transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1);
     }
     body.transitioning-to-node #site-header,
-    body.transitioning-to-node #site-footer {
+    body.transitioning-to-node #site-footer,
+    body.transitioning-to-node .coords-hud {
       opacity: 0;
       pointer-events: none;
     }
@@ -125,6 +187,24 @@
 
   <div class="space-backdrop"></div>
   <canvas id="cosmic-stage" aria-label="Interactive UNI Cosmic Navigation Graphic"></canvas>
+
+  <!-- Corner Coordinates Telemetry HUD -->
+  <div class="coords-hud" aria-hidden="true">
+    <div class="hud-corner hud-tl">
+      <div><span class="hud-dot"></span>CORE_SYNC // ACTIVE</div>
+      <div>ORBIT_PHASE: <span id="hud-phase" class="hud-accent">000.0&deg;</span></div>
+    </div>
+    <div class="hud-corner hud-tr">
+      <div>NODE_ARRAY // 03.ONLINE</div>
+      <div>VEC: <span id="hud-vec" class="hud-accent">0000 : 0000</span></div>
+    </div>
+    <div class="hud-corner hud-bl">
+      <div>SYS // UNIVERSAL_HANDS_LLC</div>
+    </div>
+    <div class="hud-corner hud-br">
+      <div>TARGET: <span id="hud-target" class="hud-accent">SCANNING...</span></div>
+    </div>
+  </div>
 
   <header id="site-header" class="fixed top-0 left-0 right-0 z-20 flex items-center justify-center px-5 py-4 sm:px-8 pointer-events-none">
     <div class="flex items-center gap-2 sm:gap-3 pointer-events-auto">
@@ -170,16 +250,20 @@
       const beStillLabel = document.getElementById('be-still-label');
       const fadeVeil = document.getElementById('page-fade-veil');
 
+      const hudPhase = document.getElementById('hud-phase');
+      const hudVec = document.getElementById('hud-vec');
+      const hudTarget = document.getElementById('hud-target');
+
       const SECTIONS = {
         electron2: {
           id: 'electron2',
           title: 'About Us',
-          url: 'about.html'
+          url: 'About Us'
         },
         electron1: {
           id: 'electron1',
-          title: 'Virtual Call Center Pathways',
-          url: 'call-center.html'
+          title: 'Virtual Call Center',
+          url: 'Arise'
         },
         electron3: {
           id: 'electron3',
@@ -1407,6 +1491,25 @@
           );
         }
 
+        // Update Coordinates HUD readouts
+        if (hudPhase) {
+          const deg = (((electronTime * 0.34 + 0.35) * 180) / Math.PI) % 360;
+          const normDeg = deg < 0 ? deg + 360 : deg;
+          hudPhase.textContent = normDeg.toFixed(1).padStart(5, '0') + '°';
+        }
+        if (hudVec) {
+          const vx = pointer.active ? Math.max(0, Math.round(pointer.x)) : Math.round(cx);
+          const vy = pointer.active ? Math.max(0, Math.round(pointer.y)) : Math.round(cy);
+          hudVec.textContent = `${String(vx).padStart(4, '0')} : ${String(vy).padStart(4, '0')}`;
+        }
+        if (hudTarget) {
+          if (hoveredNodeId && SECTIONS[hoveredNodeId]) {
+            hudTarget.textContent = SECTIONS[hoveredNodeId].title.toUpperCase();
+          } else {
+            hudTarget.textContent = 'SCANNING...';
+          }
+        }
+
         updateHoveredNode();
         requestAnimationFrame(animate);
       }
@@ -1553,11 +1656,5 @@
       };
     })();
   </script>
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js');
-    });
-  }
-</script></body>
+</body>
 </html>
