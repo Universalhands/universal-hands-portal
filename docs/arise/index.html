@@ -741,7 +741,7 @@
         }
       } catch (err) {
         statusEl.classList.add('error');
-        statusEl.textContent = 'Connection error. Please email uni.hands.llc@gmail.com directly.';
+        statusEl.textContent = 'Connection error. Please email Support@universalhands.com directly.';
         if (window.turnstile) window.turnstile.reset();
       } finally {
         btn.disabled = false;
@@ -917,7 +917,7 @@
           })
         });
         const data = await res.json();
-        const reply = data.answer || data.reply || data.message || 'Please email uni.hands.llc@gmail.com or click Contact Us below.';
+        const reply = data.answer || data.reply || data.message || 'Please email Support@universalhands.com or click Contact Us below.';
         if (botBubble) botBubble.textContent = reply;
         aiHistory.push({ role: 'user', text: question });
         aiHistory.push({ role: 'model', text: reply });
