@@ -677,9 +677,13 @@
     const aiHistory = [];
 
     function renderTurnstileWidget(containerId) {
-      if (!TURNSTILE_SITE_KEY || !window.turnstile) return;
+      if (!TURNSTILE_SITE_KEY) return;
       const el = document.getElementById(containerId);
       if (!el) return;
+      if (!window.turnstile) {
+        setTimeout(() => renderTurnstileWidget(containerId), 150);
+        return;
+      }
       el.innerHTML = '';
       window.turnstile.render(el, { sitekey: TURNSTILE_SITE_KEY, theme: 'dark' });
     }
@@ -797,14 +801,7 @@
         title.textContent = 'Confirm Client Certification';
         desc.textContent = 'Completed client certification? Enter your registered email and single-use XX-XXXX verification code to unlock your Client Schedule A Addendum.';
         submitBtn.textContent = 'Verify Certification';
-        if (typeof turnstile !== 'undefined' && TURNSTILE_SITE_KEY) {
-          const wrap = document.getElementById('ops-turnstile-wrap');
-          wrap.innerHTML = '';
-          opsWidgetId = turnstile.render('#ops-turnstile-wrap', {
-            sitekey: TURNSTILE_SITE_KEY,
-            theme: 'dark'
-          });
-        }
+        renderTurnstileWidget('ops-turnstile-wrap');
       }
 
       modal.classList.add('active');
