@@ -13,8 +13,8 @@
   <style>
     :root {
       --bg-void: #000000;
-      --card-bg: rgba(16, 14, 38, 0.8);
-      --card-border: rgba(139, 92, 246, 0.36);
+      --card-bg: transparent;
+      --card-border: transparent;
       --accent: #8b5cf6;
       --accent-soft: #c4b5fd;
       --text-main: #f8fafc;
@@ -112,15 +112,15 @@
       font-weight: 600;
       padding: 8px 15px;
       border-radius: 999px;
-      border: 1px solid rgba(139, 92, 246, 0.25);
-      background: rgba(139, 92, 246, 0.1);
+      border: 1px solid transparent;
+      background: transparent;
       transition: all 0.2s ease;
     }
 
     .nav-links a:hover {
       color: #ffffff;
-      background: rgba(139, 92, 246, 0.26);
-      border-color: rgba(196, 181, 253, 0.45);
+      background: transparent;
+      border-color: transparent;
     }
 
     .container {
@@ -143,8 +143,8 @@
       display: inline-block;
       padding: 5px 13px;
       border-radius: 999px;
-      background: rgba(139, 92, 246, 0.16);
-      border: 1px solid rgba(196, 181, 253, 0.35);
+      background: transparent;
+      border: 1px solid transparent;
       color: var(--accent-soft);
       font-size: 0.74rem;
       font-weight: 700;
@@ -191,13 +191,13 @@
     }
 
     .glass-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--card-border);
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: none;
       border-radius: 22px;
       padding: 30px 26px;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7);
+      box-shadow: none;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
