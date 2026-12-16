@@ -535,10 +535,10 @@
         Select recognized national brand programs, build self-scheduled work blocks around your life, and receive guided onboarding through Universal Hands, LLC.
       </p>
       <ul class="feature-list">
-  <li><strong>Phase 1:</strong> Register with Universal Hands and the Arise® platform</li>
-  <li><strong>Phase 2:</strong> Sign your contractor agreements and complete client certifications</li>
-  <li><strong>Phase 3:</strong> Complete all required tax and direct deposit information</li>
-</ul>
+        <li><strong>Phase 1:</strong> Register with Universal Hands and the Arise® platform</li>
+        <li><strong>Phase 2:</strong> Sign your contractor agreements and complete client certifications</li>
+        <li><strong>Phase 3:</strong> Complete all required tax and direct deposit information</li>
+      </ul>
 
       <div class="ai-concierge-box">
         <div class="ai-concierge-header">
@@ -560,18 +560,18 @@
       </div>
 
       <div class="card-bottom">
-    <div class="btn-row">
-      <button type="button" class="btn btn-primary" onclick="openOpsModal('register')">
-        Register with Us &#8599;
-      </button>
-      <button type="button" class="btn btn-secondary" onclick="openOpsModal('confirm')">
-        Confirm Certification
-      </button>
-      <button type="button" class="btn btn-secondary" onclick="openContactModal()">
-        Contact Us
-      </button>
-    </div>
-  </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="openOpsModal('register')">
+            Register with Us &#8599;
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="openOpsModal('confirm')">
+            Confirm Certification
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="openContactModal()">
+            Contact Us
+          </button>
+        </div>
+      </div>
     </article>
 
     <footer class="site-footer">
@@ -696,6 +696,23 @@
     function closeContactModal() {
       document.getElementById('contact-modal').classList.remove('active');
     }
+
+    // Auto-open pre-filled Contact Us modal ONLY for pre-Affiliation Agreement applicants
+    (function () {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('contact') === '1' && p.get('stage') === 'pre_affiliation') {
+        openContactModal();
+        const nameParam = p.get('name');
+        const emailParam = p.get('email');
+        const phoneParam = p.get('phone');
+        if (nameParam) document.getElementById('contactName').value = nameParam;
+        if (emailParam) document.getElementById('contactEmail').value = emailParam;
+        const phoneEl = document.getElementById('contactPhone');
+        if (phoneEl && phoneParam) phoneEl.value = phoneParam;
+        const topicEl = document.getElementById('contactTopic');
+        if (topicEl) topicEl.value = 'Arise Onboarding Question';
+      }
+    })();
 
     document.getElementById('contact-form').addEventListener('submit', async (e) => {
       e.preventDefault();
