@@ -26,13 +26,15 @@
     }
     input:focus { outline: none; border-color: #8b5cf6; }
     .btn {
-      width: 100%; margin-top: 18px; padding: 12px; border: none; border-radius: 10px;
+      width: 100%; margin-top: 14px; padding: 12px; border: none; border-radius: 10px;
       background: #8b5cf6; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
     }
     .btn:hover { background: #7c3aed; }
     .btn-secondary { background: #252242; border: 1px solid #4c4278; margin-top: 10px; }
+    .btn-secondary:hover { background: #312c56; }
     .msg { font-size: 13px; margin-top: 14px; line-height: 1.45; }
     .err { color: #f87171; }
+    .ok { color: #34d399; }
     .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #2e2554; color: #ddd6fe; margin-bottom: 12px; }
     .panel { background: #141224; border: 1px solid #332c54; border-radius: 12px; padding: 16px; margin-top: 16px; font-size: 13px; line-height: 1.55; color: #cbd5e1; }
     .hidden { display: none; }
@@ -42,22 +44,42 @@
   <div class="card">
     <div class="kicker">Universal Hands, LLC &bull; Est. 2014</div>
     <h1>Contractor Onboarding Portal</h1>
-    <p class="sub">Sign in with your temporary access code (e.g., <code>UH-XXXXXX</code>) to set your permanent password and view your live onboarding status.</p>
+    <p class="sub" id="auth-sub">Enter your registered email to continue. Access requires a signed Affiliation &amp; Security Agreement.</p>
 
+    <!-- AUTH VIEW -->
     <div id="auth-view">
       <label for="email">Registered Email</label>
       <input id="email" type="email" placeholder="you@example.com" required />
 
-      <label for="code">Temporary Access Code (from Universal Hands)</label>
-      <input id="code" type="text" placeholder="UH-C976H5" required />
+      <div id="step-check">
+        <button class="btn" onclick="checkPortalState()">Continue to Sign In</button>
+        <button class="btn btn-secondary" onclick="requestAccessCode()">Request Access Code (After Signing Agreement)</button>
+      </div>
 
-      <label for="newPassword">Create Permanent Password</label>
-      <input id="newPassword" type="password" placeholder="Choose a strong password (8+ chars)" required />
+      <!-- STATE 1 & 2: Temp Access Code -->
+      <div id="temp-code-wrap" class="hidden">
+        <label for="tempCode">Temp Password / Access Code</label>
+        <input id="tempCode" type="text" placeholder="UH-XXXXXX" />
+      </div>
 
-      <button class="btn" onclick="activatePortalAccount()">Activate Account &amp; Invalidate Temp Code</button>
+      <!-- STATE 2 ONLY: Create Permanent Password (Unlocked after Production SOW/ICA + Pay Info) -->
+      <div id="new-pass-wrap" class="hidden">
+        <label for="newPassword">Create Permanent Password</label>
+        <input id="newPassword" type="password" placeholder="Choose a strong password (8+ chars)" />
+      </div>
+
+      <!-- STATE 3 ONLY: Standard Permanent Password -->
+      <div id="perm-pass-wrap" class="hidden">
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="Enter your password" />
+      </div>
+
+      <button class="btn hidden" id="btn-submit" onclick="submitPortalAuth()">Sign In</button>
+      <button class="btn btn-secondary hidden" id="btn-back" onclick="resetAuthView()">Use Different Email</button>
       <div id="auth-msg" class="msg"></div>
     </div>
 
+    <!-- DASHBOARD VIEW -->
     <div id="portal-view" class="hidden">
       <span class="pill" id="phase-badge">Phase 1: Status Only</span>
       <div id="welcome-line" style="font-weight:700;color:#fff;margin-bottom:8px;"></div>
@@ -83,32 +105,130 @@
 
   <script>
     const API_URL = 'https://universalhands-api.jgray-4bd.workers.dev';
+    let currentState = 'check';
 
-    async function activatePortalAccount() {
+    function resetAuthView() {
+      document.getElementById('step-check').classList.remove('hidden');
+      document.getElementById('temp-code-wrap').classList.add('hidden');
+      document.getElementById('new-pass-wrap').classList.add('hidden');
+      document.getElementById('perm-pass-wrap').classList.add('hidden');
+      document.getElementById('btn-submit').classList.add('hidden');
+      document.getElementById('btn-back').classList.add('hidden');
+      document.getElementById('auth-msg').textContent = '';
+      document.getElementById('auth-sub').textContent = 'Enter your registered email to continue. Access requires a signed Affiliation & Security Agreement.';
+    }
+
+    async function requestAccessCode() {
       const msg = document.getElementById('auth-msg');
       const email = document.getElementById('email').value.trim();
-      const code = document.getElementById('code').value.trim().toUpperCase();
-      const newPassword = document.getElementById('newPassword').value;
-
-      if (!email || !code || newPassword.length < 8) {
+      if (!email) {
         msg.className = 'msg err';
-        msg.textContent = 'Enter your email, access code, and a password of at least 8 characters.';
+        msg.textContent = 'Enter the email address you used to sign your Affiliation & Security Agreement.';
         return;
       }
 
       msg.className = 'msg';
-      msg.textContent = 'Verifying code & securing your account...';
+      msg.textContent = 'Verifying signed agreement status...';
 
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: 'portal_set_password',
-            email,
-            code,
-            newPassword
-          })
+          body: JSON.stringify({ action: 'portal_request_code', email })
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          msg.className = 'msg ok';
+          msg.textContent = data.message || 'Temporary 72-hour access code generated! Check your email.';
+        } else {
+          msg.className = 'msg err';
+          msg.textContent = data.message || 'Agreement not signed yet. Please complete your Affiliation & Security Agreement first.';
+        }
+      } catch (err) {
+        msg.className = 'msg err';
+        msg.textContent = 'Connection error reaching universalhands-api.';
+      }
+    }
+
+    async function checkPortalState() {
+      const msg = document.getElementById('auth-msg');
+      const email = document.getElementById('email').value.trim();
+      if (!email) {
+        msg.className = 'msg err';
+        msg.textContent = 'Enter your registered email address.';
+        return;
+      }
+
+      msg.className = 'msg';
+      msg.textContent = 'Checking account status...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'portal_check_status', email })
+        });
+        const data = await res.json();
+
+        document.getElementById('step-check').classList.add('hidden');
+        document.getElementById('btn-submit').classList.remove('hidden');
+        document.getElementById('btn-back').classList.remove('hidden');
+
+        if (data.authState === 'password_only') {
+          currentState = 'password_only';
+          document.getElementById('perm-pass-wrap').classList.remove('hidden');
+          document.getElementById('btn-submit').textContent = 'Sign In';
+          document.getElementById('auth-sub').textContent = 'Enter your password to access your Contractor Portal.';
+        } else if (data.authState === 'set_password') {
+          currentState = 'set_password';
+          document.getElementById('temp-code-wrap').classList.remove('hidden');
+          document.getElementById('new-pass-wrap').classList.remove('hidden');
+          document.getElementById('btn-submit').textContent = 'Activate Account & Set Password';
+          document.getElementById('auth-sub').textContent = 'Your Production SOW/ICA and pay info are complete. Enter your temp password and create a permanent password.';
+        } else {
+          currentState = 'temp_only';
+          document.getElementById('temp-code-wrap').classList.remove('hidden');
+          document.getElementById('btn-submit').textContent = 'View Status';
+          document.getElementById('auth-sub').textContent = 'Enter your temporary access code (UH-XXXXXX) to view your onboarding status.';
+        }
+        msg.textContent = '';
+      } catch (err) {
+        msg.className = 'msg err';
+        msg.textContent = 'Connection error reaching universalhands-api.';
+      }
+    }
+
+    async function submitPortalAuth() {
+      const msg = document.getElementById('auth-msg');
+      const email = document.getElementById('email').value.trim();
+      const code = document.getElementById('tempCode').value.trim().toUpperCase();
+      const newPassword = document.getElementById('newPassword').value;
+      const password = document.getElementById('password').value;
+
+      let payload = {};
+      if (currentState === 'temp_only') {
+        if (!code) { msg.className = 'msg err'; msg.textContent = 'Enter your temporary access code.'; return; }
+        payload = { action: 'portal_temp_login', email, code };
+      } else if (currentState === 'set_password') {
+        if (!code || newPassword.length < 8) {
+          msg.className = 'msg err';
+          msg.textContent = 'Enter your temp code and a permanent password (8+ chars).';
+          return;
+        }
+        payload = { action: 'portal_set_password', email, code, newPassword };
+      } else {
+        if (!password) { msg.className = 'msg err'; msg.textContent = 'Enter your password.'; return; }
+        payload = { action: 'portal_login', email, password };
+      }
+
+      msg.className = 'msg';
+      msg.textContent = 'Verifying...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
         });
         const data = await res.json();
 
@@ -116,6 +236,8 @@
           document.getElementById('auth-view').classList.add('hidden');
           document.getElementById('portal-view').classList.remove('hidden');
           document.getElementById('welcome-line').textContent = 'Signed in as ' + email;
+          document.getElementById('phase-badge').textContent =
+            currentState === 'temp_only' ? 'Phase 1: Status Only' : 'Active Contractor Portal';
 
           const docsList = document.getElementById('signed-docs-list');
           const docs = Array.isArray(data.signedDocs) ? data.signedDocs : [];
@@ -134,7 +256,7 @@
           }
         } else {
           msg.className = 'msg err';
-          msg.textContent = data.message || 'Invalid or already-used access code.';
+          msg.textContent = data.message || 'Invalid credentials.';
         }
       } catch (err) {
         msg.className = 'msg err';
