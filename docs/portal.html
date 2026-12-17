@@ -58,7 +58,7 @@
       <!-- STATE 1 & 2: Temp Access Code -->
       <div id="temp-code-wrap" class="hidden">
         <label for="tempCode">Temp Password / Access Code</label>
-        <input id="tempCode" type="text" placeholder="UH-XXXXXX" />
+        <input id="tempCode" type="text" placeholder=XX-XXXXXX" />
       </div>
 
       <!-- STATE 2 ONLY: Create Permanent Password (Unlocked after Production SOW/ICA + Pay Info) -->
@@ -188,7 +188,7 @@
           currentState = 'temp_only';
           document.getElementById('temp-code-wrap').classList.remove('hidden');
           document.getElementById('btn-submit').textContent = 'View Status';
-          document.getElementById('auth-sub').textContent = 'Enter your temporary access code (UH-XXXXXX) to view your onboarding status.';
+          document.getElementById('auth-sub').textContent = 'Enter your temporary access code (XX-XXXXXX) to view your onboarding status.';
         }
         msg.textContent = '';
       } catch (err) {
