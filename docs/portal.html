@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal Hands, LLC — Contractor Portal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f0d1d; color: #e2e8f0; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+    }
+    .card {
+      width: 100%; max-width: 560px; background: #1a1730;
+      border: 1px solid #3f3663; border-radius: 16px; padding: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #c4b5fd; margin-bottom: 6px; }
+    h1 { font-size: 22px; color: #fff; margin-bottom: 6px; }
+    .sub { font-size: 13px; color: #94a3b8; margin-bottom: 22px; line-height: 1.5; }
+    label { display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin: 12px 0 5px; }
+    input {
+      width: 100%; padding: 11px 13px; border-radius: 9px;
+      border: 1px solid #3f3663; background: #110e21; color: #fff; font-size: 14px;
+    }
+    input:focus { outline: none; border-color: #8b5cf6; }
+    .btn {
+      width: 100%; margin-top: 18px; padding: 12px; border: none; border-radius: 10px;
+      background: #8b5cf6; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .btn:hover { background: #7c3aed; }
+    .btn-secondary { background: #252242; border: 1px solid #4c4278; margin-top: 10px; }
+    .msg { font-size: 13px; margin-top: 14px; line-height: 1.45; }
+    .err { color: #f87171; }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #2e2554; color: #ddd6fe; margin-bottom: 12px; }
+    .panel { background: #141224; border: 1px solid #332c54; border-radius: 12px; padding: 16px; margin-top: 16px; font-size: 13px; line-height: 1.55; color: #cbd5e1; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="kicker">Universal Hands, LLC &bull; Est. 2014</div>
+    <h1>Contractor Onboarding Portal</h1>
+    <p class="sub">Sign in with your temporary access code (e.g., <code>UH-XXXXXX</code>) to set your permanent password and view your live onboarding status.</p>
+
+    <div id="auth-view">
+      <label for="email">Registered Email</label>
+      <input id="email" type="email" placeholder="you@example.com" required />
+
+      <label for="code">Temporary Access Code (from Universal Hands)</label>
+      <input id="code" type="text" placeholder="UH-C976H5" required />
+
+      <label for="newPassword">Create Permanent Password</label>
+      <input id="newPassword" type="password" placeholder="Choose a strong password (8+ chars)" required />
+
+      <button class="btn" onclick="activatePortalAccount()">Activate Account &amp; Invalidate Temp Code</button>
+      <div id="auth-msg" class="msg"></div>
+    </div>
+
+    <div id="portal-view" class="hidden">
+      <span class="pill" id="phase-badge">Phase 1: Status Only</span>
+      <div id="welcome-line" style="font-weight:700;color:#fff;margin-bottom:8px;"></div>
+
+      <div class="panel" id="signed-docs-panel">
+        <strong style="color:#c4b5fd;">&#128196; Your Executed Agreements</strong>
+        <div id="signed-docs-list" style="margin-top:8px;font-size:13px;color:#cbd5e1;"></div>
+      </div>
+
+      <div class="panel">
+        <strong>Current Onboarding Steps:</strong>
+        <ol style="margin:8px 0 0 18px;">
+          <li style="margin-bottom:6px;"><strong>Link to Universal Hands, LLC:</strong> Log into the <a href="https://portal.arise.com" target="_blank" rel="noopener noreferrer" style="color:#c4b5fd;">Arise&reg; Portal &#8599;</a> and select Service Partner ID <strong>74716</strong>.</li>
+          <li style="margin-bottom:6px;"><strong>Complete Client Certification:</strong> Enroll in your client program and complete your certification class.</li>
+          <li style="margin-bottom:6px;"><strong>Receive Certification Code:</strong> Once passed and eligible for a production SOW, we will email your single-use verification code.</li>
+          <li><strong>Confirm &amp; Execute Schedule A:</strong> Return to <a href="https://www.universalhands.com/Arise.html" target="_blank" rel="noopener noreferrer" style="color:#c4b5fd;">Universal Hands Arise Onboarding &#8599;</a> to confirm certification and unlock your Schedule A agreement.</li>
+        </ol>
+      </div>
+
+      <button class="btn btn-secondary" onclick="location.reload()">Sign Out</button>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'https://universalhands-api.jgray-4bd.workers.dev';
+
+    async function activatePortalAccount() {
+      const msg = document.getElementById('auth-msg');
+      const email = document.getElementById('email').value.trim();
+      const code = document.getElementById('code').value.trim().toUpperCase();
+      const newPassword = document.getElementById('newPassword').value;
+
+      if (!email || !code || newPassword.length < 8) {
+        msg.className = 'msg err';
+        msg.textContent = 'Enter your email, access code, and a password of at least 8 characters.';
+        return;
+      }
+
+      msg.className = 'msg';
+      msg.textContent = 'Verifying code & securing your account...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'set_permanent_password',
+            email,
+            code,
+            newPassword
+          })
+        });
+        const data = await res.json();
+
+        if (data.status === 'success') {
+          document.getElementById('auth-view').classList.add('hidden');
+          document.getElementById('portal-view').classList.remove('hidden');
+          document.getElementById('welcome-line').textContent = 'Signed in as ' + email;
+
+          const docsList = document.getElementById('signed-docs-list');
+          const docs = Array.isArray(data.signedDocs) ? data.signedDocs : [];
+          if (docs.length > 0) {
+            docsList.innerHTML = docs.map(d => `
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #2a2447;">
+                <div>
+                  <div style="color:#fff;font-weight:600;">${d.title}</div>
+                  <div style="font-size:11px;color:#94a3b8;">Signed: ${d.signedDate || 'On file'} &bull; Audit ID: ${d.auditId || 'Verified'}</div>
+                </div>
+                <span style="font-size:11px;font-weight:700;color:#34d399;background:#064e3b;padding:3px 8px;border-radius:999px;">&#10003; Signed</span>
+              </div>
+            `).join('');
+          } else {
+            docsList.textContent = 'No executed agreements on file yet.';
+          }
+        } else {
+          msg.className = 'msg err';
+          msg.textContent = data.message || 'Invalid or already-used access code.';
+        }
+      } catch (err) {
+        msg.className = 'msg err';
+        msg.textContent = 'Connection error reaching universalhands-api.';
+      }
+    }
+  </script>
+</body>
+</html>
