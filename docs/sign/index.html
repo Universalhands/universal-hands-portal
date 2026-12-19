@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Execute Independent Contractor Agreement | Universal Hands, LLC</title>
+  <title>Contractor Affiliation &amp; Security Agreement | Universal Hands, LLC</title>
   <link rel="icon" type="image/x-icon" href="/assets/favicon.ico?v=3" />
   <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?v=3" />
   <link rel="icon" type="image/png" href="/assets/logo.png?v=3" />
@@ -354,9 +354,9 @@
 
   <main class="container">
     <div class="hero-header">
-      <span class="badge-pill">Independent Contractor Execution</span>
-      <h1>Independent Contractor Agreement &amp; Schedule A</h1>
-      <p class="lead">
+      <span class="badge-pill" id="doc-badge">Independent Contractor Execution</span>
+      <h1 id="doc-title">Contractor Affiliation &amp; Security Agreement</h1>
+      <p class="lead" id="doc-subtitle">
         Verify your credentials below to review your agreement terms and execute your electronic signature with Universal Hands, LLC.
       </p>
     </div>
@@ -400,6 +400,20 @@
     if (paramEmail) document.getElementById('lookupEmail').value = paramEmail;
     if (paramToken) document.getElementById('lookupToken').value = paramToken;
 
+    function escapeHtmlClient(str) {
+      return String(str || '').replace(/[<>"'&]/g, (ch) => ({
+        '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '&': '&amp;'
+      }[ch]));
+    }
+
+    function applyDocumentHeading(titleText) {
+      const clean = String(titleText || '').trim();
+      if (!clean) return;
+      document.title = `${clean} | Universal Hands, LLC`;
+      const h1 = document.getElementById('doc-title');
+      if (h1) h1.textContent = clean;
+    }
+
     function bindSignFormEvents() {
       const sigInput = document.getElementById('typedSignature');
       const sigPreview = document.getElementById('sig-preview');
@@ -421,9 +435,11 @@
           const signature = document.getElementById('typedSignature').value.trim();
           const eligibilityAttested = document.getElementById('eligibilityConsent').checked;
 
-          statusEl.className = 'status-msg';
-          statusEl.textContent = 'Executing agreement, generating signed PDF, and recording audit signature...';
-          submitBtn.disabled = true;
+          if (statusEl) {
+            statusEl.className = 'status-msg';
+            statusEl.textContent = 'Executing agreement, generating signed PDF, and recording audit signature...';
+          }
+          if (submitBtn) submitBtn.disabled = true;
 
           try {
             const res = await fetch(APPS_SCRIPT_URL, {
@@ -442,44 +458,54 @@
             const data = await res.json();
 
             if (data.status === 'success') {
-              const safeAuditId = String(data.auditId || 'Recorded').replace(/[<>"'&]/g, '');
+              const safeAuditId = escapeHtmlClient(data.auditId || 'Recorded');
               const nextUrl = data.taxPortalUrl || 'https://universalhands.com/arise/';
-              const downloadBtnHtml = data.pdfDownloadUrl
-                ? `<div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:12px;">
-                     <a href="${encodeURI(data.pdfDownloadUrl)}" target="_blank" rel="noopener noreferrer"
-                        style="display:inline-flex;align-items:center;gap:6px;background:#10b981;color:#052e16;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">
-                       &#11015; Download Signed Copy (PDF)
-                     </a>
-                     <a href="${encodeURI(nextUrl)}"
-                        style="display:inline-flex;align-items:center;gap:6px;background:#8b5cf6;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">
-                       Continue to Next Step &#8599;
-                     </a>
-                   </div>`
+              const downloadBtn = data.pdfDownloadUrl
+                ? `<a href="${encodeURI(data.pdfDownloadUrl)}" target="_blank" rel="noopener noreferrer"
+                      style="display:inline-flex;align-items:center;gap:6px;background:#10b981;color:#052e16;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">
+                     &#11015; Download Signed Copy (PDF)
+                   </a>`
                 : '';
+              const actionRowHtml = `
+                <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:12px;">
+                  ${downloadBtn}
+                  <a href="${encodeURI(nextUrl)}"
+                     style="display:inline-flex;align-items:center;gap:6px;background:#8b5cf6;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">
+                    Continue to Next Step &#8599;
+                  </a>
+                </div>`;
 
-              statusEl.textContent = data.isPreCertMaster
-                ? `Master Agreement Executed! Audit ID: ${safeAuditId}.`
-                : `Agreement & Schedule A Executed! Audit ID: ${safeAuditId}.`;
-              submitBtn.textContent = 'Agreement Executed ✓';
+              if (statusEl) {
+                statusEl.textContent = data.isPreCertMaster
+                  ? `Affiliation & Security Agreement Executed! Audit ID: ${safeAuditId}.`
+                  : `Agreement & Schedule A Executed! Audit ID: ${safeAuditId}.`;
+              }
+              if (submitBtn) submitBtn.textContent = 'Agreement Executed ✓';
 
               setTimeout(() => {
-                document.getElementById('sign-card').innerHTML = `
+                const signCard = document.getElementById('sign-card');
+                if (!signCard) return;
+                signCard.innerHTML = `
                   <h2>Agreement Executed (${safeAuditId})</h2>
                   <p style="color:#cbd5e1; line-height:1.65;">
-                    This single-use signing session is now closed and locked. A signed PDF copy has also been emailed to you for your records.
+                    This single-use signing session is now closed and locked. Your executed copy is available inside your portal (no PDF attached to email).
                   </p>
-                  ${downloadBtnHtml}
+                  ${actionRowHtml}
                 `;
               }, 900);
             } else {
-              statusEl.classList.add('error');
-              statusEl.textContent = data.message || 'Unable to execute signature. Please verify your token.';
-              submitBtn.disabled = false;
+              if (statusEl) {
+                statusEl.classList.add('error');
+                statusEl.textContent = data.message || 'Unable to execute signature. Please verify your token.';
+              }
+              if (submitBtn) submitBtn.disabled = false;
             }
           } catch (err) {
-            statusEl.classList.add('error');
-            statusEl.textContent = 'Connection error submitting signature. Please try again.';
-            submitBtn.disabled = false;
+            if (statusEl) {
+              statusEl.classList.add('error');
+              statusEl.textContent = 'Connection error submitting signature. Please try again.';
+            }
+            if (submitBtn) submitBtn.disabled = false;
           }
         });
       }
@@ -511,6 +537,12 @@
           statusEl.classList.add('error');
           statusEl.textContent = data.message || 'Access denied: invalid, expired, or already-signed link.';
           return;
+        }
+
+        if (data.title) {
+          applyDocumentHeading(data.title);
+        } else if (data.isPreCertMaster) {
+          applyDocumentHeading('Contractor Affiliation & Security Agreement');
         }
 
         signCard.innerHTML = data.html;
