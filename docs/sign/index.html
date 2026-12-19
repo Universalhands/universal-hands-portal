@@ -23,7 +23,7 @@
       --text-dim: #94a3b8;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -142,6 +142,7 @@
 
     .glass-card {
       width: 100%;
+      min-width: 0;
       background: var(--card-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -222,6 +223,31 @@
       cursor: not-allowed;
     }
 
+    .btn-secondary {
+      background: rgba(139, 92, 246, 0.16);
+      color: var(--text-main);
+      border: 1px solid rgba(196, 181, 253, 0.38);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(139, 92, 246, 0.28);
+    }
+
+    .doc-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .doc-meta {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      overflow-wrap: anywhere;
+    }
+
     .sow-summary {
       width: 100%;
       background: rgba(10, 9, 26, 0.85);
@@ -257,53 +283,115 @@
 
     .terms-box {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       background: rgba(8, 7, 20, 0.92);
       border: 1px solid rgba(139, 92, 246, 0.3);
       border-radius: 14px;
       padding: 24px 28px;
       max-height: 540px;
+      overflow-x: hidden;
       overflow-y: auto;
+      overflow-wrap: anywhere;
+      word-break: break-word;
       font-size: 0.92rem;
       line-height: 1.65;
       color: var(--text-muted);
       margin-bottom: 20px;
     }
-.terms-box.terms-richtext {
-  max-height: 540px;
-  overflow-y: auto;
-  padding: 20px 22px;
-  white-space: normal;
-  line-height: 1.65;
-}
 
-.terms-box.terms-richtext .terms-heading {
-  margin: 20px 0 8px;
-  font-size: 0.92rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: #c4b5fd;
-}
+    .terms-box.terms-richtext {
+      max-height: 540px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 20px 22px;
+      white-space: normal;
+      line-height: 1.65;
+    }
 
-.terms-box.terms-richtext .terms-p {
-  margin: 0 0 14px;
-  line-height: 1.65;
-}
+    .terms-box.terms-richtext .terms-heading {
+      margin: 20px 0 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #c4b5fd;
+    }
 
-.terms-box.terms-richtext .terms-list {
-  margin: 0 0 16px;
-  padding-left: 1.35rem;
-  list-style-type: disc;
-}
+    .terms-box.terms-richtext .terms-p {
+      margin: 0 0 14px;
+      line-height: 1.65;
+    }
 
-.terms-box.terms-richtext .terms-li {
-  margin: 0 0 10px;
-  padding-left: 0.25rem;
-  line-height: 1.65;
-}
+    .terms-box.terms-richtext .terms-list {
+      margin: 0 0 16px;
+      padding-left: 1.35rem;
+      list-style-type: disc;
+    }
+
+    .terms-box.terms-richtext .terms-li {
+      margin: 0 0 10px;
+      padding-left: 0.25rem;
+      line-height: 1.65;
+    }
+
     .terms-box h3 {
-      margin: 0 0 8px;
-      font-size: 1rem;
+      margin: 20px 0 8px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
       color: #ffffff;
+    }
+
+    .sig-mode-toggle {
+      display: inline-flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sig-mode-btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(196, 181, 253, 0.35);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sig-mode-btn.active {
+      background: rgba(139, 92, 246, 0.28);
+      border-color: var(--accent-soft);
+      color: #ffffff;
+    }
+
+    .sig-pad-wrap {
+      border: 1px dashed rgba(196, 181, 253, 0.45);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 10px;
+      margin-bottom: 16px;
+    }
+
+    #sig-pad {
+      width: 100%;
+      height: 160px;
+      display: block;
+      touch-action: none;
+      background: rgba(8, 7, 20, 0.72);
+      border-radius: 8px;
+      cursor: crosshair;
+    }
+
+    .sig-pad-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-dim);
     }
 
     .consent-row {
@@ -353,6 +441,10 @@
       color: #fca5a5;
     }
 
+    .print-snapshot-footer {
+      display: none;
+    }
+
     .site-footer {
       text-align: center;
       color: var(--text-dim);
@@ -366,6 +458,62 @@
       .terms-box { padding: 16px 14px; }
       .sow-row { flex-direction: column; gap: 4px; }
       .sow-val { text-align: left; }
+    }
+
+    @media print {
+      .space-backdrop,
+      #space-canvas,
+      .site-header,
+      #lookup-card,
+      #sign-form,
+      .doc-toolbar .btn,
+      .site-footer {
+        display: none !important;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        overflow: visible !important;
+      }
+
+      .container {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+      }
+
+      .glass-card {
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .terms-box,
+      .terms-box.terms-richtext {
+        max-height: none !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #d1d5db !important;
+        padding: 12px 0 !important;
+      }
+
+      .terms-box.terms-richtext .terms-heading,
+      .terms-box h3 {
+        color: #111827 !important;
+      }
+
+      .print-snapshot-footer {
+        display: block !important;
+        margin-top: 16px;
+        padding-top: 10px;
+        border-top: 1px solid #9ca3af;
+        font-size: 0.78rem;
+        color: #374151 !important;
+        overflow-wrap: anywhere;
+      }
     }
   </style>
 </head>
@@ -430,6 +578,12 @@
     if (paramEmail) document.getElementById('lookupEmail').value = paramEmail;
     if (paramToken) document.getElementById('lookupToken').value = paramToken;
 
+    let currentSnapshotMeta = {
+      signToken: paramToken || '',
+      contentSha256: '',
+      issuedAt: ''
+    };
+
     function escapeHtmlClient(str) {
       return String(str || '').replace(/[<>"'&]/g, (ch) => ({
         '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '&': '&amp;'
@@ -444,6 +598,152 @@
       if (h1) h1.textContent = clean;
     }
 
+    function enhanceAgreementControls(signCard, token) {
+      const termsBox = signCard.querySelector('.terms-box');
+      if (!termsBox || signCard.querySelector('.doc-toolbar')) return;
+
+      const toolbar = document.createElement('div');
+      toolbar.className = 'doc-toolbar';
+      toolbar.innerHTML = `
+        <div class="doc-meta" id="doc-snapshot-meta">
+          Token: ${escapeHtmlClient(token || currentSnapshotMeta.signToken || 'N/A')}
+          ${currentSnapshotMeta.contentSha256 ? ` &bull; SHA-256: ${escapeHtmlClient(currentSnapshotMeta.contentSha256)}` : ''}
+        </div>
+        <button type="button" class="btn btn-secondary" id="view-pdf-btn">View / Print PDF</button>
+      `;
+      termsBox.parentNode.insertBefore(toolbar, termsBox);
+
+      const printFooter = document.createElement('div');
+      printFooter.className = 'print-snapshot-footer';
+      printFooter.textContent =
+        `Snapshot Token: ${token || currentSnapshotMeta.signToken || 'N/A'}` +
+        (currentSnapshotMeta.contentSha256 ? ` | SHA-256: ${currentSnapshotMeta.contentSha256}` : '') +
+        (currentSnapshotMeta.issuedAt ? ` | Issued: ${currentSnapshotMeta.issuedAt}` : '');
+      termsBox.parentNode.insertBefore(printFooter, termsBox.nextSibling);
+
+      const pdfBtn = document.getElementById('view-pdf-btn');
+      if (pdfBtn) {
+        pdfBtn.addEventListener('click', () => window.print());
+      }
+    }
+
+    function enhanceSignatureControls(signForm) {
+      const sigInput = document.getElementById('typedSignature');
+      const sigPreview = document.getElementById('sig-preview');
+      if (!sigInput || !sigPreview || signForm.querySelector('.sig-mode-toggle')) return;
+
+      let signatureMode = 'typed';
+      let hasDrawnStrokes = false;
+
+      const toggle = document.createElement('div');
+      toggle.className = 'sig-mode-toggle';
+      toggle.innerHTML = `
+        <button type="button" class="sig-mode-btn active" data-mode="typed">Type Signature</button>
+        <button type="button" class="sig-mode-btn" data-mode="drawn">Draw / Finger Sign</button>
+      `;
+
+      const padWrap = document.createElement('div');
+      padWrap.className = 'sig-pad-wrap';
+      padWrap.style.display = 'none';
+      padWrap.innerHTML = `
+        <canvas id="sig-pad" width="640" height="160"></canvas>
+        <div class="sig-pad-actions">
+          <span id="sig-pad-status">Draw your signature with finger, stylus, or mouse.</span>
+          <button type="button" class="btn btn-secondary" id="clear-sig-pad-btn" style="padding:6px 12px;font-size:0.8rem;">Clear</button>
+        </div>
+      `;
+
+      sigInput.parentNode.insertBefore(toggle, sigInput.parentNode.firstChild);
+      sigPreview.parentNode.insertBefore(padWrap, sigPreview.nextSibling);
+
+      const canvas = document.getElementById('sig-pad');
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+      let lastPt = null;
+
+      function sizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(260, Math.floor(rect.width || 520));
+        const h = 160;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 2.6;
+        ctx.strokeStyle = '#ede9fe';
+      }
+
+      function getPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        drawing = true;
+        lastPt = getPoint(e);
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!drawing || !lastPt) return;
+        const pt = getPoint(e);
+        ctx.beginPath();
+        ctx.moveTo(lastPt.x, lastPt.y);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+        lastPt = pt;
+        hasDrawnStrokes = true;
+        const st = document.getElementById('sig-pad-status');
+        if (st) st.textContent = 'Signature captured.';
+      });
+
+      function stopDraw(e) {
+        if (!drawing) return;
+        drawing = false;
+        lastPt = null;
+        if (e && canvas.hasPointerCapture(e.pointerId)) {
+          canvas.releasePointerCapture(e.pointerId);
+        }
+      }
+
+      canvas.addEventListener('pointerup', stopDraw);
+      canvas.addEventListener('pointercancel', stopDraw);
+
+      document.getElementById('clear-sig-pad-btn').addEventListener('click', () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        hasDrawnStrokes = false;
+        const st = document.getElementById('sig-pad-status');
+        if (st) st.textContent = 'Cleared. Draw your signature with finger, stylus, or mouse.';
+      });
+
+      toggle.querySelectorAll('.sig-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          signatureMode = btn.dataset.mode;
+          toggle.querySelectorAll('.sig-mode-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          if (signatureMode === 'drawn') {
+            padWrap.style.display = 'block';
+            sizeCanvas();
+          } else {
+            padWrap.style.display = 'none';
+          }
+        });
+      });
+
+      signForm.dataset.signatureMode = 'typed';
+      toggle.addEventListener('click', () => {
+        signForm.dataset.signatureMode = signatureMode;
+      });
+
+      signForm._getSignaturePayload = () => ({
+        signatureMode,
+        signaturePngDataUrl: signatureMode === 'drawn' && hasDrawnStrokes ? canvas.toDataURL('image/png') : '',
+        hasDrawnStrokes
+      });
+    }
+
     function bindSignFormEvents() {
       const sigInput = document.getElementById('typedSignature');
       const sigPreview = document.getElementById('sig-preview');
@@ -456,6 +756,8 @@
 
       const signForm = document.getElementById('sign-form');
       if (signForm) {
+        enhanceSignatureControls(signForm);
+
         signForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           const statusEl = document.getElementById('sign-status');
@@ -464,6 +766,17 @@
           const token = document.getElementById('lookupToken').value.trim().toUpperCase();
           const signature = document.getElementById('typedSignature').value.trim();
           const eligibilityAttested = document.getElementById('eligibilityConsent').checked;
+          const sigPayload = signForm._getSignaturePayload
+            ? signForm._getSignaturePayload()
+            : { signatureMode: 'typed', signaturePngDataUrl: '', hasDrawnStrokes: false };
+
+          if (sigPayload.signatureMode === 'drawn' && !sigPayload.hasDrawnStrokes) {
+            if (statusEl) {
+              statusEl.className = 'status-msg error';
+              statusEl.textContent = 'Please draw your signature in the pad or switch to Type Signature.';
+            }
+            return;
+          }
 
           if (statusEl) {
             statusEl.className = 'status-msg';
@@ -481,6 +794,9 @@
                 token: token,
                 signature: signature,
                 typedSignature: signature,
+                signatureMode: sigPayload.signatureMode,
+                signaturePngDataUrl: sigPayload.signaturePngDataUrl,
+                contentSha256: currentSnapshotMeta.contentSha256 || '',
                 eligibilityAttested: eligibilityAttested,
                 userAgent: navigator.userAgent
               })
@@ -569,6 +885,12 @@
           return;
         }
 
+        currentSnapshotMeta = {
+          signToken: token,
+          contentSha256: data.contentSha256 || '',
+          issuedAt: data.issuedAt || data.issued_at || ''
+        };
+
         if (data.title) {
           applyDocumentHeading(data.title);
         } else if (data.isPreCertMaster) {
@@ -577,6 +899,7 @@
 
         signCard.innerHTML = data.html;
         signCard.style.display = 'block';
+        enhanceAgreementControls(signCard, token);
         bindSignFormEvents();
         statusEl.textContent = 'Verified. Review your full agreement below and execute your signature.';
         signCard.scrollIntoView({ behavior: 'smooth' });
