@@ -472,6 +472,11 @@
       outline: none;
     }
 
+    #ops-form :disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
     .turnstile-wrap {
       margin: 10px 0 12px;
       min-height: 0;
@@ -815,6 +820,33 @@
       document.getElementById('ops-modal').classList.remove('active');
     }
 
+    function getLeadGuardKey_(action, email, fullName) {
+      const normEmail = String(email || '').trim().toLowerCase();
+      const normName = String(fullName || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return `uh_dup_${action}_${normEmail}_${normName}`;
+    }
+
+    function isRecentDuplicateSubmission_(key, windowMs = 15 * 60 * 1000) {
+      try {
+        const raw = sessionStorage.getItem(key);
+        if (!raw) return false;
+        const prev = JSON.parse(raw);
+        return prev && (Date.now() - Number(prev.ts || 0)) < windowMs;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function markDuplicateSubmission_(key) {
+      try {
+        sessionStorage.setItem(key, JSON.stringify({ ts: Date.now() }));
+      } catch (_) {}
+    }
+
     document.getElementById('ops-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const statusEl = document.getElementById('ops-status');
@@ -840,6 +872,14 @@
         'cf-turnstile-response': rawForm['cf-turnstile-response'] || ''
       };
 
+      const dupKey = getLeadGuardKey_(action, payload.email, payload.fullName);
+      if (action === 'register_lead' && payload.email && isRecentDuplicateSubmission_(dupKey)) {
+        statusEl.className = 'form-status error';
+        statusEl.textContent = 'This registration was already submitted recently. Please check your email or contact Support@universalhands.com.';
+        if (window.turnstile) window.turnstile.reset();
+        return;
+      }
+
       if (action === 'register_lead' && TURNSTILE_SITE_KEY && !payload['cf-turnstile-response']) {
         statusEl.className = 'form-status error';
         statusEl.textContent = 'Please complete the security verification check.';
@@ -862,6 +902,7 @@
           statusEl.classList.add('error');
           statusEl.textContent = data.message || 'Unable to verify submission.';
           if (data.nameMismatch || /credentials are on record/i.test(String(data.message || ''))) {
+            if (action === 'register_lead' && payload.email) markDuplicateSubmission_(dupKey);
             e.target.querySelectorAll('input, select, button[type="submit"]').forEach((el) => {
               if (el.id !== 'ops-action') el.disabled = true;
             });
@@ -871,6 +912,7 @@
         }
 
         if (action === 'register_lead') {
+          if (payload.email) markDuplicateSubmission_(dupKey);
           statusEl.textContent = 'Registered! Check your email for your welcome instructions and Arise® Portal link.';
           e.target.reset();
           setTimeout(() => {
