@@ -23,7 +23,7 @@
       --text-dim: #94a3b8;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -781,6 +781,10 @@
       statusEl.textContent = '';
       statusEl.className = 'form-status';
 
+      document.getElementById('ops-form').querySelectorAll('input, select, button[type="submit"]').forEach((el) => {
+        if (el.id !== 'ops-action') el.disabled = false;
+      });
+
       const isRegister = mode === 'register';
       document.getElementById('group-name').style.display = isRegister ? 'block' : 'none';
       document.getElementById('group-phone').style.display = isRegister ? 'block' : 'none';
@@ -857,6 +861,11 @@
         if (data.status !== 'success') {
           statusEl.classList.add('error');
           statusEl.textContent = data.message || 'Unable to verify submission.';
+          if (data.nameMismatch || /credentials are on record/i.test(String(data.message || ''))) {
+            e.target.querySelectorAll('input, select, button[type="submit"]').forEach((el) => {
+              if (el.id !== 'ops-action') el.disabled = true;
+            });
+          }
           if (window.turnstile) window.turnstile.reset();
           return;
         }
