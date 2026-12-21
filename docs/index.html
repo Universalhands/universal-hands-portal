@@ -264,12 +264,31 @@
 
       // Uploaded image for electron3 (place your file at assets/favicon-work.jpg)
       const electron3Img = new Image();
-      electron3Img.decoding = 'async';
-      electron3Img.src = 'assets/favicon-work.jpg';
-      let electron3ImgReady = false;
-      electron3Img.addEventListener('load', () => {
-        electron3ImgReady = true;
-      });
+electron3Img.decoding = 'async';
+let electron3ImgReady = false;
+
+const candidates = [
+  'assets/favicon-work.png',
+  'assets/Favicon%20work.png',
+  'assets/favicon.png',
+  'assets/favicon-work.jpg'
+];
+let candidateIndex = 0;
+
+electron3Img.addEventListener('load', () => {
+  electron3ImgReady = true;
+});
+
+electron3Img.addEventListener('error', () => {
+  candidateIndex += 1;
+  if (candidateIndex < candidates.length) {
+    electron3Img.src = candidates[candidateIndex];
+  } else {
+    console.warn('electron3 image failed to load. Checked:', candidates);
+  }
+});
+
+electron3Img.src = candidates[0];
 
       const grainCanvas = document.createElement('canvas');
       grainCanvas.width = 96;
