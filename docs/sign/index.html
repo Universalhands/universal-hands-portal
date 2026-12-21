@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Contractor Affiliation &amp; Security Agreement | Universal Hands, LLC</title>
   <link rel="icon" type="image/x-icon" href="/assets/favicon.ico?v=3" />
-  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?v=3" />
+  <link rel="shortcut" type="image/x-icon" href="/assets/favicon.ico?v=3" />
   <link rel="icon" type="image/png" href="/assets/logo.png?v=3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -596,6 +596,7 @@
     const params = new URLSearchParams(window.location.search);
     const paramEmail = (params.get('email') || '').trim();
     const paramToken = (params.get('code') || params.get('token') || '').trim().toUpperCase();
+    const paramReceipt = (params.get('receipt') || '').trim().toUpperCase();
 
     if (paramEmail) document.getElementById('lookupEmail').value = paramEmail;
     if (paramToken) document.getElementById('lookupToken').value = paramToken;
@@ -841,24 +842,36 @@
 
             if (data.status === 'success') {
               const safeAuditId = escapeHtmlClient(data.auditId || 'Recorded');
-              const nextUrl = data.taxPortalUrl || 'https://universalhands.com/arise/';
+              const isPreCert = Boolean(data.isPreCertMaster);
+              const nextUrl = !isPreCert ? (data.taxPortalUrl || data.portalUrl || '') : '';
               const downloadBtn = data.pdfDownloadUrl
                 ? `<a href="${encodeURI(data.pdfDownloadUrl)}" target="_blank" rel="noopener noreferrer"
                       style="display:inline-flex;align-items:center;gap:6px;background:#10b981;color:#052e16;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">
                      &#11015; Download Signed Copy (PDF)
                    </a>`
                 : '';
-              const actionRowHtml = `
-                <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:12px;">
-                  ${downloadBtn}
-                  <a href="${encodeURI(nextUrl)}"
-                     style="display:inline-flex;align-items:center;gap:6px;background:#8b5cf6;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">
-                    Continue to Next Step &#8599;
-                  </a>
-                </div>`;
+              const receiptBtn = isPreCert && data.copyUrl
+                ? `<a href="${encodeURI(data.copyUrl)}" target="_blank" rel="noopener noreferrer"
+                      style="display:inline-flex;align-items:center;gap:6px;background:#8b5cf6;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">
+                     View / Download Executed Copy &#8599;
+                   </a>`
+                : '';
+              const nextStepBtn = !isPreCert && nextUrl
+                ? `<a href="${encodeURI(nextUrl)}"
+                      style="display:inline-flex;align-items:center;gap:6px;background:#8b5cf6;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">
+                     Continue to Next Step &#8599;
+                   </a>`
+                : '';
+              const actionRowHtml = (downloadBtn || receiptBtn || nextStepBtn)
+                ? `<div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:12px;">
+                     ${downloadBtn}
+                     ${receiptBtn}
+                     ${nextStepBtn}
+                   </div>`
+                : '';
 
               if (statusEl) {
-                statusEl.textContent = data.isPreCertMaster
+                statusEl.textContent = isPreCert
                   ? `Affiliation & Security Agreement Executed! Audit ID: ${safeAuditId}.`
                   : `Agreement & Schedule A Executed! Audit ID: ${safeAuditId}.`;
               }
@@ -870,7 +883,7 @@
                 signCard.innerHTML = `
                   <h2>Agreement Executed (${safeAuditId})</h2>
                   <p style="color:#cbd5e1; line-height:1.65;">
-                    This single-use signing session is now closed and locked. Your executed copy is available inside your portal (no PDF attached to email).
+                    This single-use signing session is now closed and locked. Your executed copy has been sent to your email and can also be accessed via your 72-hour receipt link (no PDF attached to email).
                   </p>
                   ${actionRowHtml}
                 `;
@@ -890,6 +903,82 @@
             if (submitBtn) submitBtn.disabled = false;
           }
         });
+      }
+    }
+
+    async function loadSignedReceipt(receiptToken) {
+      const lookupCard = document.getElementById('lookup-card');
+      const signCard = document.getElementById('sign-card');
+      if (lookupCard) lookupCard.style.display = 'none';
+      signCard.style.display = 'block';
+      signCard.innerHTML = `
+        <h2>Loading Executed Agreement Copy...</h2>
+        <p style="color:#cbd5e1;">Verifying your 72-hour receipt token...</p>
+      `;
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'get_signed_receipt',
+            receipt: receiptToken
+          })
+        });
+        const data = await res.json();
+
+        if (data.status !== 'success' || !data.html) {
+          signCard.innerHTML = `
+            <h2>Receipt Unavailable</h2>
+            <p class="status-msg error">${escapeHtmlClient(data.message || 'This receipt link has expired or is invalid.')}</p>
+          `;
+          return;
+        }
+
+        if (data.title) applyDocumentHeading(data.title);
+        const signedAtDisplay = data.signedAt
+          ? new Date(data.signedAt).toLocaleString('en-US', {
+              timeZone: 'America/New_York',
+              dateStyle: 'medium',
+              timeStyle: 'short'
+            }) + ' EST'
+          : 'On File';
+
+        signCard.innerHTML = `
+          <div class="verified-identity-bar">
+            <span><strong>Audit ID:</strong> ${escapeHtmlClient(data.auditId || 'N/A')}</span>
+            <span><strong>Signed By:</strong> ${escapeHtmlClient(data.signedBy || 'On File')}</span>
+            <span><strong>Executed:</strong> ${escapeHtmlClient(signedAtDisplay)}</span>
+          </div>
+          <div class="doc-toolbar">
+            <div class="doc-meta">
+              Receipt Token: ${escapeHtmlClient(receiptToken)}
+              ${data.contentSha256 ? ` &bull; SHA-256: ${escapeHtmlClient(data.contentSha256)}` : ''}
+            </div>
+            <button type="button" class="btn btn-secondary" id="receipt-print-btn">View / Print PDF</button>
+          </div>
+          <div class="terms-box terms-richtext">${data.html}</div>
+          <div class="print-snapshot-footer">
+            Audit ID: ${escapeHtmlClient(data.auditId || 'N/A')} | Receipt: ${escapeHtmlClient(receiptToken)}
+            ${data.contentSha256 ? ` | SHA-256: ${escapeHtmlClient(data.contentSha256)}` : ''}
+          </div>
+        `;
+
+        const printBtn = document.getElementById('receipt-print-btn');
+        if (printBtn) {
+          printBtn.addEventListener('click', () => {
+            document.body.classList.add('printing-contract-only');
+            const cleanup = () => document.body.classList.remove('printing-contract-only');
+            window.addEventListener('afterprint', cleanup, { once: true });
+            setTimeout(cleanup, 1500);
+            window.print();
+          });
+        }
+      } catch (err) {
+        signCard.innerHTML = `
+          <h2>Receipt Unavailable</h2>
+          <p class="status-msg error">Connection error retrieving your executed agreement copy.</p>
+        `;
       }
     }
 
@@ -954,7 +1043,9 @@
       fetchAgreement(email, token);
     });
 
-    if (paramEmail && paramToken) {
+    if (paramReceipt) {
+      loadSignedReceipt(paramReceipt);
+    } else if (paramEmail && paramToken) {
       fetchAgreement(paramEmail, paramToken);
     }
 
