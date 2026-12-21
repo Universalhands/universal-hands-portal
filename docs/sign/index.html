@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Contractor Affiliation &amp; Security Agreement | Universal Hands, LLC</title>
   <link rel="icon" type="image/x-icon" href="/assets/favicon.ico?v=3" />
-  <link rel="shortcut" type="image/x-icon" href="/assets/favicon.ico?v=3" />
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?v=3" />
   <link rel="icon" type="image/png" href="/assets/logo.png?v=3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -607,10 +607,97 @@
       issuedAt: ''
     };
 
+    // Locked to the credentials that retrieved the snapshot so form edits cannot drift on submit
+    let lockedSigningSession = null;
+
     function escapeHtmlClient(str) {
       return String(str || '').replace(/[<>"'&]/g, (ch) => ({
         '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '&': '&amp;'
       }[ch]));
+    }
+
+    function sanitizeSafeUrl(rawUrl) {
+      const s = String(rawUrl || '').trim();
+      if (!s) return '';
+      try {
+        const parsed = new URL(s, window.location.origin);
+        return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function sanitizeSnapshotHtml(rawHtml) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(String(rawHtml || ''), 'text/html');
+      const allowedTags = new Set([
+        'H2', 'H3', 'H4', 'P', 'BR', 'UL', 'OL', 'LI', 'STRONG', 'EM', 'B', 'I', 'U',
+        'SPAN', 'DIV', 'FORM', 'LABEL', 'INPUT', 'BUTTON', 'HR'
+      ]);
+      const allowedAttrs = new Set([
+        'class', 'style', 'id', 'type', 'for', 'placeholder', 'required', 'data-title'
+      ]);
+
+      function walk(node) {
+        for (const child of Array.from(node.childNodes)) {
+          if (child.nodeType === Node.COMMENT_NODE) {
+            child.remove();
+            continue;
+          }
+          if (child.nodeType !== Node.ELEMENT_NODE) continue;
+
+          const tag = child.tagName.toUpperCase();
+          if (!allowedTags.has(tag)) {
+            const frag = document.createDocumentFragment();
+            while (child.firstChild) frag.appendChild(child.firstChild);
+            child.replaceWith(frag);
+            walk(node);
+            continue;
+          }
+
+          for (const attr of Array.from(child.attributes)) {
+            const name = attr.name.toLowerCase();
+            const val = attr.value || '';
+            if (name.startsWith('on') || !allowedAttrs.has(name)) {
+              child.removeAttribute(attr.name);
+              continue;
+            }
+            if (name === 'style' && /expression\s*\(|javascript:|behavior\s*:|@import/i.test(val)) {
+              child.removeAttribute(attr.name);
+            }
+          }
+          walk(child);
+        }
+      }
+
+      walk(doc.body);
+      return doc.body.innerHTML;
+    }
+
+    async function readJsonResponse(res) {
+      const text = await res.text();
+      let data = {};
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch (_) {
+        data = { status: 'error', message: `Unexpected server response (HTTP ${res.status}).` };
+      }
+      if (!res.ok && data.status === undefined) {
+        data.status = 'error';
+        data.message = data.message || `Request failed (HTTP ${res.status}).`;
+      }
+      return data;
+    }
+
+    function scrubSensitiveQueryParams() {
+      if (!window.history || typeof window.history.replaceState !== 'function') return;
+      const next = new URL(window.location.href);
+      if (next.searchParams.has('email') || next.searchParams.has('code') || next.searchParams.has('token')) {
+        next.searchParams.delete('email');
+        next.searchParams.delete('code');
+        next.searchParams.delete('token');
+        window.history.replaceState({}, document.title, next.pathname + next.search + next.hash);
+      }
     }
 
     function applyDocumentHeading(titleText) {
@@ -656,9 +743,14 @@
       if (pdfBtn) {
         pdfBtn.addEventListener('click', () => {
           document.body.classList.add('printing-contract-only');
-          const cleanup = () => document.body.classList.remove('printing-contract-only');
+          let cleaned = false;
+          const cleanup = () => {
+            if (cleaned) return;
+            cleaned = true;
+            document.body.classList.remove('printing-contract-only');
+          };
           window.addEventListener('afterprint', cleanup, { once: true });
-          setTimeout(cleanup, 1500);
+          setTimeout(cleanup, 15000);
           window.print();
         });
       }
@@ -781,6 +873,13 @@
       });
     }
 
+    async function sha256DataUrl(dataUrl) {
+      if (!dataUrl || !window.crypto || !window.crypto.subtle) return '';
+      const bytes = new TextEncoder().encode(dataUrl);
+      const digest = await window.crypto.subtle.digest('SHA-256', bytes);
+      return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
     function bindSignFormEvents() {
       const sigInput = document.getElementById('typedSignature');
       const sigPreview = document.getElementById('sig-preview');
@@ -799,13 +898,24 @@
           e.preventDefault();
           const statusEl = document.getElementById('sign-status');
           const submitBtn = document.getElementById('sign-submit-btn');
-          const email = document.getElementById('lookupEmail').value.trim();
-          const token = document.getElementById('lookupToken').value.trim().toUpperCase();
+          const email = (lockedSigningSession && lockedSigningSession.email) || document.getElementById('lookupEmail').value.trim();
+          const token = (lockedSigningSession && lockedSigningSession.token) || document.getElementById('lookupToken').value.trim().toUpperCase();
           const signature = document.getElementById('typedSignature').value.trim();
-          const eligibilityAttested = document.getElementById('eligibilityConsent').checked;
+          const eligibilityEl = document.getElementById('eligibilityConsent');
+          const esignEl = document.getElementById('esignConsent');
+          const eligibilityAttested = Boolean(eligibilityEl && eligibilityEl.checked);
+          const esignAttested = Boolean(esignEl && esignEl.checked);
           const sigPayload = signForm._getSignaturePayload
             ? signForm._getSignaturePayload()
             : { signatureMode: 'typed', signaturePngDataUrl: '', hasDrawnStrokes: false };
+
+          if (!eligibilityAttested || !esignAttested) {
+            if (statusEl) {
+              statusEl.className = 'status-msg error';
+              statusEl.textContent = 'Please check both required consent boxes before executing.';
+            }
+            return;
+          }
 
           if (sigPayload.signatureMode === 'drawn' && !sigPayload.hasDrawnStrokes) {
             if (statusEl) {
@@ -822,9 +932,16 @@
           if (submitBtn) submitBtn.disabled = true;
 
           try {
+            const drawnSha256 = sigPayload.signaturePngDataUrl
+              ? await sha256DataUrl(sigPayload.signaturePngDataUrl)
+              : '';
+            const cappedPng = sigPayload.signaturePngDataUrl && sigPayload.signaturePngDataUrl.length <= 250000
+              ? sigPayload.signaturePngDataUrl
+              : '';
+
             const res = await fetch(APPS_SCRIPT_URL, {
               method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 action: 'submit_esignature',
                 email: email,
@@ -832,32 +949,37 @@
                 signature: signature,
                 typedSignature: signature,
                 signatureMode: sigPayload.signatureMode,
-                signaturePngDataUrl: sigPayload.signaturePngDataUrl,
-                contentSha256: currentSnapshotMeta.contentSha256 || '',
+                signaturePngDataUrl: cappedPng,
+                drawnSignatureSha256: drawnSha256,
+                contentSha256: (lockedSigningSession && lockedSigningSession.contentSha256) || currentSnapshotMeta.contentSha256 || '',
                 eligibilityAttested: eligibilityAttested,
+                esignAttested: esignAttested,
                 userAgent: navigator.userAgent
               })
             });
-            const data = await res.json();
+            const data = await readJsonResponse(res);
 
             if (data.status === 'success') {
               const safeAuditId = escapeHtmlClient(data.auditId || 'Recorded');
               const isPreCert = Boolean(data.isPreCertMaster);
-              const nextUrl = !isPreCert ? (data.taxPortalUrl || data.portalUrl || '') : '';
-              const downloadBtn = data.pdfDownloadUrl
-                ? `<a href="${encodeURI(data.pdfDownloadUrl)}" target="_blank" rel="noopener noreferrer"
+              const nextUrl = !isPreCert ? sanitizeSafeUrl(data.taxPortalUrl || data.portalUrl || '') : '';
+              const safePdfUrl = sanitizeSafeUrl(data.pdfDownloadUrl);
+              const safeCopyUrl = sanitizeSafeUrl(data.copyUrl);
+
+              const downloadBtn = safePdfUrl
+                ? `<a href="${escapeHtmlClient(safePdfUrl)}" target="_blank" rel="noopener noreferrer"
                       style="display:inline-flex;align-items:center;gap:6px;background:#10b981;color:#052e16;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">
                      &#11015; Download Signed Copy (PDF)
                    </a>`
                 : '';
-              const receiptBtn = isPreCert && data.copyUrl
-                ? `<a href="${encodeURI(data.copyUrl)}" target="_blank" rel="noopener noreferrer"
+              const receiptBtn = isPreCert && safeCopyUrl
+                ? `<a href="${escapeHtmlClient(safeCopyUrl)}" target="_blank" rel="noopener noreferrer"
                       style="display:inline-flex;align-items:center;gap:6px;background:#8b5cf6;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">
                      View / Download Executed Copy &#8599;
                    </a>`
                 : '';
               const nextStepBtn = !isPreCert && nextUrl
-                ? `<a href="${encodeURI(nextUrl)}"
+                ? `<a href="${escapeHtmlClient(nextUrl)}"
                       style="display:inline-flex;align-items:center;gap:6px;background:#8b5cf6;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">
                      Continue to Next Step &#8599;
                    </a>`
@@ -876,6 +998,7 @@
                   : `Agreement & Schedule A Executed! Audit ID: ${safeAuditId}.`;
               }
               if (submitBtn) submitBtn.textContent = 'Agreement Executed ✓';
+              lockedSigningSession = null;
 
               setTimeout(() => {
                 const signCard = document.getElementById('sign-card');
@@ -919,13 +1042,13 @@
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             action: 'get_signed_receipt',
             receipt: receiptToken
           })
         });
-        const data = await res.json();
+        const data = await readJsonResponse(res);
 
         if (data.status !== 'success' || !data.html) {
           signCard.innerHTML = `
@@ -944,6 +1067,7 @@
             }) + ' EST'
           : 'On File';
 
+        const safeHtml = sanitizeSnapshotHtml(data.html);
         signCard.innerHTML = `
           <div class="verified-identity-bar">
             <span><strong>Audit ID:</strong> ${escapeHtmlClient(data.auditId || 'N/A')}</span>
@@ -957,7 +1081,7 @@
             </div>
             <button type="button" class="btn btn-secondary" id="receipt-print-btn">View / Print PDF</button>
           </div>
-          <div class="terms-box terms-richtext">${data.html}</div>
+          <div class="terms-box terms-richtext">${safeHtml}</div>
           <div class="print-snapshot-footer">
             Audit ID: ${escapeHtmlClient(data.auditId || 'N/A')} | Receipt: ${escapeHtmlClient(receiptToken)}
             ${data.contentSha256 ? ` | SHA-256: ${escapeHtmlClient(data.contentSha256)}` : ''}
@@ -968,9 +1092,14 @@
         if (printBtn) {
           printBtn.addEventListener('click', () => {
             document.body.classList.add('printing-contract-only');
-            const cleanup = () => document.body.classList.remove('printing-contract-only');
+            let cleaned = false;
+            const cleanup = () => {
+              if (cleaned) return;
+              cleaned = true;
+              document.body.classList.remove('printing-contract-only');
+            };
             window.addEventListener('afterprint', cleanup, { once: true });
-            setTimeout(cleanup, 1500);
+            setTimeout(cleanup, 15000);
             window.print();
           });
         }
@@ -993,16 +1122,17 @@
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             action: 'fetch_contract_for_sign',
             email: email,
             token: token
           })
         });
-        const data = await res.json();
+        const data = await readJsonResponse(res);
 
         if (data.status !== 'success' || !data.html) {
+          lockedSigningSession = null;
           signCard.style.display = 'none';
           signCard.innerHTML = '';
           statusEl.className = 'status-msg error';
@@ -1015,6 +1145,11 @@
           contentSha256: data.contentSha256 || '',
           issuedAt: data.issuedAt || data.issued_at || ''
         };
+        lockedSigningSession = {
+          email: email,
+          token: token,
+          contentSha256: data.contentSha256 || ''
+        };
 
         if (data.title) {
           applyDocumentHeading(data.title);
@@ -1022,10 +1157,11 @@
           applyDocumentHeading('Contractor Affiliation & Security Agreement');
         }
 
-        signCard.innerHTML = data.html;
+        signCard.innerHTML = sanitizeSnapshotHtml(data.html);
         signCard.style.display = 'block';
         enhanceAgreementControls(signCard, token, Boolean(data.isPreCertMaster), email);
         bindSignFormEvents();
+        scrubSensitiveQueryParams();
         statusEl.textContent = 'Verified. Review your full agreement below and execute your signature.';
         signCard.scrollIntoView({ behavior: 'smooth' });
       } catch (err) {
