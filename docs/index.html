@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bringing Convenience to you | Universal Hands, LLC</title>
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-  <link rel="manifest" href="/manifest.json" />  
+  <link rel="manifest" href="/manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +18,7 @@
       --accent-plasma: #ff4d79;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -76,7 +76,6 @@
       font-family: 'Space Grotesk', sans-serif;
     }
 
-    /* Corner Coordinates Telemetry Overlay */
     .coords-hud {
       position: fixed;
       inset: 0;
@@ -150,7 +149,6 @@
       }
     }
 
-    /* Synchronized Fade-In & Fade-Out Veil (Locked to 1.15s Transition Rate) */
     #page-fade-veil {
       position: fixed;
       inset: 0;
@@ -170,7 +168,6 @@
       pointer-events: auto;
     }
 
-    /* Synchronized UI Chrome Fade-Out at Same Rate */
     #site-header, #site-footer {
       transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -183,13 +180,11 @@
   </style>
 </head>
 <body>
-  <!-- Full-Screen Veil Locked to Same Fade-In & Fade-Out Rate -->
   <div id="page-fade-veil" aria-hidden="true"></div>
 
   <div class="space-backdrop"></div>
   <canvas id="cosmic-stage" aria-label="Interactive UNI Cosmic Navigation Graphic"></canvas>
 
-  <!-- Corner Coordinates Telemetry HUD -->
   <div class="coords-hud" aria-hidden="true">
     <div class="hud-corner hud-tl">
       <div><span class="hud-dot"></span>CORE_SYNC // ACTIVE</div>
@@ -267,6 +262,15 @@
         }
       };
 
+      // Uploaded image for electron3 (place your file at assets/favicon-work.jpg)
+      const electron3Img = new Image();
+      electron3Img.decoding = 'async';
+      electron3Img.src = 'assets/favicon-work.jpg';
+      let electron3ImgReady = false;
+      electron3Img.addEventListener('load', () => {
+        electron3ImgReady = true;
+      });
+
       const grainCanvas = document.createElement('canvas');
       grainCanvas.width = 96;
       grainCanvas.height = 96;
@@ -280,109 +284,6 @@
       }
       const grainPattern = ctx.createPattern(grainCanvas, 'repeat');
 
-      // Offscreen sprite for Snippet 1's #scaled-asteroid (replaces electron3's spiral galaxy)
-      const asteroidSprite = (() => {
-        const size = 256;
-        const c = document.createElement('canvas');
-        c.width = size;
-        c.height = size;
-        const aCtx = c.getContext('2d');
-        const mid = size / 2;
-        const baseR = 88;
-
-        // Outer purple glow
-        const outerGlow = aCtx.createRadialGradient(mid, mid, baseR * 0.4, mid, mid, baseR * 1.28);
-        outerGlow.addColorStop(0, 'rgba(180, 108, 255, 0.35)');
-        outerGlow.addColorStop(1, 'rgba(180, 108, 255, 0)');
-        aCtx.fillStyle = outerGlow;
-        aCtx.beginPath();
-        aCtx.arc(mid, mid, baseR * 1.28, 0, Math.PI * 2);
-        aCtx.fill();
-
-        // Displaced rocky silhouette (approximating SVG feTurbulence + feDisplacementMap)
-        const lobes = 48;
-        aCtx.beginPath();
-        for (let i = 0; i <= lobes; i++) {
-          const ang = (i / lobes) * Math.PI * 2;
-          const bump =
-            Math.sin(ang * 5 + 0.7) * 6.5 +
-            Math.cos(ang * 9 - 1.2) * 4.2 +
-            Math.sin(ang * 15 + 2.1) * 2.4;
-          const rad = baseR + bump;
-          const px = mid + Math.cos(ang) * rad;
-          const py = mid + Math.sin(ang) * rad;
-          if (i === 0) aCtx.moveTo(px, py);
-          else aCtx.lineTo(px, py);
-        }
-        aCtx.closePath();
-
-        // Snippet 1 asteroidCore gradient
-        const coreGrad = aCtx.createRadialGradient(
-          mid + baseR * 0.22,
-          mid - baseR * 0.16,
-          baseR * 0.08,
-          mid,
-          mid,
-          baseR * 1.15
-        );
-        coreGrad.addColorStop(0, '#fff4ff');
-        coreGrad.addColorStop(0.35, '#d88cff');
-        coreGrad.addColorStop(0.75, '#6f538c');
-        coreGrad.addColorStop(1, '#2d2438');
-        aCtx.fillStyle = coreGrad;
-        aCtx.fill();
-
-        aCtx.save();
-        aCtx.clip();
-
-        // Rocky surface craters & grain
-        for (let i = 0; i < 160; i++) {
-          const ang = i * 2.39996;
-          const dist = Math.sqrt(i / 160) * baseR * 1.05;
-          const cx = mid + Math.cos(ang) * dist;
-          const cy = mid + Math.sin(ang) * dist;
-          const cr = 3 + (i % 7) * 1.6;
-          aCtx.fillStyle = i % 2 === 0 ? 'rgba(235, 228, 245, 0.24)' : 'rgba(24, 18, 36, 0.34)';
-          aCtx.beginPath();
-          aCtx.arc(cx, cy, cr, 0, Math.PI * 2);
-          aCtx.fill();
-        }
-
-        // Emissive pockets from Snippet 1's asteroid-sparkles
-        const pockets = [
-          [-18, -22, 8],
-          [22, -14, 10],
-          [8, 24, 9],
-          [-28, 12, 6],
-          [30, 18, 7],
-          [-4, -38, 6],
-          [14, 4, 5]
-        ];
-        aCtx.globalCompositeOperation = 'lighter';
-        for (const [px, py, pr] of pockets) {
-          const sx = mid + px * 1.55;
-          const sy = mid + py * 1.55;
-          const sr = pr * 1.55;
-
-          const halo = aCtx.createRadialGradient(sx, sy, 0, sx, sy, sr * 2.1);
-          halo.addColorStop(0, 'rgba(255, 158, 242, 0.65)');
-          halo.addColorStop(1, 'rgba(255, 158, 242, 0)');
-          aCtx.fillStyle = halo;
-          aCtx.beginPath();
-          aCtx.arc(sx, sy, sr * 2.1, 0, Math.PI * 2);
-          aCtx.fill();
-
-          aCtx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-          aCtx.beginPath();
-          aCtx.arc(sx, sy, sr * 0.72, 0, Math.PI * 2);
-          aCtx.fill();
-        }
-        aCtx.restore();
-
-        return { canvas: c, baseR };
-      })();
-
-      // Gentle Rotating & Sparkling Stars
       const STAR_COUNT = 260;
       const stars = Array.from({ length: STAR_COUNT }, () => {
         const x = (Math.random() - 0.5) * 2.4;
@@ -400,14 +301,12 @@
         };
       });
 
-      // Slow Twirling Spiral Galaxies in Background
       const galaxies = [
         { bx: -0.78, by: -0.48, z: 0.35, rot: 0.45, twirlSpeed: 0.12, scale: 1.05, coreColor: 'rgba(196, 181, 253, 0.72)', armColor: 'rgba(99, 102, 241, 0.28)' },
         { bx: 0.82, by: -0.42, z: 0.68, rot: -0.62, twirlSpeed: -0.10, scale: 0.90, coreColor: 'rgba(244, 114, 182, 0.65)', armColor: 'rgba(139, 92, 246, 0.25)' },
         { bx: 0.68, by: 0.58, z: 0.50, rot: 0.28, twirlSpeed: 0.14, scale: 1.0, coreColor: 'rgba(147, 197, 253, 0.68)', armColor: 'rgba(79, 70, 229, 0.26)' }
       ];
 
-      // Streaking Star Zoom-In Filaments (Radiating Outward from Clicked Object)
       const zoomStreaks = Array.from({ length: 64 }, (_, idx) => ({
         angle: (idx / 64) * Math.PI * 2 + (Math.random() - 0.5) * 0.12,
         baseOffset: 18 + Math.random() * 90,
@@ -426,13 +325,11 @@
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
       let time = 0;
 
-      // Active in motion by default
       let hasActivated = true;
       let burstElapsed = 0;
       let burstCompleted = true;
       const BURST_DURATION = 5.4;
 
-      // Orbiting Objects Rotation State (First-step slower rate: 0.45x)
       let electronTime = 0;
       const ORBIT_RATE_SCALE = 0.45;
 
@@ -444,7 +341,6 @@
       let hoveredNodeId = null;
       const pointer = { x: -9999, y: -9999, active: false };
 
-      // Unified 1.15s Transition Rate for Streaking Star Zoom-In + Fade-Out + Fade-In
       const TRANSITION_DURATION = 1.15;
       const zoomTransition = {
         active: false,
@@ -489,7 +385,6 @@
       function drawSpaceBackground(t, dt, cx, cy) {
         const focal = Math.min(width, height) * 0.75;
 
-        // 1. Slow Twirling Spiral Galaxies in Background
         for (let i = 0; i < galaxies.length; i++) {
           const g = galaxies[i];
           g.rot += dt * g.twirlSpeed;
@@ -535,7 +430,6 @@
           }
         }
 
-        // 2. Gentle Rotating & Sparkling Stars
         const warpSpeed = 0.010;
         for (let i = 0; i < stars.length; i++) {
           const s = stars[i];
@@ -978,7 +872,6 @@
         ctx.restore();
       }
 
-      // Non-Looping Ring-Bounded "Let There Be Light" Sequence
       function drawRingBoundedLightBurst(cx, cy, S, elapsed) {
         if (!hasActivated || burstCompleted || elapsed >= BURST_DURATION) {
           if (hasActivated && elapsed >= BURST_DURATION) {
@@ -1109,7 +1002,6 @@
         ctx.restore();
       }
 
-      // Streaking Star Zoom-In Overlay (Synchronized to Same 1.15s Fade Rate)
       function drawStreakingStarZoom(p, fx, fy) {
         const ease = p * p * (3 - 2 * p);
         const fadeEnvelope = Math.sin(Math.min(1, p) * Math.PI * 0.85);
@@ -1300,32 +1192,50 @@
         }
 
         if (id === 'electron3') {
-          // Replaced with Snippet 1's #scaled-asteroid displaced glowing orb
-          const drawR = r * 1.28;
-          ctx.save();
-          ctx.rotate(t * 0.22);
-          ctx.drawImage(
-            asteroidSprite.canvas,
-            -drawR,
-            -drawR,
-            drawR * 2,
-            drawR * 2
-          );
-          ctx.restore();
+          const halo = ctx.createRadialGradient(0, 0, r * 0.25, 0, 0, r * 1.65);
+          halo.addColorStop(0, isHovered ? 'rgba(244, 114, 182, 0.65)' : 'rgba(168, 85, 247, 0.42)');
+          halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 1.65, 0, Math.PI * 2);
+          ctx.fill();
 
-          if (isHovered) {
+          if (electron3ImgReady && electron3Img.naturalWidth > 0) {
+            ctx.save();
+            ctx.rotate(t * 0.18);
             ctx.beginPath();
-            ctx.arc(0, 0, r * 1.04, 0, Math.PI * 2);
-            ctx.strokeStyle = 'rgba(245, 208, 254, 0.88)';
-            ctx.lineWidth = 1.6;
-            ctx.stroke();
+            ctx.arc(0, 0, r * 1.05, 0, Math.PI * 2);
+            ctx.clip();
+
+            const aspect = electron3Img.naturalWidth / electron3Img.naturalHeight;
+            let dw = r * 2.15;
+            let dh = r * 2.15;
+            if (aspect > 1) dw = dh * aspect;
+            else dh = dw / aspect;
+
+            ctx.drawImage(electron3Img, -dw * 0.5, -dh * 0.5, dw, dh);
+            ctx.restore();
+          } else {
+            const fallback = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.1, 0, 0, r * 1.05);
+            fallback.addColorStop(0, '#f5d0fe');
+            fallback.addColorStop(0.6, '#7e22ce');
+            fallback.addColorStop(1, '#1e1b4b');
+            ctx.fillStyle = fallback;
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 1.05, 0, Math.PI * 2);
+            ctx.fill();
           }
+
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 1.05, 0, Math.PI * 2);
+          ctx.strokeStyle = isHovered ? 'rgba(245, 208, 254, 0.95)' : 'rgba(192, 132, 252, 0.65)';
+          ctx.lineWidth = isHovered ? 1.8 : 1.2;
+          ctx.stroke();
 
           ctx.restore();
           return;
         }
 
-        // Node II (About Us): Slow Spinning Crystalline Moon Sphere
         const lightAngle = Math.atan2(starY - y, starX - x);
         const lx = Math.cos(lightAngle) * r * 0.38;
         const ly = Math.sin(lightAngle) * r * 0.38;
