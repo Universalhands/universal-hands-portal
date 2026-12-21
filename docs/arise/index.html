@@ -625,7 +625,7 @@
         </div>
         <div class="form-group" id="group-cert-code" style="display:none;">
           <label for="certCode">Certification Verification Code (XX_XXXXX)</label>
-          <input type="text" id="certCode" name="certCode" placeholder="XX_XXXXX (or UH-XXXX)" style="text-transform:uppercase;" />
+          <input type="text" id="certCode" name="certCode" placeholder="XX_XXXXX (or XX-XXXX)" style="text-transform:uppercase;" />
         </div>
         <div class="turnstile-wrap" id="ops-turnstile-wrap"></div>
         <button type="submit" class="btn btn-primary" style="width:100%;" id="ops-submit-btn">Complete Registration</button>
@@ -808,7 +808,7 @@
       } else {
         actionInput.value = 'confirm_74716';
         title.textContent = 'Confirm Client Certification';
-        desc.textContent = 'Completed client certification? Enter your registered email and single-use XX_XXXXX verification code (or legacy UH-XXXX code) to unlock your Client Schedule A Addendum.';
+        desc.textContent = 'Completed client certification? Enter your registered email and single-use XX_XXXXX verification code (or legacy XX-XXXX code) to unlock your Client Schedule A Addendum.';
         submitBtn.textContent = 'Verify Certification';
         renderTurnstileWidget('ops-turnstile-wrap');
       }
