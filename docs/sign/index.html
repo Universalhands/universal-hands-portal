@@ -1033,6 +1033,7 @@
       const lookupCard = document.getElementById('lookup-card');
       const signCard = document.getElementById('sign-card');
       if (lookupCard) lookupCard.style.display = 'none';
+      lockedSigningSession = null;
       signCard.style.display = 'block';
       signCard.innerHTML = `
         <h2>Loading Executed Agreement Copy...</h2>
