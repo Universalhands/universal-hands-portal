@@ -962,7 +962,6 @@
             if (data.status === 'success') {
               const safeAuditId = escapeHtmlClient(data.auditId || 'Recorded');
               const isPreCert = Boolean(data.isPreCertMaster);
-              const nextUrl = !isPreCert ? sanitizeSafeUrl(data.taxPortalUrl || data.portalUrl || '') : '';
               const safePdfUrl = sanitizeSafeUrl(data.pdfDownloadUrl);
               const safeCopyUrl = sanitizeSafeUrl(data.copyUrl);
 
@@ -978,13 +977,7 @@
                      View / Download Executed Copy &#8599;
                    </a>`
                 : '';
-              const nextStepBtn = !isPreCert && nextUrl
-                ? `<a href="${escapeHtmlClient(nextUrl)}"
-                      style="display:inline-flex;align-items:center;gap:6px;background:#8b5cf6;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">
-                     Continue to Next Step &#8599;
-                   </a>`
-                : '';
-              const actionRowHtml = (downloadBtn || receiptBtn || nextStepBtn)
+             const actionRowHtml = (downloadBtn || receiptBtn)
                 ? `<div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:12px;">
                      ${downloadBtn}
                      ${receiptBtn}
@@ -1001,12 +994,12 @@
               lockedSigningSession = null;
 
               setTimeout(() => {
-                const signCard = document.getElementById('sign-card');
-                if (!signCard) return;
+               const lookupCard = document.getElementById('lookup-card');
+               if (lookupCard) lookupCard.style.display = 'none';
                 signCard.innerHTML = `
                   <h2>Agreement Executed (${safeAuditId})</h2>
                   <p style="color:#cbd5e1; line-height:1.65;">
-                    This single-use signing session is now closed and locked. Your executed copy has been sent to your email and can also be accessed via your 72-hour receipt link (no PDF attached to email).
+                    This single-use signing session is now closed and locked. Your executed copy has been sent to your email and you can safely close this tab.
                   </p>
                   ${actionRowHtml}
                 `;
