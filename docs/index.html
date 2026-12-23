@@ -290,6 +290,103 @@
       }
       const grainPattern = ctx.createPattern(grainCanvas, 'repeat');
 
+      // Pre-rendered displaced rocky orb sprite (combines rocky silhouette + purple/pink emissive pockets)
+      const asteroidSprite = (() => {
+        const size = 256;
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const aCtx = c.getContext('2d');
+        const mid = size / 2;
+        const baseR = 86;
+
+        const halo = aCtx.createRadialGradient(mid, mid, baseR * 0.4, mid, mid, baseR * 1.32);
+        halo.addColorStop(0, 'rgba(201, 122, 214, 0.42)');
+        halo.addColorStop(1, 'rgba(201, 122, 214, 0)');
+        aCtx.fillStyle = halo;
+        aCtx.beginPath();
+        aCtx.arc(mid, mid, baseR * 1.32, 0, Math.PI * 2);
+        aCtx.fill();
+
+        const lobes = 56;
+        aCtx.beginPath();
+        for (let i = 0; i <= lobes; i++) {
+          const ang = (i / lobes) * Math.PI * 2;
+          const bump =
+            Math.sin(ang * 5 + 0.7) * 6.0 +
+            Math.cos(ang * 9 - 1.2) * 3.8 +
+            Math.sin(ang * 15 + 2.1) * 2.2;
+          const rad = baseR + bump;
+          const px = mid + Math.cos(ang) * rad;
+          const py = mid + Math.sin(ang) * rad;
+          if (i === 0) aCtx.moveTo(px, py);
+          else aCtx.lineTo(px, py);
+        }
+        aCtx.closePath();
+
+        const coreGrad = aCtx.createRadialGradient(
+          mid - baseR * 0.30,
+          mid - baseR * 0.25,
+          baseR * 0.06,
+          mid + baseR * 0.25,
+          mid + baseR * 0.30,
+          baseR * 1.22
+        );
+        coreGrad.addColorStop(0, '#ffe8f7');
+        coreGrad.addColorStop(0.28, '#d47ee0');
+        coreGrad.addColorStop(0.65, '#5e1d52');
+        coreGrad.addColorStop(1, '#240b24');
+        aCtx.fillStyle = coreGrad;
+        aCtx.fill();
+
+        aCtx.save();
+        aCtx.clip();
+
+        for (let i = 0; i < 180; i++) {
+          const ang = i * 2.39996;
+          const dist = Math.sqrt(i / 180) * baseR * 1.08;
+          const cx = mid + Math.cos(ang) * dist;
+          const cy = mid + Math.sin(ang) * dist;
+          const cr = 2.6 + (i % 7) * 1.5;
+          aCtx.fillStyle = i % 2 === 0 ? 'rgba(255, 232, 247, 0.22)' : 'rgba(36, 11, 36, 0.38)';
+          aCtx.beginPath();
+          aCtx.arc(cx, cy, cr, 0, Math.PI * 2);
+          aCtx.fill();
+        }
+
+        const pockets = [
+          [-18, -22, 7],
+          [22, -14, 9],
+          [8, 24, 8],
+          [-28, 12, 5.5],
+          [30, 18, 6.5],
+          [-4, -38, 5.5],
+          [14, 4, 4.5]
+        ];
+        aCtx.globalCompositeOperation = 'lighter';
+        for (const [px, py, pr] of pockets) {
+          const sx = mid + px * 1.5;
+          const sy = mid + py * 1.5;
+          const sr = pr * 1.5;
+
+          const pGlow = aCtx.createRadialGradient(sx, sy, 0, sx, sy, sr * 2.2);
+          pGlow.addColorStop(0, 'rgba(255, 180, 242, 0.72)');
+          pGlow.addColorStop(1, 'rgba(255, 180, 242, 0)');
+          aCtx.fillStyle = pGlow;
+          aCtx.beginPath();
+          aCtx.arc(sx, sy, sr * 2.2, 0, Math.PI * 2);
+          aCtx.fill();
+
+          aCtx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+          aCtx.beginPath();
+          aCtx.arc(sx, sy, sr * 0.68, 0, Math.PI * 2);
+          aCtx.fill();
+        }
+        aCtx.restore();
+
+        return c;
+      })();
+
       // Gentle Rotating & Sparkling Stars
       const STAR_COUNT = 260;
       const stars = Array.from({ length: STAR_COUNT }, () => {
@@ -397,7 +494,6 @@
       function drawSpaceBackground(t, dt, cx, cy) {
         const focal = Math.min(width, height) * 0.75;
 
-        // 1. Slow Twirling Spiral Galaxies in Background
         for (let i = 0; i < galaxies.length; i++) {
           const g = galaxies[i];
           g.rot += dt * g.twirlSpeed;
@@ -443,7 +539,6 @@
           }
         }
 
-        // 2. Gentle Rotating & Sparkling Stars
         const warpSpeed = 0.010;
         for (let i = 0; i < stars.length; i++) {
           const s = stars[i];
@@ -728,59 +823,18 @@
         ctx.restore();
       }
 
-      // Canvas equivalent of .purple-planet for orbiting node rendering
-      function drawPurplePlanet(r, isHovered) {
+      function drawRockyAsteroid(r, isHovered, t) {
+        const drawR = r * 1.32;
         ctx.save();
-
-        ctx.shadowColor = isHovered ? 'rgba(212, 126, 224, 0.75)' : 'rgba(201, 122, 214, 0.45)';
-        ctx.shadowBlur = isHovered ? 32 : 24;
-
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.fillStyle = '#5e1d52';
-        ctx.fill();
-
-        ctx.shadowBlur = 0;
-        ctx.save();
-        ctx.clip();
-
-        const baseGrad = ctx.createRadialGradient(
-          r * 0.30,
-          r * 0.40,
-          r * 0.05,
-          r * 0.30,
-          r * 0.40,
-          r * 1.35
-        );
-        baseGrad.addColorStop(0, '#240b24');
-        baseGrad.addColorStop(0.55, '#5e1d52');
-        baseGrad.addColorStop(1, '#8d3776');
-        ctx.fillStyle = baseGrad;
-        ctx.fillRect(-r, -r, r * 2, r * 2);
-
-        const highlightGrad = ctx.createRadialGradient(
-          -r * 0.40,
-          -r * 0.50,
-          0,
-          -r * 0.40,
-          -r * 0.50,
-          r * 1.15
-        );
-        highlightGrad.addColorStop(0, '#ffe8f7');
-        highlightGrad.addColorStop(0.32, '#d47ee0');
-        highlightGrad.addColorStop(0.75, 'rgba(212, 126, 224, 0)');
-        highlightGrad.addColorStop(1, 'rgba(212, 126, 224, 0)');
-        ctx.fillStyle = highlightGrad;
-        ctx.fillRect(-r, -r, r * 2, r * 2);
-
-        ctx.restore();
-
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.strokeStyle = isHovered ? 'rgba(255, 232, 247, 0.85)' : 'rgba(212, 126, 224, 0.45)';
-        ctx.lineWidth = isHovered ? 1.6 : 1.0;
-        ctx.stroke();
-
+        ctx.rotate(t * 0.24);
+        ctx.drawImage(asteroidSprite, -drawR, -drawR, drawR * 2, drawR * 2);
+        if (isHovered) {
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 1.08, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255, 232, 247, 0.88)';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
         ctx.restore();
       }
 
@@ -942,7 +996,6 @@
         ctx.restore();
       }
 
-      // Non-Looping Ring-Bounded "Let There Be Light" Sequence
       function drawRingBoundedLightBurst(cx, cy, S, elapsed) {
         if (!hasActivated || burstCompleted || elapsed >= BURST_DURATION) {
           if (hasActivated && elapsed >= BURST_DURATION) {
@@ -1073,7 +1126,6 @@
         ctx.restore();
       }
 
-      // Streaking Star Zoom-In Overlay (Synchronized to Same 1.15s Fade Rate)
       function drawStreakingStarZoom(p, fx, fy) {
         const ease = p * p * (3 - 2 * p);
         const fadeEnvelope = Math.sin(Math.min(1, p) * Math.PI * 0.85);
@@ -1264,7 +1316,7 @@
         }
 
         if (id === 'electron3') {
-          drawPurplePlanet(r, isHovered);
+          drawRockyAsteroid(r, isHovered, t);
           ctx.restore();
           return;
         }
