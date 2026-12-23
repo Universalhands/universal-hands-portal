@@ -673,6 +673,7 @@
   </div>
 
   <script>
+    const WORKER_API_URL  = 'https://universalhands-api.jgray-4bd.workers.dev';
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx7WTMvqYwTPQ49EWD-pKg7EFJUEhZjdQ3lusfcoa1ix9XpXQV9_9WSZCysAN9M3lcd3Q/exec';
     const TURNSTILE_SITE_KEY = '0x4AAAAAAGqQ7UgagyoWyxBi';
 
@@ -800,7 +801,7 @@
         });
         const data = await res.json();
         if (data.status === 'success') {
-          statusEl.textContent = 'Message sent! Our team will reply to your email shortly.';
+          statusEl.textContent = 'Message sent! we will reply to your email shortly.';
           e.target.reset();
           resetTurnstileWidget('contact-turnstile-wrap');
           setTimeout(closeContactModal, 1800);
@@ -935,8 +936,12 @@
       statusEl.className = 'form-status';
       statusEl.textContent = 'Processing...';
 
+      const endpoint = (action === 'register_lead' || action === 'confirm_74716')
+        ? WORKER_API_URL
+        : APPS_SCRIPT_URL;
+
       try {
-        const res = await fetch(APPS_SCRIPT_URL, {
+        const res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
@@ -965,7 +970,7 @@
             closeOpsModal();
           }, 2500);
         } else {
-          statusEl.textContent = data.message || 'Certification verified! Our team will send your Client Schedule A shortly.';
+          statusEl.textContent = data.message || 'Certification verified! we will send your Client Schedule A shortly.';
           e.target.reset();
           resetTurnstileWidget('ops-turnstile-wrap');
           if (data.signUrl) {
