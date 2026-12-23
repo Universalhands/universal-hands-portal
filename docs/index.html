@@ -18,7 +18,7 @@
       --accent-plasma: #ff4d79;
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -33,6 +33,16 @@
       background-color: #000000;
       font-family: 'Inter', sans-serif;
       color: #f4f5ff;
+    }
+
+    .purple-planet {
+      width: 180px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 25%, #ffe8f7 0%, #d47ee0 18%, transparent 45%),
+        radial-gradient(circle at 65% 70%, #240b24 0%, #5e1d52 55%, #8d3776 100%);
+      box-shadow: 0 0 24px rgba(201, 122, 214, 0.45);
     }
 
     .space-backdrop {
@@ -76,6 +86,7 @@
       font-family: 'Space Grotesk', sans-serif;
     }
 
+    /* Corner Coordinates Telemetry Overlay */
     .coords-hud {
       position: fixed;
       inset: 0;
@@ -149,6 +160,7 @@
       }
     }
 
+    /* Synchronized Fade-In & Fade-Out Veil (Locked to 1.15s Transition Rate) */
     #page-fade-veil {
       position: fixed;
       inset: 0;
@@ -168,6 +180,7 @@
       pointer-events: auto;
     }
 
+    /* Synchronized UI Chrome Fade-Out at Same Rate */
     #site-header, #site-footer {
       transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -180,11 +193,13 @@
   </style>
 </head>
 <body>
+  <!-- Full-Screen Veil Locked to Same Fade-In & Fade-Out Rate -->
   <div id="page-fade-veil" aria-hidden="true"></div>
 
   <div class="space-backdrop"></div>
   <canvas id="cosmic-stage" aria-label="Interactive UNI Cosmic Navigation Graphic"></canvas>
 
+  <!-- Corner Coordinates Telemetry HUD -->
   <div class="coords-hud" aria-hidden="true">
     <div class="hud-corner hud-tl">
       <div><span class="hud-dot"></span>CORE_SYNC // ACTIVE</div>
@@ -262,34 +277,6 @@
         }
       };
 
-      // Uploaded image for electron3 (place your file at assets/favicon-work.jpg)
-      const electron3Img = new Image();
-electron3Img.decoding = 'async';
-let electron3ImgReady = false;
-
-const candidates = [
-  'assets/favicon-work.png',
-  'assets/Favicon%20work.png',
-  'assets/favicon.png',
-  'assets/favicon-work.jpg'
-];
-let candidateIndex = 0;
-
-electron3Img.addEventListener('load', () => {
-  electron3ImgReady = true;
-});
-
-electron3Img.addEventListener('error', () => {
-  candidateIndex += 1;
-  if (candidateIndex < candidates.length) {
-    electron3Img.src = candidates[candidateIndex];
-  } else {
-    console.warn('electron3 image failed to load. Checked:', candidates);
-  }
-});
-
-electron3Img.src = candidates[0];
-
       const grainCanvas = document.createElement('canvas');
       grainCanvas.width = 96;
       grainCanvas.height = 96;
@@ -303,6 +290,7 @@ electron3Img.src = candidates[0];
       }
       const grainPattern = ctx.createPattern(grainCanvas, 'repeat');
 
+      // Gentle Rotating & Sparkling Stars
       const STAR_COUNT = 260;
       const stars = Array.from({ length: STAR_COUNT }, () => {
         const x = (Math.random() - 0.5) * 2.4;
@@ -320,12 +308,14 @@ electron3Img.src = candidates[0];
         };
       });
 
+      // Slow Twirling Spiral Galaxies in Background
       const galaxies = [
         { bx: -0.78, by: -0.48, z: 0.35, rot: 0.45, twirlSpeed: 0.12, scale: 1.05, coreColor: 'rgba(196, 181, 253, 0.72)', armColor: 'rgba(99, 102, 241, 0.28)' },
         { bx: 0.82, by: -0.42, z: 0.68, rot: -0.62, twirlSpeed: -0.10, scale: 0.90, coreColor: 'rgba(244, 114, 182, 0.65)', armColor: 'rgba(139, 92, 246, 0.25)' },
         { bx: 0.68, by: 0.58, z: 0.50, rot: 0.28, twirlSpeed: 0.14, scale: 1.0, coreColor: 'rgba(147, 197, 253, 0.68)', armColor: 'rgba(79, 70, 229, 0.26)' }
       ];
 
+      // Streaking Star Zoom-In Filaments (Radiating Outward from Clicked Object)
       const zoomStreaks = Array.from({ length: 64 }, (_, idx) => ({
         angle: (idx / 64) * Math.PI * 2 + (Math.random() - 0.5) * 0.12,
         baseOffset: 18 + Math.random() * 90,
@@ -344,11 +334,13 @@ electron3Img.src = candidates[0];
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
       let time = 0;
 
+      // Active in motion by default
       let hasActivated = true;
       let burstElapsed = 0;
       let burstCompleted = true;
       const BURST_DURATION = 5.4;
 
+      // Orbiting Objects Rotation State (First-step slower rate: 0.45x)
       let electronTime = 0;
       const ORBIT_RATE_SCALE = 0.45;
 
@@ -360,6 +352,7 @@ electron3Img.src = candidates[0];
       let hoveredNodeId = null;
       const pointer = { x: -9999, y: -9999, active: false };
 
+      // Unified 1.15s Transition Rate for Streaking Star Zoom-In + Fade-Out + Fade-In
       const TRANSITION_DURATION = 1.15;
       const zoomTransition = {
         active: false,
@@ -404,6 +397,7 @@ electron3Img.src = candidates[0];
       function drawSpaceBackground(t, dt, cx, cy) {
         const focal = Math.min(width, height) * 0.75;
 
+        // 1. Slow Twirling Spiral Galaxies in Background
         for (let i = 0; i < galaxies.length; i++) {
           const g = galaxies[i];
           g.rot += dt * g.twirlSpeed;
@@ -449,6 +443,7 @@ electron3Img.src = candidates[0];
           }
         }
 
+        // 2. Gentle Rotating & Sparkling Stars
         const warpSpeed = 0.010;
         for (let i = 0; i < stars.length; i++) {
           const s = stars[i];
@@ -733,6 +728,62 @@ electron3Img.src = candidates[0];
         ctx.restore();
       }
 
+      // Canvas equivalent of .purple-planet for orbiting node rendering
+      function drawPurplePlanet(r, isHovered) {
+        ctx.save();
+
+        ctx.shadowColor = isHovered ? 'rgba(212, 126, 224, 0.75)' : 'rgba(201, 122, 214, 0.45)';
+        ctx.shadowBlur = isHovered ? 32 : 24;
+
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fillStyle = '#5e1d52';
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+        ctx.save();
+        ctx.clip();
+
+        const baseGrad = ctx.createRadialGradient(
+          r * 0.30,
+          r * 0.40,
+          r * 0.05,
+          r * 0.30,
+          r * 0.40,
+          r * 1.35
+        );
+        baseGrad.addColorStop(0, '#240b24');
+        baseGrad.addColorStop(0.55, '#5e1d52');
+        baseGrad.addColorStop(1, '#8d3776');
+        ctx.fillStyle = baseGrad;
+        ctx.fillRect(-r, -r, r * 2, r * 2);
+
+        const highlightGrad = ctx.createRadialGradient(
+          -r * 0.40,
+          -r * 0.50,
+          0,
+          -r * 0.40,
+          -r * 0.50,
+          r * 1.15
+        );
+        highlightGrad.addColorStop(0, '#ffe8f7');
+        highlightGrad.addColorStop(0.32, '#d47ee0');
+        highlightGrad.addColorStop(0.75, 'rgba(212, 126, 224, 0)');
+        highlightGrad.addColorStop(1, 'rgba(212, 126, 224, 0)');
+        ctx.fillStyle = highlightGrad;
+        ctx.fillRect(-r, -r, r * 2, r * 2);
+
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.strokeStyle = isHovered ? 'rgba(255, 232, 247, 0.85)' : 'rgba(212, 126, 224, 0.45)';
+        ctx.lineWidth = isHovered ? 1.6 : 1.0;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
       function drawLetterU(cx, cy, S) {
         const uW = S * 0.068;
         const uH = S * 0.092;
@@ -891,6 +942,7 @@ electron3Img.src = candidates[0];
         ctx.restore();
       }
 
+      // Non-Looping Ring-Bounded "Let There Be Light" Sequence
       function drawRingBoundedLightBurst(cx, cy, S, elapsed) {
         if (!hasActivated || burstCompleted || elapsed >= BURST_DURATION) {
           if (hasActivated && elapsed >= BURST_DURATION) {
@@ -1021,6 +1073,7 @@ electron3Img.src = candidates[0];
         ctx.restore();
       }
 
+      // Streaking Star Zoom-In Overlay (Synchronized to Same 1.15s Fade Rate)
       function drawStreakingStarZoom(p, fx, fy) {
         const ease = p * p * (3 - 2 * p);
         const fadeEnvelope = Math.sin(Math.min(1, p) * Math.PI * 0.85);
@@ -1075,7 +1128,7 @@ electron3Img.src = candidates[0];
             ring: 0,
             speed: 0.34,
             phase: 0.35,
-            size: S * 0.038,
+            size: S * 0.040,
             wakeColor: '96, 165, 250'
           },
           {
@@ -1084,7 +1137,7 @@ electron3Img.src = candidates[0];
             ring: 1,
             speed: -0.30,
             phase: 2.35,
-            size: S * 0.038,
+            size: S * 0.030,
             wakeColor: '139, 92, 246'
           },
           {
@@ -1093,8 +1146,8 @@ electron3Img.src = candidates[0];
             ring: 0,
             speed: 0.34,
             phase: 3.55,
-            size: S * 0.038,
-            wakeColor: '244, 114, 182'
+            size: S * 0.040,
+            wakeColor: '212, 126, 224'
           }
         ];
 
@@ -1211,50 +1264,12 @@ electron3Img.src = candidates[0];
         }
 
         if (id === 'electron3') {
-          const halo = ctx.createRadialGradient(0, 0, r * 0.25, 0, 0, r * 1.65);
-          halo.addColorStop(0, isHovered ? 'rgba(244, 114, 182, 0.65)' : 'rgba(168, 85, 247, 0.42)');
-          halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
-          ctx.fillStyle = halo;
-          ctx.beginPath();
-          ctx.arc(0, 0, r * 1.65, 0, Math.PI * 2);
-          ctx.fill();
-
-          if (electron3ImgReady && electron3Img.naturalWidth > 0) {
-            ctx.save();
-            ctx.rotate(t * 0.18);
-            ctx.beginPath();
-            ctx.arc(0, 0, r * 1.05, 0, Math.PI * 2);
-            ctx.clip();
-
-            const aspect = electron3Img.naturalWidth / electron3Img.naturalHeight;
-            let dw = r * 2.15;
-            let dh = r * 2.15;
-            if (aspect > 1) dw = dh * aspect;
-            else dh = dw / aspect;
-
-            ctx.drawImage(electron3Img, -dw * 0.5, -dh * 0.5, dw, dh);
-            ctx.restore();
-          } else {
-            const fallback = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.1, 0, 0, r * 1.05);
-            fallback.addColorStop(0, '#f5d0fe');
-            fallback.addColorStop(0.6, '#7e22ce');
-            fallback.addColorStop(1, '#1e1b4b');
-            ctx.fillStyle = fallback;
-            ctx.beginPath();
-            ctx.arc(0, 0, r * 1.05, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          ctx.beginPath();
-          ctx.arc(0, 0, r * 1.05, 0, Math.PI * 2);
-          ctx.strokeStyle = isHovered ? 'rgba(245, 208, 254, 0.95)' : 'rgba(192, 132, 252, 0.65)';
-          ctx.lineWidth = isHovered ? 1.8 : 1.2;
-          ctx.stroke();
-
+          drawPurplePlanet(r, isHovered);
           ctx.restore();
           return;
         }
 
+        // Node II (About Us): Slow Spinning Crystalline Moon Sphere
         const lightAngle = Math.atan2(starY - y, starX - x);
         const lx = Math.cos(lightAngle) * r * 0.38;
         const ly = Math.sin(lightAngle) * r * 0.38;
