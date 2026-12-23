@@ -555,7 +555,7 @@
         </div>
 
         <div class="ai-messages" id="ai-messages">
-          <div class="ai-msg bot welcome-msg"><strong> HELLO <strong> Welcome to Universal Hands </strong> —I am here for your questions. Ask me anything about partnering with us on Arise, or how to register. Of course you can always contact us if you need more answers</div>
+          <div class="ai-msg bot welcome-msg"><strong>HELLO</strong> — Welcome to Universal Hands. I am here for your questions. Ask me anything about partnering with us on Arise, or how to register. Of course you can always contact us if you need more answers.</div>
         </div>
 
         <form class="ai-input-row" id="ai-form">
@@ -678,8 +678,40 @@
 
     let opsOpenedAt = Date.now();
     let contactOpenedAt = Date.now();
-    let opsWidgetId = null;
+    const turnstileTokens = {
+      'ops-turnstile-wrap': '',
+      'contact-turnstile-wrap': ''
+    };
+    const turnstileWidgets = {};
     const aiHistory = [];
+
+    function getTurnstileToken(containerId, formEl) {
+      const widgetId = turnstileWidgets[containerId];
+      if (window.turnstile && widgetId !== undefined) {
+        const resp = window.turnstile.getResponse(widgetId);
+        if (resp) {
+          turnstileTokens[containerId] = resp;
+          return resp;
+        }
+      }
+      if (turnstileTokens[containerId]) return turnstileTokens[containerId];
+      if (formEl) {
+        const hidden = formEl.querySelector('input[name="cf-turnstile-response"]');
+        if (hidden && hidden.value) return hidden.value;
+        const fd = new FormData(formEl);
+        const val = fd.get('cf-turnstile-response');
+        if (val) return String(val);
+      }
+      return '';
+    }
+
+    function resetTurnstileWidget(containerId) {
+      turnstileTokens[containerId] = '';
+      const widgetId = turnstileWidgets[containerId];
+      if (window.turnstile && widgetId !== undefined) {
+        try { window.turnstile.reset(widgetId); } catch (_) {}
+      }
+    }
 
     function renderTurnstileWidget(containerId) {
       if (!TURNSTILE_SITE_KEY) return;
@@ -689,8 +721,15 @@
         setTimeout(() => renderTurnstileWidget(containerId), 150);
         return;
       }
+      turnstileTokens[containerId] = '';
       el.innerHTML = '';
-      window.turnstile.render(el, { sitekey: TURNSTILE_SITE_KEY, theme: 'dark' });
+      turnstileWidgets[containerId] = window.turnstile.render(el, {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: 'dark',
+        callback: (token) => { turnstileTokens[containerId] = token || ''; },
+        'expired-callback': () => { turnstileTokens[containerId] = ''; },
+        'error-callback': () => { turnstileTokens[containerId] = ''; }
+      });
     }
 
     function openContactModal() {
@@ -739,7 +778,11 @@
       payload.action = 'general_inquiry';
       payload.fillDurationMs = fillDurationMs;
 
-      if (TURNSTILE_SITE_KEY && !payload['cf-turnstile-response']) {
+      const token = getTurnstileToken('contact-turnstile-wrap', e.target);
+      payload['cf-turnstile-response'] = token;
+      payload.turnstileToken = token;
+
+      if (TURNSTILE_SITE_KEY && !token) {
         statusEl.className = 'form-status error';
         statusEl.textContent = 'Please complete the security verification check.';
         return;
@@ -759,16 +802,17 @@
         if (data.status === 'success') {
           statusEl.textContent = 'Message sent! Our team will reply to your email shortly.';
           e.target.reset();
+          resetTurnstileWidget('contact-turnstile-wrap');
           setTimeout(closeContactModal, 1800);
         } else {
           statusEl.classList.add('error');
           statusEl.textContent = data.message || 'Unable to send message right now.';
-          if (window.turnstile) window.turnstile.reset();
+          resetTurnstileWidget('contact-turnstile-wrap');
         }
       } catch (err) {
         statusEl.classList.add('error');
         statusEl.textContent = 'Connection error. Please email Support@universalhands.com directly.';
-        if (window.turnstile) window.turnstile.reset();
+        resetTurnstileWidget('contact-turnstile-wrap');
       } finally {
         btn.disabled = false;
       }
@@ -860,7 +904,7 @@
         return;
       }
 
-      const rawForm = Object.fromEntries(new FormData(e.target).entries());
+      const token = getTurnstileToken('ops-turnstile-wrap', e.target);
       const payload = {
         action,
         fullName: document.getElementById('fullName').value.trim(),
@@ -869,18 +913,19 @@
         state: document.getElementById('state').value.trim().toUpperCase(),
         certCode: document.getElementById('certCode').value.trim().toUpperCase(),
         fillDurationMs: fillDurationMs,
-        'cf-turnstile-response': rawForm['cf-turnstile-response'] || ''
+        'cf-turnstile-response': token,
+        turnstileToken: token
       };
 
       const dupKey = getLeadGuardKey_(action, payload.email, payload.fullName);
       if (action === 'register_lead' && payload.email && isRecentDuplicateSubmission_(dupKey)) {
         statusEl.className = 'form-status error';
         statusEl.textContent = 'This registration was already submitted recently. Please check your email or contact Support@universalhands.com.';
-        if (window.turnstile) window.turnstile.reset();
+        resetTurnstileWidget('ops-turnstile-wrap');
         return;
       }
 
-      if (action === 'register_lead' && TURNSTILE_SITE_KEY && !payload['cf-turnstile-response']) {
+      if (action === 'register_lead' && TURNSTILE_SITE_KEY && !token) {
         statusEl.className = 'form-status error';
         statusEl.textContent = 'Please complete the security verification check.';
         return;
@@ -907,7 +952,7 @@
               if (el.id !== 'ops-action') el.disabled = true;
             });
           }
-          if (window.turnstile) window.turnstile.reset();
+          resetTurnstileWidget('ops-turnstile-wrap');
           return;
         }
 
@@ -915,12 +960,14 @@
           if (payload.email) markDuplicateSubmission_(dupKey);
           statusEl.textContent = 'Registered! Check your email for your welcome instructions and Arise® Portal link.';
           e.target.reset();
+          resetTurnstileWidget('ops-turnstile-wrap');
           setTimeout(() => {
             closeOpsModal();
           }, 2500);
         } else {
           statusEl.textContent = data.message || 'Certification verified! Our team will send your Client Schedule A shortly.';
           e.target.reset();
+          resetTurnstileWidget('ops-turnstile-wrap');
           if (data.signUrl) {
             setTimeout(() => {
               window.location.href = data.signUrl;
@@ -932,7 +979,7 @@
       } catch (err) {
         statusEl.classList.add('error');
         statusEl.textContent = 'Error connecting to portal backend. Please try again.';
-        if (window.turnstile) window.turnstile.reset();
+        resetTurnstileWidget('ops-turnstile-wrap');
       } finally {
         submitBtn.disabled = false;
       }
