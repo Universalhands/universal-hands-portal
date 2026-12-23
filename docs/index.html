@@ -18,7 +18,7 @@
       --accent-plasma: #ff4d79;
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -33,6 +33,16 @@
       background-color: #000000;
       font-family: 'Inter', sans-serif;
       color: #f4f5ff;
+    }
+
+    .purple-planet {
+      width: 180px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 25%, #ffe8f7 0%, #d47ee0 18%, transparent 45%),
+        radial-gradient(circle at 65% 70%, #240b24 0%, #5e1d52 55%, #8d3776 100%);
+      box-shadow: 0 0 24px rgba(201, 122, 214, 0.45);
     }
 
     .space-backdrop {
@@ -76,6 +86,7 @@
       font-family: 'Space Grotesk', sans-serif;
     }
 
+    /* Corner Coordinates Telemetry Overlay */
     .coords-hud {
       position: fixed;
       inset: 0;
@@ -149,6 +160,7 @@
       }
     }
 
+    /* Synchronized Fade-In & Fade-Out Veil (Locked to 1.15s Transition Rate) */
     #page-fade-veil {
       position: fixed;
       inset: 0;
@@ -168,6 +180,7 @@
       pointer-events: auto;
     }
 
+    /* Synchronized UI Chrome Fade-Out at Same Rate */
     #site-header, #site-footer {
       transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -180,11 +193,13 @@
   </style>
 </head>
 <body>
+  <!-- Full-Screen Veil Locked to Same Fade-In & Fade-Out Rate -->
   <div id="page-fade-veil" aria-hidden="true"></div>
 
   <div class="space-backdrop"></div>
   <canvas id="cosmic-stage" aria-label="Interactive UNI Cosmic Navigation Graphic"></canvas>
 
+  <!-- Corner Coordinates Telemetry HUD -->
   <div class="coords-hud" aria-hidden="true">
     <div class="hud-corner hud-tl">
       <div><span class="hud-dot"></span>CORE_SYNC // ACTIVE</div>
@@ -262,34 +277,6 @@
         }
       };
 
-      // Uploaded image for electron3 (place your file at assets/favicon-work.jpg)
-      const electron3Img = new Image();
-electron3Img.decoding = 'async';
-let electron3ImgReady = false;
-
-const candidates = [
-  'assets/favicon-work.png',
-  'assets/Favicon%20work.png',
-  'assets/favicon.png',
-  'assets/favicon-work.jpg'
-];
-let candidateIndex = 0;
-
-electron3Img.addEventListener('load', () => {
-  electron3ImgReady = true;
-});
-
-electron3Img.addEventListener('error', () => {
-  candidateIndex += 1;
-  if (candidateIndex < candidates.length) {
-    electron3Img.src = candidates[candidateIndex];
-  } else {
-    console.warn('electron3 image failed to load. Checked:', candidates);
-  }
-});
-
-electron3Img.src = candidates[0];
-
       const grainCanvas = document.createElement('canvas');
       grainCanvas.width = 96;
       grainCanvas.height = 96;
@@ -303,6 +290,173 @@ electron3Img.src = candidates[0];
       }
       const grainPattern = ctx.createPattern(grainCanvas, 'repeat');
 
+      // Pre-rendered displaced rocky orb sprite (now used on electron2)
+      const asteroidSprite = (() => {
+        const size = 256;
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const aCtx = c.getContext('2d');
+        const mid = size / 2;
+        const baseR = 86;
+
+        const halo = aCtx.createRadialGradient(mid, mid, baseR * 0.4, mid, mid, baseR * 1.32);
+        halo.addColorStop(0, 'rgba(201, 122, 214, 0.42)');
+        halo.addColorStop(1, 'rgba(201, 122, 214, 0)');
+        aCtx.fillStyle = halo;
+        aCtx.beginPath();
+        aCtx.arc(mid, mid, baseR * 1.32, 0, Math.PI * 2);
+        aCtx.fill();
+
+        const lobes = 56;
+        aCtx.beginPath();
+        for (let i = 0; i <= lobes; i++) {
+          const ang = (i / lobes) * Math.PI * 2;
+          const bump =
+            Math.sin(ang * 5 + 0.7) * 6.0 +
+            Math.cos(ang * 9 - 1.2) * 3.8 +
+            Math.sin(ang * 15 + 2.1) * 2.2;
+          const rad = baseR + bump;
+          const px = mid + Math.cos(ang) * rad;
+          const py = mid + Math.sin(ang) * rad;
+          if (i === 0) aCtx.moveTo(px, py);
+          else aCtx.lineTo(px, py);
+        }
+        aCtx.closePath();
+
+        const coreGrad = aCtx.createRadialGradient(
+          mid - baseR * 0.30,
+          mid - baseR * 0.25,
+          baseR * 0.06,
+          mid + baseR * 0.25,
+          mid + baseR * 0.30,
+          baseR * 1.22
+        );
+        coreGrad.addColorStop(0, '#ffe8f7');
+        coreGrad.addColorStop(0.28, '#d47ee0');
+        coreGrad.addColorStop(0.65, '#5e1d52');
+        coreGrad.addColorStop(1, '#240b24');
+        aCtx.fillStyle = coreGrad;
+        aCtx.fill();
+
+        aCtx.save();
+        aCtx.clip();
+
+        for (let i = 0; i < 180; i++) {
+          const ang = i * 2.39996;
+          const dist = Math.sqrt(i / 180) * baseR * 1.08;
+          const cx = mid + Math.cos(ang) * dist;
+          const cy = mid + Math.sin(ang) * dist;
+          const cr = 2.6 + (i % 7) * 1.5;
+          aCtx.fillStyle = i % 2 === 0 ? 'rgba(255, 232, 247, 0.22)' : 'rgba(36, 11, 36, 0.38)';
+          aCtx.beginPath();
+          aCtx.arc(cx, cy, cr, 0, Math.PI * 2);
+          aCtx.fill();
+        }
+
+        const pockets = [
+          [-18, -22, 7],
+          [22, -14, 9],
+          [8, 24, 8],
+          [-28, 12, 5.5],
+          [30, 18, 6.5],
+          [-4, -38, 5.5],
+          [14, 4, 4.5]
+        ];
+        aCtx.globalCompositeOperation = 'lighter';
+        for (const [px, py, pr] of pockets) {
+          const sx = mid + px * 1.5;
+          const sy = mid + py * 1.5;
+          const sr = pr * 1.5;
+
+          const pGlow = aCtx.createRadialGradient(sx, sy, 0, sx, sy, sr * 2.2);
+          pGlow.addColorStop(0, 'rgba(255, 180, 242, 0.72)');
+          pGlow.addColorStop(1, 'rgba(255, 180, 242, 0)');
+          aCtx.fillStyle = pGlow;
+          aCtx.beginPath();
+          aCtx.arc(sx, sy, sr * 2.2, 0, Math.PI * 2);
+          aCtx.fill();
+
+          aCtx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+          aCtx.beginPath();
+          aCtx.arc(sx, sy, sr * 0.68, 0, Math.PI * 2);
+          aCtx.fill();
+        }
+        aCtx.restore();
+
+        return c;
+      })();
+
+      // Tileable plasma-sphere surface strip for visual 3D rotation on electron3
+      const plasmaStripSprite = (() => {
+        const w = 512;
+        const h = 256;
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const pCtx = c.getContext('2d');
+
+        const base = pCtx.createLinearGradient(0, 0, 0, h);
+        base.addColorStop(0, '#1e0826');
+        base.addColorStop(0.28, '#4a1259');
+        base.addColorStop(0.55, '#6d1b78');
+        base.addColorStop(0.82, '#340b3f');
+        base.addColorStop(1, '#15051b');
+        pCtx.fillStyle = base;
+        pCtx.fillRect(0, 0, w, h);
+
+        // Wrap horizontally by drawing at offset -w, 0, +w
+        const sparks = [
+          [0.12, 0.22, 11, '#fff5fd', '#ff8af0'],
+          [0.26, 0.58, 14, '#ffffff', '#e879f9'],
+          [0.41, 0.34, 9, '#ffedd5', '#f472b6'],
+          [0.54, 0.74, 12, '#fff5fd', '#c084fc'],
+          [0.68, 0.28, 13, '#ffffff', '#f0abfc'],
+          [0.79, 0.62, 10, '#e0f2fe', '#818cf8'],
+          [0.91, 0.44, 12, '#fff5fd', '#e879f9'],
+          [0.19, 0.82, 7, '#ffffff', '#f472b6'],
+          [0.48, 0.16, 8, '#e0f2fe', '#93c5fd'],
+          [0.62, 0.48, 7, '#ffffff', '#f0abfc'],
+          [0.86, 0.80, 8, '#fff5fd', '#c084fc'],
+          [0.05, 0.50, 6, '#ffffff', '#e879f9']
+        ];
+
+        pCtx.save();
+        pCtx.globalCompositeOperation = 'lighter';
+        for (const [u, v, rad, coreCol, haloCol] of sparks) {
+          for (const shift of [-w, 0, w]) {
+            const x = u * w + shift;
+            const y = v * h;
+
+            const halo = pCtx.createRadialGradient(x, y, 0, x, y, rad * 3.1);
+            halo.addColorStop(0, haloCol);
+            halo.addColorStop(0.45, 'rgba(216, 180, 254, 0.35)');
+            halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            pCtx.fillStyle = halo;
+            pCtx.beginPath();
+            pCtx.arc(x, y, rad * 3.1, 0, Math.PI * 2);
+            pCtx.fill();
+
+            // Subtle plasma filament streaks
+            pCtx.strokeStyle = 'rgba(255, 220, 252, 0.55)';
+            pCtx.lineWidth = 1.4;
+            pCtx.beginPath();
+            pCtx.moveTo(x - rad * 1.9, y - rad * 0.4);
+            pCtx.quadraticCurveTo(x, y + rad * 0.8, x + rad * 1.8, y - rad * 0.5);
+            pCtx.stroke();
+
+            pCtx.fillStyle = coreCol;
+            pCtx.beginPath();
+            pCtx.arc(x, y, rad * 0.55, 0, Math.PI * 2);
+            pCtx.fill();
+          }
+        }
+        pCtx.restore();
+
+        return { canvas: c, width: w, height: h };
+      })();
+
+      // Gentle Rotating & Sparkling Stars
       const STAR_COUNT = 260;
       const stars = Array.from({ length: STAR_COUNT }, () => {
         const x = (Math.random() - 0.5) * 2.4;
@@ -320,12 +474,14 @@ electron3Img.src = candidates[0];
         };
       });
 
+      // Slow Twirling Spiral Galaxies in Background
       const galaxies = [
         { bx: -0.78, by: -0.48, z: 0.35, rot: 0.45, twirlSpeed: 0.12, scale: 1.05, coreColor: 'rgba(196, 181, 253, 0.72)', armColor: 'rgba(99, 102, 241, 0.28)' },
         { bx: 0.82, by: -0.42, z: 0.68, rot: -0.62, twirlSpeed: -0.10, scale: 0.90, coreColor: 'rgba(244, 114, 182, 0.65)', armColor: 'rgba(139, 92, 246, 0.25)' },
         { bx: 0.68, by: 0.58, z: 0.50, rot: 0.28, twirlSpeed: 0.14, scale: 1.0, coreColor: 'rgba(147, 197, 253, 0.68)', armColor: 'rgba(79, 70, 229, 0.26)' }
       ];
 
+      // Streaking Star Zoom-In Filaments (Radiating Outward from Clicked Object)
       const zoomStreaks = Array.from({ length: 64 }, (_, idx) => ({
         angle: (idx / 64) * Math.PI * 2 + (Math.random() - 0.5) * 0.12,
         baseOffset: 18 + Math.random() * 90,
@@ -344,11 +500,13 @@ electron3Img.src = candidates[0];
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
       let time = 0;
 
+      // Active in motion by default
       let hasActivated = true;
       let burstElapsed = 0;
       let burstCompleted = true;
       const BURST_DURATION = 5.4;
 
+      // Orbiting Objects Rotation State (First-step slower rate: 0.45x)
       let electronTime = 0;
       const ORBIT_RATE_SCALE = 0.45;
 
@@ -360,6 +518,7 @@ electron3Img.src = candidates[0];
       let hoveredNodeId = null;
       const pointer = { x: -9999, y: -9999, active: false };
 
+      // Unified 1.15s Transition Rate for Streaking Star Zoom-In + Fade-Out + Fade-In
       const TRANSITION_DURATION = 1.15;
       const zoomTransition = {
         active: false,
@@ -733,6 +892,70 @@ electron3Img.src = candidates[0];
         ctx.restore();
       }
 
+      function drawRockyAsteroid(r, isHovered, t) {
+        const drawR = r * 1.32;
+        ctx.save();
+        ctx.rotate(t * 0.24);
+        ctx.drawImage(asteroidSprite, -drawR, -drawR, drawR * 2, drawR * 2);
+        if (isHovered) {
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 1.08, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255, 232, 247, 0.88)';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Visual 3D rotation for uploaded purple/magenta plasma sphere[cite: 8]
+      function drawPlasmaSphere(r, isHovered, t) {
+        ctx.save();
+
+        const halo = ctx.createRadialGradient(0, 0, r * 0.4, 0, 0, r * 1.55);
+        halo.addColorStop(0, isHovered ? 'rgba(240, 171, 252, 0.62)' : 'rgba(192, 132, 252, 0.36)');
+        halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 1.55, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.clip();
+
+        // Subtle axial tilt + horizontal surface scrolling for perceived 3D spin
+        ctx.rotate(-0.22);
+        const scrollOffset = ((t * 58) % plasmaStripSprite.width + plasmaStripSprite.width) % plasmaStripSprite.width;
+        const tileW = r * 2.4;
+        const tileH = r * 2.05;
+        const normOffset = (scrollOffset / plasmaStripSprite.width) * tileW;
+
+        ctx.drawImage(plasmaStripSprite.canvas, -normOffset, -r * 1.02, tileW, tileH);
+        ctx.drawImage(plasmaStripSprite.canvas, tileW - normOffset, -r * 1.02, tileW, tileH);
+
+        // Spherical shading & specular rim to keep the rotation grounded on a sphere
+        const sphereShade = ctx.createRadialGradient(-r * 0.35, -r * 0.38, r * 0.08, 0, 0, r * 1.06);
+        sphereShade.addColorStop(0, 'rgba(255, 240, 255, 0.24)');
+        sphereShade.addColorStop(0.55, 'rgba(30, 8, 38, 0.06)');
+        sphereShade.addColorStop(0.86, 'rgba(15, 3, 22, 0.58)');
+        sphereShade.addColorStop(1, 'rgba(6, 1, 12, 0.92)');
+        ctx.fillStyle = sphereShade;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.strokeStyle = isHovered ? 'rgba(250, 232, 255, 0.92)' : 'rgba(216, 180, 254, 0.58)';
+        ctx.lineWidth = isHovered ? 1.8 : 1.2;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
       function drawLetterU(cx, cy, S) {
         const uW = S * 0.068;
         const uH = S * 0.092;
@@ -1075,7 +1298,7 @@ electron3Img.src = candidates[0];
             ring: 0,
             speed: 0.34,
             phase: 0.35,
-            size: S * 0.038,
+            size: S * 0.040,
             wakeColor: '96, 165, 250'
           },
           {
@@ -1084,8 +1307,8 @@ electron3Img.src = candidates[0];
             ring: 1,
             speed: -0.30,
             phase: 2.35,
-            size: S * 0.038,
-            wakeColor: '139, 92, 246'
+            size: S * 0.036,
+            wakeColor: '212, 126, 224'
           },
           {
             id: 'electron3',
@@ -1093,8 +1316,8 @@ electron3Img.src = candidates[0];
             ring: 0,
             speed: 0.34,
             phase: 3.55,
-            size: S * 0.038,
-            wakeColor: '244, 114, 182'
+            size: S * 0.040,
+            wakeColor: '232, 121, 249'
           }
         ];
 
@@ -1210,126 +1433,17 @@ electron3Img.src = candidates[0];
           return;
         }
 
-        if (id === 'electron3') {
-          const halo = ctx.createRadialGradient(0, 0, r * 0.25, 0, 0, r * 1.65);
-          halo.addColorStop(0, isHovered ? 'rgba(244, 114, 182, 0.65)' : 'rgba(168, 85, 247, 0.42)');
-          halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
-          ctx.fillStyle = halo;
-          ctx.beginPath();
-          ctx.arc(0, 0, r * 1.65, 0, Math.PI * 2);
-          ctx.fill();
-
-          if (electron3ImgReady && electron3Img.naturalWidth > 0) {
-            ctx.save();
-            ctx.rotate(t * 0.18);
-            ctx.beginPath();
-            ctx.arc(0, 0, r * 1.05, 0, Math.PI * 2);
-            ctx.clip();
-
-            const aspect = electron3Img.naturalWidth / electron3Img.naturalHeight;
-            let dw = r * 2.15;
-            let dh = r * 2.15;
-            if (aspect > 1) dw = dh * aspect;
-            else dh = dw / aspect;
-
-            ctx.drawImage(electron3Img, -dw * 0.5, -dh * 0.5, dw, dh);
-            ctx.restore();
-          } else {
-            const fallback = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.1, 0, 0, r * 1.05);
-            fallback.addColorStop(0, '#f5d0fe');
-            fallback.addColorStop(0.6, '#7e22ce');
-            fallback.addColorStop(1, '#1e1b4b');
-            ctx.fillStyle = fallback;
-            ctx.beginPath();
-            ctx.arc(0, 0, r * 1.05, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          ctx.beginPath();
-          ctx.arc(0, 0, r * 1.05, 0, Math.PI * 2);
-          ctx.strokeStyle = isHovered ? 'rgba(245, 208, 254, 0.95)' : 'rgba(192, 132, 252, 0.65)';
-          ctx.lineWidth = isHovered ? 1.8 : 1.2;
-          ctx.stroke();
-
+        if (id === 'electron2') {
+          drawRockyAsteroid(r, isHovered, t);
           ctx.restore();
           return;
         }
 
-        const lightAngle = Math.atan2(starY - y, starX - x);
-        const lx = Math.cos(lightAngle) * r * 0.38;
-        const ly = Math.sin(lightAngle) * r * 0.38;
-
-        const theme = {
-          glow: isHovered ? 'rgba(56, 189, 248, 0.85)' : 'rgba(139, 92, 246, 0.52)',
-          rim: isHovered ? 'rgba(186, 230, 253, 0.98)' : 'rgba(167, 139, 250, 0.82)',
-          cLight: '#38bdf8',
-          cMid: '#231b59',
-          cDark: '#08071a',
-          tilt: 0.35
-        };
-
-        const glow = ctx.createRadialGradient(0, 0, r * 0.65, 0, 0, r * 2.35);
-        glow.addColorStop(0, theme.glow);
-        glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = glow;
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 2.35, 0, Math.PI * 2);
-        ctx.fill();
-
-        const sphereGrad = ctx.createRadialGradient(lx, ly, r * 0.06, 0, 0, r);
-        sphereGrad.addColorStop(0, theme.cLight);
-        sphereGrad.addColorStop(0.52, theme.cMid);
-        sphereGrad.addColorStop(1, theme.cDark);
-
-        ctx.fillStyle = sphereGrad;
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.clip();
-
-        ctx.rotate(theme.tilt + t * 0.28);
-        ctx.strokeStyle = isHovered ? 'rgba(125, 211, 252, 0.55)' : 'rgba(125, 211, 252, 0.32)';
-        ctx.lineWidth = Math.max(1, r * 0.045);
-
-        ctx.beginPath();
-        ctx.ellipse(0, 0, r * 0.98, r * 0.36, 0, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.ellipse(0, 0, r * 0.42, r * 0.98, 0, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.fillStyle = 'rgba(186, 230, 253, 0.65)';
-        ctx.beginPath();
-        ctx.arc(-r * 0.36, -r * 0.18, r * 0.07, 0, Math.PI * 2);
-        ctx.arc(r * 0.34, r * 0.22, r * 0.06, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (grainPattern) {
-          ctx.fillStyle = grainPattern;
-          ctx.globalAlpha = 0.42;
-          ctx.fillRect(-r, -r, r * 2, r * 2);
-          ctx.globalAlpha = 1;
+        if (id === 'electron3') {
+          drawPlasmaSphere(r, isHovered, t);
+          ctx.restore();
+          return;
         }
-
-        const shadowGrad = ctx.createRadialGradient(lx * 1.15, ly * 1.15, r * 0.45, 0, 0, r * 1.05);
-        shadowGrad.addColorStop(0, 'rgba(2, 3, 10, 0)');
-        shadowGrad.addColorStop(0.75, 'rgba(2, 3, 10, 0.35)');
-        shadowGrad.addColorStop(1, 'rgba(2, 3, 10, 0.82)');
-        ctx.fillStyle = shadowGrad;
-        ctx.fillRect(-r, -r, r * 2, r * 2);
-
-        ctx.restore();
-
-        ctx.lineWidth = isHovered ? 2.1 : 1.5;
-        ctx.strokeStyle = theme.rim;
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.stroke();
 
         ctx.restore();
       }
