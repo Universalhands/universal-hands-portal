@@ -662,6 +662,7 @@
       submitBtn.disabled = true;
 
       try {
+        const contactPhoneEl = document.getElementById('contactPhone');
         const res = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -669,6 +670,7 @@
             action: 'general_inquiry',
             fullName: document.getElementById('contactName').value.trim(),
             email: document.getElementById('contactEmail').value.trim(),
+            phone: contactPhoneEl ? contactPhoneEl.value.trim() : '',
             topic: document.getElementById('contactSubject').value.trim(),
             message: document.getElementById('contactMessage').value.trim(),
             fillDurationMs: fillDurationMs,
