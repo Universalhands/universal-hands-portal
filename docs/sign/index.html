@@ -898,7 +898,8 @@
           e.preventDefault();
           const statusEl = document.getElementById('sign-status');
           const submitBtn = document.getElementById('sign-submit-btn');
-          const email = (lockedSigningSession && lockedSigningSession.email) || document.getElementById('lookupEmail').value.trim();
+          const lockedEmail = (lockedSigningSession && lockedSigningSession.email) || document.getElementById('lookupEmail').value.trim();
+          const email = lockedEmail;
           const token = (lockedSigningSession && lockedSigningSession.token) || document.getElementById('lookupToken').value.trim().toUpperCase();
           const signature = document.getElementById('typedSignature').value.trim();
           const eligibilityEl = document.getElementById('eligibilityConsent');
@@ -964,6 +965,12 @@
               const isPreCert = Boolean(data.isPreCertMaster);
               const safePdfUrl = sanitizeSafeUrl(data.pdfDownloadUrl);
               const safeCopyUrl = sanitizeSafeUrl(data.copyUrl);
+              const trackUrl = `https://universalhands-api.jgray-4bd.workers.dev/portal?email=${encodeURIComponent(lockedEmail)}`;
+              const trackStatusBtn = `<a href="${escapeHtmlClient(trackUrl)}"
+                style="display:inline-flex;align-items:center;gap:6px;background:#8b5cf6;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">
+                Track Your Status &#8599;
+              </a>`;
+              const nextStepBtn = trackStatusBtn;
 
               const downloadBtn = safePdfUrl
                 ? `<a href="${escapeHtmlClient(safePdfUrl)}" target="_blank" rel="noopener noreferrer"
@@ -977,13 +984,11 @@
                      View / Download Executed Copy &#8599;
                    </a>`
                 : '';
-             const actionRowHtml = (downloadBtn || receiptBtn)
-                ? `<div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:12px;">
+              const actionRowHtml = `<div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:12px;">
                      ${downloadBtn}
                      ${receiptBtn}
                      ${nextStepBtn}
-                   </div>`
-                : '';
+                   </div>`;
 
               if (statusEl) {
                 statusEl.textContent = isPreCert
@@ -994,8 +999,9 @@
               lockedSigningSession = null;
 
               setTimeout(() => {
-               const lookupCard = document.getElementById('lookup-card');
-               if (lookupCard) lookupCard.style.display = 'none';
+                const lookupCard = document.getElementById('lookup-card');
+                if (lookupCard) lookupCard.style.display = 'none';
+                const signCard = document.getElementById('sign-card');
                 signCard.innerHTML = `
                   <h2>Agreement Executed (${safeAuditId})</h2>
                   <p style="color:#cbd5e1; line-height:1.65;">
@@ -1150,6 +1156,9 @@
         } else if (data.isPreCertMaster) {
           applyDocumentHeading('Contractor Affiliation & Security Agreement');
         }
+
+        const lookupCard = document.getElementById('lookup-card');
+        if (lookupCard) lookupCard.style.display = 'none';
 
         signCard.innerHTML = sanitizeSnapshotHtml(data.html);
         signCard.style.display = 'block';
