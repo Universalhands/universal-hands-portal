@@ -173,28 +173,7 @@
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin: 0 0 22px;
-    }
-
-    .alt-pathway-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #ede9fe;
-      text-decoration: none;
-      background: rgba(139, 92, 246, 0.16);
-      border: 1px solid rgba(196, 181, 253, 0.38);
-      transition: all 0.2s ease;
-    }
-
-    .alt-pathway-pill:hover {
-      background: rgba(139, 92, 246, 0.3);
-      color: #ffffff;
-      transform: translateY(-1px);
+      margin: 0 0 28px;
     }
 
     .glass-card {
@@ -204,50 +183,51 @@
       border-radius: 22px;
       max-width: 680px;
       margin: 0 auto 28px;
-      padding: 32px 28px;
-      text-align: left;
-    }
-
-    .partner-tag {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent-soft);
+      padding: 0 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
     }
 
     .glass-card h2 {
       font-family: 'Space Grotesk', sans-serif;
-      margin: 8px 0 10px;
+      margin: 0;
       font-size: 1.55rem;
       color: #ffffff;
-      text-align: left;
+      text-align: center;
     }
 
     .glass-card p {
       color: var(--text-muted);
       font-size: 1.05rem;
       line-height: 1.65;
-      max-width: 680px;
-      margin: 0 0 20px;
-      text-align: left;
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
     }
 
     .feature-list {
       list-style: none;
-      margin: 0 0 24px;
+      margin: 0 auto;
       padding: 0;
       color: var(--text-muted);
       font-size: 1rem;
       line-height: 1.6;
       max-width: 660px;
+      width: fit-content;
       text-align: left;
     }
 
     .feature-list li {
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       padding-left: 1.15em;
       text-indent: -1.15em;
+    }
+
+    .feature-list li:last-child {
+      margin-bottom: 0;
     }
 
     .feature-list li::before {
@@ -255,7 +235,6 @@
       color: var(--accent-soft);
       font-weight: 700;
     }
-
     .btn-row {
       display: flex;
       flex-wrap: wrap;
