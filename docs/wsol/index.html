@@ -136,36 +136,17 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 32px;
-    }
-
-    .kicker {
-      display: inline-block;
-      padding: 5px 13px;
-      border-radius: 999px;
-      background: rgba(139, 92, 246, 0.16);
-      border: 1px solid rgba(196, 181, 253, 0.35);
-      color: var(--accent-soft);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2rem, 4vw, 2.85rem);
-      line-height: 1.15;
-      margin: 0 0 14px;
-      color: #ffffff;
+      gap: 14px;
+      margin-bottom: 24px;
     }
 
     .lead {
-      font-size: 1.04rem;
+      font-size: clamp(0.95rem, 1.4vw, 1.04rem);
       color: var(--text-muted);
       max-width: 720px;
+      width: 100%;
       margin: 0 auto;
+      overflow-wrap: anywhere;
     }
 
     .alt-pathway-wrap {
@@ -174,6 +155,21 @@
       gap: 10px;
       flex-wrap: wrap;
       margin: 0 0 28px;
+    }
+
+    .alt-pathway-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #ede9fe;
+      text-decoration: none;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(196, 181, 253, 0.38);
+      transition: all 0.2s ease;
     }
 
     .glass-card {
@@ -191,19 +187,8 @@
       gap: 20px;
     }
 
-    .glass-card h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      margin: 0;
-      font-size: 1.55rem;
-      color: #ffffff;
-      text-align: center;
-    }
-
+    .glass-card h2,
     .glass-card p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      line-height: 1.65;
-      max-width: 640px;
       margin: 0 auto;
       text-align: center;
     }
@@ -414,11 +399,11 @@
       <p class="lead">
         Explore independent contractor customer service, travel, healthcare, and financial support programs through the Working Solutions network.
       </p>
+    <div class="alt-pathway-wrap">
+      <a class="alt-pathway-pill" href="/arise/" style="text-decoration:none;color:#ede9fe;">
+        &larr; Arise&reg; IBO Pathway
+      </a>
     </div>
-    <a class="alt-pathway-pill" href="/arise/" style="text-decoration:none;color:#ede9fe;">
-  &larr; Arise® IBO Pathway
-     </a>
-   </div>
      <section class="glass-card" aria-label="Working Solutions">
        <h2>Working Solutions®</h2>
       <p>
