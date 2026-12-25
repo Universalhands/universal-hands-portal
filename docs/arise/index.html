@@ -611,16 +611,16 @@
           <input type="text" id="state" name="state" list="eligible-states" placeholder="e.g., GA, TX, FL" maxlength="2" autocomplete="off" oninput="this.value = this.value.toUpperCase()" />
           <datalist id="eligible-states">
             <option value="AL"><option value="AK"><option value="AZ"><option value="AR">
-            <option value="CO"><option value="DE"><option value="ID"><option value="IL">
-            <option value="GA"><option value="HI"><option value="KS"><option value="KY">
-            <option value="IN"><option value="IA"><option value="MI"><option value="MN">
-            <option value="LA"><option value="ME"><option value="MT"><option value="NE">
-            <option value="MS"><option value="MO"><option value="NJ"><option value="NM">
-            <option value="NV"><option value="NH"><option value="OH"><option value="OK">
-            <option value="NC"><option value="ND"><option value="SC"><option value="SD">
-            <option value="PA"><option value="RI"><option value="UT"><option value="VT">
-            <option value="TN"><option value="TX"><option value="WV"><option value="WY">
-            <option value="VA"><option value="WA"><option value="FL">
+            <option value="CO"><option value="DE"><option value="FL"><option value="GA">
+            <option value="HI"><option value="ID"><option value="IL"><option value="IN">
+            <option value="IA"><option value="KS"><option value="KY"><option value="LA">
+            <option value="ME"><option value="MI"><option value="MN"><option value="MS">
+            <option value="MO"><option value="MT"><option value="NE"><option value="NV">
+            <option value="NH"><option value="NJ"><option value="NM"><option value="NC">
+            <option value="ND"><option value="OH"><option value="OK"><option value="PA">
+            <option value="RI"><option value="SC"><option value="SD"><option value="TN">
+            <option value="TX"><option value="UT"><option value="VA"><option value="VT">
+            <option value="WA"><option value="WV"><option value="WY">
           </datalist>
         </div>
         <div class="form-group" id="group-cert-code" style="display:none;">
@@ -794,14 +794,14 @@
       statusEl.textContent = 'Sending message...';
 
       try {
-        const res = await fetch(APPS_SCRIPT_URL, {
+        const res = await fetch(WORKER_API_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
         const data = await res.json();
-        if (data.status === 'success') {
-          statusEl.textContent = 'Message sent! we will reply to your email shortly.';
+        if (res.ok && data.status === 'success') {
+          statusEl.textContent = 'Message sent! We will reply to your email shortly.';
           e.target.reset();
           resetTurnstileWidget('contact-turnstile-wrap');
           setTimeout(closeContactModal, 1800);
@@ -943,12 +943,12 @@
       try {
         const res = await fetch(endpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
         const data = await res.json();
 
-        if (data.status !== 'success') {
+        if (!res.ok || data.status !== 'success') {
           statusEl.classList.add('error');
           statusEl.textContent = data.message || 'Unable to verify submission.';
           if (data.nameMismatch || /credentials are on record/i.test(String(data.message || ''))) {
@@ -970,7 +970,7 @@
             closeOpsModal();
           }, 2500);
         } else {
-          statusEl.textContent = data.message || 'Certification verified! we will send your Client Schedule A shortly.';
+          statusEl.textContent = data.message || 'Certification verified! We will send your Client Schedule A shortly.';
           e.target.reset();
           resetTurnstileWidget('ops-turnstile-wrap');
           if (data.signUrl) {
@@ -1024,9 +1024,9 @@
       if (sendBtn) sendBtn.disabled = true;
 
       try {
-        const res = await fetch(APPS_SCRIPT_URL, {
+        const res = await fetch(WORKER_API_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             action: 'ai_concierge',
             question: question,
