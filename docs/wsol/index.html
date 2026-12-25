@@ -132,23 +132,27 @@
       text-align: center;
     }
 
-    .hero-header {
+    ..hero-header {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
+      width: 100%;
+      min-width: 0;
     }
 
     .lead {
       font-size: clamp(0.95rem, 1.4vw, 1.04rem);
       color: var(--text-muted);
-      max-width: 720px;
+      max-width: 680px;
       width: 100%;
+      min-width: 0;
       margin: 0 auto;
-      overflow-wrap: anywhere;
+      padding: 0 8px;
+      overflow-wrap: break-word;
+      word-break: normal;
     }
-
     .alt-pathway-wrap {
       display: flex;
       justify-content: center;
@@ -392,7 +396,9 @@
 
   <main class="container">
     <div class="alt-pathway-wrap">
-      <a class="kicker" href="/call-center/" style="text-decoration:none;">REMOTE &amp; NETWORK</a>
+      <a class="alt-pathway-pill" href="/call-center/" style="text-decoration:none;color:#ede9fe;">
+      REMOTE &amp; NETWORK
+    </a>
     </div>
     <h1>Working Solutions Pathway</h1>
       <p class="lead">
