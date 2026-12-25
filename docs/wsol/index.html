@@ -132,7 +132,7 @@
       text-align: center;
     }
 
-    ..hero-header {
+    .hero-header {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -152,7 +152,9 @@
       padding: 0 8px;
       overflow-wrap: break-word;
       word-break: normal;
+      text-align: center;
     }
+
     .alt-pathway-wrap {
       display: flex;
       justify-content: center;
@@ -176,12 +178,19 @@
       transition: all 0.2s ease;
     }
 
+    .alt-pathway-pill:hover {
+      background: rgba(139, 92, 246, 0.3);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
     .glass-card {
       background: transparent;
       border: none;
       box-shadow: none;
       border-radius: 22px;
       max-width: 680px;
+      width: 100%;
       margin: 0 auto 28px;
       padding: 0 20px;
       text-align: center;
@@ -210,9 +219,9 @@
     }
 
     .feature-list li {
+      position: relative;
+      padding-left: 18px;
       margin-bottom: 12px;
-      padding-left: 1.15em;
-      text-indent: -1.15em;
     }
 
     .feature-list li:last-child {
@@ -220,15 +229,26 @@
     }
 
     .feature-list li::before {
-      content: "• ";
+      content: "•";
+      position: absolute;
+      left: 0;
       color: var(--accent-soft);
       font-weight: 700;
     }
+
+    .card-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
     .btn-row {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 14px;
     }
 
     .btn {
@@ -267,6 +287,8 @@
       background: rgba(139, 92, 246, 0.16);
       color: #ede9fe;
       border: 1px solid rgba(196, 181, 253, 0.35);
+      box-shadow: none;
+      outline: none;
     }
 
     .btn-secondary:hover {
@@ -370,57 +392,57 @@
     }
 
     .site-footer {
-  background: transparent;
-  background-color: transparent;
-  border: none;
-  outline: none;
-  box-shadow: none;
-  border-radius: 0;
-  max-width: 640px;
-  margin: 28px auto 0;
-  padding: 16px 20px;
-  text-align: center;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  line-height: 1.55;
-}
+      background: transparent;
+      background-color: transparent;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      border-radius: 0;
+      max-width: 640px;
+      margin: 28px auto 0;
+      padding: 16px 20px;
+      text-align: center;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.55;
+    }
 
-.site-footer-brand {
-  background: transparent;
-  background-color: transparent;
-  border: none;
-  box-shadow: none;
-  padding: 0;
-  margin: 0 auto 8px;
-  text-align: center;
-}
+    .site-footer-brand {
+      background: transparent;
+      background-color: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      margin: 0 auto 8px;
+      text-align: center;
+    }
 
-.site-footer-title {
-  color: #ffffff;
-  font-family: 'Space Grotesk', 'Inter', sans-serif;
-  font-size: 1.08rem;
-  font-weight: 700;
-  margin-bottom: 4px;
-  text-align: center;
-}
+    .site-footer-title {
+      color: #ffffff;
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      text-align: center;
+    }
 
-.site-footer-sub {
-  color: #c4b5fd;
-  font-size: 0.96rem;
-  font-weight: 500;
-  margin-bottom: 8px;
-  text-align: center;
-}
+    .site-footer-sub {
+      color: #c4b5fd;
+      font-size: 0.96rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      text-align: center;
+    }
 
-.site-footer-meta {
-  color: #94a3b8;
-  font-size: 0.92rem;
-  text-align: center;
-}
+    .site-footer-meta {
+      color: #94a3b8;
+      font-size: 0.92rem;
+      text-align: center;
+    }
 
-.site-footer-meta a {
-  color: #94a3b8;
-  text-decoration: none;
-}
+    .site-footer-meta a {
+      color: #94a3b8;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
@@ -441,22 +463,26 @@
   </header>
 
   <main class="container">
-    <div class="alt-pathway-wrap">
-      <a class="alt-pathway-pill" href="/call-center/" style="text-decoration:none;color:#ede9fe;">
-      REMOTE &amp; NETWORK
-    </a>
-    </div>
-    <h1>Working Solutions Pathway</h1>
+    <div class="hero-header">
+      <div class="alt-pathway-wrap">
+        <a class="alt-pathway-pill" href="/call-center/" style="text-decoration:none;color:#ede9fe;">
+          REMOTE &amp; NETWORK
+        </a>
+      </div>
+      <h1>Working Solutions Pathway</h1>
       <p class="lead">
         Explore independent contractor customer service, travel, healthcare, and financial support programs through the Working Solutions network.
       </p>
+    </div>
+
     <div class="alt-pathway-wrap">
       <a class="alt-pathway-pill" href="/arise/" style="text-decoration:none;color:#ede9fe;">
         &larr; Arise&reg; IBO Pathway
       </a>
     </div>
-     <section class="glass-card" aria-label="Working Solutions">
-       <h2>Working Solutions®</h2>
+
+    <section class="glass-card" aria-label="Working Solutions">
+      <h2>Working Solutions®</h2>
       <p>
         Apply directly as an independent contractor on the Working Solutions platform with flexible self-scheduled blocks and zero platform service fees.
       </p>
@@ -468,25 +494,26 @@
 
       <div class="card-bottom">
         <div class="btn-row">
-        <button type="button" class="btn btn-primary" onclick="openWsolModal()">
-          Apply to Working Solutions &#8599;
-        </button>
-        <button type="button" class="btn btn-secondary" onclick="openContactModal()">
-          Contact Us
-        </button>
-       </div> 
-      </div>  
-     </section>
+          <button type="button" class="btn btn-primary" onclick="openWsolModal()">
+            Apply to Working Solutions &#8599;
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="openContactModal()">
+            Contact Us
+          </button>
+        </div>
+      </div>
+    </section>
 
-   <footer class="site-footer">
-  <div class="site-footer-brand">
-    <div class="site-footer-title">Universal Hands, LLC</div>
-    <div class="site-footer-sub">Virtual Call Center &amp; Networks</div>
-  </div>
-  <div class="site-footer-meta">
-    Est. 2015 &bull; <a href="mailto:support@universalhands.com">support@universalhands.com</a>
-  </div>
-</footer>
+    <footer class="site-footer">
+      <div class="site-footer-brand">
+        <div class="site-footer-title">Universal Hands, LLC</div>
+        <div class="site-footer-sub">Virtual Call Center &amp; Networks</div>
+      </div>
+      <div class="site-footer-meta">
+        Est. 2015 &bull; <a href="mailto:support@universalhands.com">support@universalhands.com</a>
+      </div>
+    </footer>
+  </main>
 
   <!-- Lead Capture + Redirect Modal -->
   <div class="modal-backdrop" id="wsol-modal" role="dialog" aria-modal="true">
@@ -542,6 +569,10 @@
         <div class="form-group">
           <label for="contactEmail">Email Address</label>
           <input type="email" id="contactEmail" required />
+        </div>
+        <div class="form-group">
+          <label for="contactPhone">Phone Number (Optional — for callback)</label>
+          <input type="tel" id="contactPhone" />
         </div>
         <div class="form-group">
           <label for="contactSubject">Subject</label>
