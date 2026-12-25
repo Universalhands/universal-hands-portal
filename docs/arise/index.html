@@ -228,32 +228,73 @@
       margin: 0 auto 20px;
     }
 
+    .alt-pathway-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 0 0 28px;
+    }
+
+    .glass-card {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      border-radius: 22px;
+      max-width: 680px;
+      margin: 0 auto 28px;
+      padding: 0 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .glass-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      margin: 0;
+      font-size: 1.55rem;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .glass-card p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
     .feature-list {
       list-style: none;
+      margin: 0 auto;
       padding: 0;
-      margin: 18px auto 24px;
-      max-width: 650px;
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      max-width: 660px;
       width: fit-content;
       text-align: left;
     }
 
     .feature-list li {
-      position: relative;
-      padding-left: 18px;
-      margin-bottom: 10px;
-      color: var(--text-muted);
-      font-size: 0.96rem;
-      line-height: 1.55;
+      margin-bottom: 12px;
+      padding-left: 1.15em;
+      text-indent: -1.15em;
+    }
+
+    .feature-list li:last-child {
+      margin-bottom: 0;
     }
 
     .feature-list li::before {
       content: "• ";
-      position: absolute;
-      left: 0;
       color: var(--accent-soft);
       font-weight: 700;
     }
-
     .ai-concierge-box {
       background: transparent;
       border: none;
