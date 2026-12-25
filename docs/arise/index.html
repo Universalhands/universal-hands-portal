@@ -505,46 +505,47 @@
 
     /* Borderless, brand-matched footer */
     .site-footer {
-      background: #141224;
-      border: none;
-      outline: none;
-      box-shadow: none;
-      border-radius: 16px;
-      max-width: 640px;
-      margin: 28px auto 0;
-      padding: 22px 20px;
-      text-align: center;
-      color: #cbd5e1;
-      font-size: 15px;
-      line-height: 1.55;
-    }
+  background: transparent;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  border-radius: 0;
+  max-width: 640px;
+  margin: 28px auto 0;
+  padding: 16px 20px;
+  text-align: center;
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.55;
+}
 
-    .site-footer-brand {
-      background: #1f1d36;
-      border: none;
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin: 0 auto 12px;
-      max-width: 520px;
-    }
+.site-footer-brand {
+  background: transparent;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0 auto 8px;
+}
 
-    .site-footer-title {
-      color: #ffffff;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
+.site-footer-title {
+  color: #ffffff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
 
-    .site-footer-sub {
-      color: #c4b5fd;
-      font-size: 14px;
-    }
+.site-footer-sub {
+  color: #c4b5fd;
+  font-size: 14px;
+}
 
-    .site-footer-meta {
-      color: #94a3b8;
-      font-size: 14px;
-    }
+.site-footer-meta {
+  color: #94a3b8;
+  font-size: 14px;
+}
   </style>
 </head>
 <body>
@@ -626,12 +627,12 @@
     </article>
 
     <footer class="site-footer">
-      <div class="site-footer-brand">
-        <div class="site-footer-title">Universal Hands, LLC</div>
-        <div class="site-footer-sub">Virtual Call Center &amp; Operations</div>
-      </div>
-      <div class="site-footer-meta">Est. 2015 &bull; support@universalhands.com</div>
-    </footer>
+  <div class="site-footer-brand">
+    <div class="site-footer-title">Universal Hands, LLC</div>
+    <div class="site-footer-sub">Virtual Call Center &amp; Operations</div>
+  </div>
+  <div class="site-footer-meta">Est. 2015 &bull; support@universalhands.com</div>
+</footer>
   </main>
 
   <!-- Operations Modal -->
