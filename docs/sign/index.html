@@ -761,12 +761,25 @@
       return null;
     }
 
+    function getContractorStateFromSession() {
+      const s = lockedSigningSession || {};
+      const explicit = String(s.state || s.contractorState || '').trim().toUpperCase();
+      if (explicit) return explicit;
+      const termsBox = document.querySelector('#sign-card .terms-box, #sign-card .terms-richtext');
+      const txt = termsBox ? (termsBox.textContent || '') : '';
+      const m = txt.match(/\bState:\s*([A-Z]{2})\b/);
+      return m ? m[1].toUpperCase() : '';
+    }
+
     function stampExecutionOntoAgreement({ typedName, drawnDataUrl, signedAtLabel, auditLabel }) {
       const termsBox = document.querySelector('#sign-card .terms-box, #sign-card .terms-richtext');
       if (!termsBox) return;
 
-      const fallbackName = (lockedSigningSession && lockedSigningSession.fullName) || '';
+      const session = lockedSigningSession || {};
+      const fallbackName = String(session.fullName || '').trim();
       const effectivePrintedName = String(typedName || '').trim() || fallbackName;
+      const emailText = String(session.email || document.getElementById('lookupEmail')?.value || '').trim();
+      const stateText = getContractorStateFromSession();
       const safeDrawnSrc = sanitizeSafeImageSrc(drawnDataUrl);
 
       let stampEl = termsBox.querySelector('#live-execution-stamp');
@@ -774,32 +787,34 @@
         stampEl = document.createElement('div');
         stampEl.id = 'live-execution-stamp';
         stampEl.style.cssText =
-          'margin:10px 0 14px;padding:14px 16px;border-radius:10px;border:1px solid rgba(196,181,253,0.45);background:rgba(15,13,36,0.9);color:#f8fafc;';
-
-        const uhAnchor = findUniversalHandsAnchor(termsBox);
-        if (uhAnchor && uhAnchor.parentNode) {
-          uhAnchor.parentNode.insertBefore(stampEl, uhAnchor.nextSibling);
-        } else {
-          termsBox.appendChild(stampEl);
-        }
+          'margin:18px 0 4px;padding:14px 16px;border-radius:10px;border:1px solid rgba(196,181,253,0.45);background:rgba(15,13,36,0.9);color:#f8fafc;';
       }
+      // Always relocate to the bottom of .terms-box
+      termsBox.appendChild(stampEl);
 
       const dateText = signedAtLabel || new Date().toLocaleDateString('en-US', {
         timeZone: 'America/New_York',
         dateStyle: 'medium'
       });
-      const repLine = `<div>Authorized Representative: ___________________________ &nbsp;&nbsp;&nbsp;&nbsp; Date: ${escapeHtmlClient(dateText)}</div>`;
+
       const contractorLine = effectivePrintedName
-        ? `<div style="margin-top:8px;"><strong>INDEPENDENT CONTRACTOR:</strong> ${escapeHtmlClient(effectivePrintedName)}</div>`
+        ? `<div><strong>INDEPENDENT CONTRACTOR:</strong> ${escapeHtmlClient(effectivePrintedName)}</div>`
+        : '';
+      const slashSigLine = effectivePrintedName
+        ? `<div style="margin-top:6px;">Signature: /s/ ${escapeHtmlClient(effectivePrintedName)}</div>`
+        : '';
+      const emailStateParts = [];
+      if (emailText) emailStateParts.push(`Email: ${escapeHtmlClient(emailText)}`);
+      if (stateText) emailStateParts.push(`State: ${escapeHtmlClient(stateText)}`);
+      const emailStateLine = emailStateParts.length
+        ? `<div style="margin-top:6px;">${emailStateParts.join(' | ')}</div>`
         : '';
       const drawnRow = safeDrawnSrc
-        ? `<div style="margin-top:8px;"><strong>Drawn Signature:</strong><br><img src="${escapeHtmlClient(safeDrawnSrc)}" alt="Drawn signature" style="max-height:64px;max-width:260px;background:#14122b;padding:4px 8px;border-radius:6px;border:1px solid rgba(139,92,246,0.35);" /></div>`
+        ? `<div style="margin-top:10px;"><strong>Drawn Signature:</strong><br><img src="${escapeHtmlClient(safeDrawnSrc)}" alt="Drawn signature" style="max-height:64px;max-width:260px;background:#14122b;padding:4px 8px;border-radius:6px;border:1px solid rgba(139,92,246,0.35);" /></div>`
         : '';
-      const metaRow = auditLabel
-        ? `<div style="margin-top:8px;font-size:0.8rem;color:#94a3b8;">${escapeHtmlClient(auditLabel)}</div>`
-        : '';
+      const metaRow = `<div style="margin-top:8px;font-size:0.8rem;color:#94a3b8;">Date: ${escapeHtmlClient(dateText)}${auditLabel ? ` &bull; ${escapeHtmlClient(auditLabel)}` : ''}</div>`;
 
-      stampEl.innerHTML = `${repLine}${contractorLine}${drawnRow}${metaRow}`;
+      stampEl.innerHTML = `${contractorLine}${slashSigLine}${emailStateLine}${drawnRow}${metaRow}`;
     }
 
     async function readJsonResponse(res) {
@@ -1301,8 +1316,23 @@
         }
 
         const contractorName = String(
-          data.fullName || data.full_name || data.contractorName || data.contractor?.full_name || ''
+          data.fullName ||
+            data.full_name ||
+            data.contractorName ||
+            data.contractor?.full_name ||
+            data.contractor?.fullName ||
+            ''
         ).trim();
+        const contractorState = String(
+          data.state ||
+            data.contractorState ||
+            data.contractor?.state ||
+            ''
+        )
+          .trim()
+          .toUpperCase();
+
+        currentSnapshotMeta = {
 
         currentSnapshotMeta = {
           signToken: token,
@@ -1313,6 +1343,7 @@
           email: email,
           token: token,
           fullName: contractorName,
+          state: contractorState,
           contentSha256: data.contentSha256 || ''
         };
 
