@@ -468,6 +468,22 @@
       border-top: 1px solid rgba(139, 92, 246, 0.2);
     }
 
+    /* Instant black-on-white override when entering PDF/print view */
+    body.printing-contract-only .terms-box,
+    body.printing-contract-only .terms-box.terms-richtext,
+    body.printing-contract-only .terms-box * {
+      color: #111111 !important;
+      background: #ffffff !important;
+      border-color: #d1d5db !important;
+    }
+
+    body.printing-contract-only #live-execution-stamp,
+    body.printing-contract-only #live-execution-stamp * {
+      color: #111111 !important;
+      background: #ffffff !important;
+      border-color: #374151 !important;
+    }
+
     @media (max-width: 640px) {
       .glass-card { padding: 22px 16px; }
       .terms-box { padding: 16px 14px; }
@@ -492,7 +508,7 @@
       body.printing-contract-only,
       body.printing-contract-only html {
         background: #ffffff !important;
-        color: #111827 !important;
+        color: #111111 !important;
         overflow: visible !important;
         margin: 0 !important;
       }
@@ -516,20 +532,25 @@
         max-height: none !important;
         overflow: visible !important;
         background: #ffffff !important;
-        color: #111827 !important;
+        color: #111111 !important;
         border: 1px solid #d1d5db !important;
         padding: 18px 20px !important;
         margin: 0 !important;
       }
 
+      body.printing-contract-only .terms-box,
+      body.printing-contract-only .terms-box.terms-richtext,
+      body.printing-contract-only .terms-box *,
       body.printing-contract-only .terms-box.terms-richtext .terms-heading,
       body.printing-contract-only .terms-box h3 {
-        color: #111827 !important;
+        color: #111111 !important;
+        background: #ffffff !important;
       }
 
-      body.printing-contract-only #live-execution-stamp {
-        background: #f9fafb !important;
-        color: #111827 !important;
+      body.printing-contract-only #live-execution-stamp,
+      body.printing-contract-only #live-execution-stamp * {
+        background: #ffffff !important;
+        color: #111111 !important;
         border-color: #374151 !important;
       }
 
@@ -544,7 +565,7 @@
         padding-top: 8px;
         border-top: 1px solid #9ca3af;
         font-size: 0.78rem;
-        color: #374151 !important;
+        color: #111111 !important;
         overflow-wrap: anywhere;
       }
     }
@@ -728,14 +749,23 @@
       return false;
     }
 
+    function findUniversalHandsAnchor(termsBox) {
+      const candidates = termsBox.querySelectorAll('h3, p, li, div');
+      for (const el of candidates) {
+        if (el.id === 'live-execution-stamp') continue;
+        const txt = (el.textContent || '').trim();
+        if (/^UNIVERSAL HANDS,\s*LLC$/i.test(txt)) {
+          return el;
+        }
+      }
+      return null;
+    }
+
     function stampExecutionOntoAgreement({ typedName, drawnDataUrl, signedAtLabel, auditLabel }) {
       const termsBox = document.querySelector('#sign-card .terms-box, #sign-card .terms-richtext');
       if (!termsBox) return;
 
-      const fallbackName =
-        (lockedSigningSession && lockedSigningSession.fullName) ||
-        (lockedSigningSession && lockedSigningSession.email) ||
-        '';
+      const fallbackName = (lockedSigningSession && lockedSigningSession.fullName) || '';
       const effectivePrintedName = String(typedName || '').trim() || fallbackName;
       const safeDrawnSrc = sanitizeSafeImageSrc(drawnDataUrl);
 
@@ -744,29 +774,32 @@
         stampEl = document.createElement('div');
         stampEl.id = 'live-execution-stamp';
         stampEl.style.cssText =
-          'margin-top:18px;padding:14px 16px;border-radius:10px;border:1px solid rgba(196,181,253,0.45);background:rgba(15,13,36,0.9);color:#f8fafc;';
-        termsBox.appendChild(stampEl);
+          'margin:10px 0 14px;padding:14px 16px;border-radius:10px;border:1px solid rgba(196,181,253,0.45);background:rgba(15,13,36,0.9);color:#f8fafc;';
+
+        const uhAnchor = findUniversalHandsAnchor(termsBox);
+        if (uhAnchor && uhAnchor.parentNode) {
+          uhAnchor.parentNode.insertBefore(stampEl, uhAnchor.nextSibling);
+        } else {
+          termsBox.appendChild(stampEl);
+        }
       }
 
-      const printedRow = effectivePrintedName
-        ? `<div><strong>Printed / Typed Name:</strong> ${escapeHtmlClient(effectivePrintedName)}</div>`
+      const dateText = signedAtLabel || new Date().toLocaleDateString('en-US', {
+        timeZone: 'America/New_York',
+        dateStyle: 'medium'
+      });
+      const repLine = `<div>Authorized Representative: ___________________________ &nbsp;&nbsp;&nbsp;&nbsp; Date: ${escapeHtmlClient(dateText)}</div>`;
+      const contractorLine = effectivePrintedName
+        ? `<div style="margin-top:8px;"><strong>INDEPENDENT CONTRACTOR:</strong> ${escapeHtmlClient(effectivePrintedName)}</div>`
         : '';
       const drawnRow = safeDrawnSrc
         ? `<div style="margin-top:8px;"><strong>Drawn Signature:</strong><br><img src="${escapeHtmlClient(safeDrawnSrc)}" alt="Drawn signature" style="max-height:64px;max-width:260px;background:#14122b;padding:4px 8px;border-radius:6px;border:1px solid rgba(139,92,246,0.35);" /></div>`
         : '';
-      const metaRow =
-        signedAtLabel || auditLabel
-          ? `<div style="margin-top:8px;font-size:0.8rem;color:#94a3b8;">${escapeHtmlClient(signedAtLabel || '')}${signedAtLabel && auditLabel ? ' &bull; ' : ''}${escapeHtmlClient(auditLabel || '')}</div>`
-          : '';
+      const metaRow = auditLabel
+        ? `<div style="margin-top:8px;font-size:0.8rem;color:#94a3b8;">${escapeHtmlClient(auditLabel)}</div>`
+        : '';
 
-      stampEl.innerHTML = `
-        <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#c4b5fd;margin-bottom:6px;">
-          Execution Preview
-        </div>
-        ${printedRow}
-        ${drawnRow}
-        ${metaRow}
-      `;
+      stampEl.innerHTML = `${repLine}${contractorLine}${drawnRow}${metaRow}`;
     }
 
     async function readJsonResponse(res) {
@@ -803,6 +836,19 @@
       if (h1) h1.textContent = clean;
     }
 
+    function triggerInstantPdfPrint() {
+      document.body.classList.add('printing-contract-only');
+      let cleaned = false;
+      const cleanup = () => {
+        if (cleaned) return;
+        cleaned = true;
+        document.body.classList.remove('printing-contract-only');
+      };
+      window.addEventListener('afterprint', cleanup, { once: true });
+      setTimeout(cleanup, 15000);
+      requestAnimationFrame(() => window.print());
+    }
+
     function enhanceAgreementControls(signCard, token, isAffiliation, verifiedEmail = '') {
       const termsBox = signCard.querySelector('.terms-box');
       if (!termsBox || signCard.querySelector('.doc-toolbar')) return;
@@ -836,18 +882,7 @@
 
       const pdfBtn = document.getElementById('view-pdf-btn');
       if (pdfBtn) {
-        pdfBtn.addEventListener('click', () => {
-          document.body.classList.add('printing-contract-only');
-          let cleaned = false;
-          const cleanup = () => {
-            if (cleaned) return;
-            cleaned = true;
-            document.body.classList.remove('printing-contract-only');
-          };
-          window.addEventListener('afterprint', cleanup, { once: true });
-          setTimeout(cleanup, 15000);
-          window.print();
-        });
+        pdfBtn.addEventListener('click', triggerInstantPdfPrint);
       }
     }
 
@@ -888,10 +923,7 @@
       function syncLiveStamp() {
         const typedVal = sigInput.value.trim();
         const drawnUrl = hasDrawnStrokes ? getDrawnSignatureDataUrl(canvas) : '';
-        const fallbackName =
-          (lockedSigningSession && lockedSigningSession.fullName) ||
-          (lockedSigningSession && lockedSigningSession.email) ||
-          '';
+        const fallbackName = (lockedSigningSession && lockedSigningSession.fullName) || '';
         const effectiveName = typedVal || (hasDrawnStrokes ? fallbackName : '');
         stampExecutionOntoAgreement({
           typedName: effectiveName,
@@ -946,10 +978,7 @@
           canvas.releasePointerCapture(e.pointerId);
         }
         if (hasDrawnStrokes && !sigInput.value.trim()) {
-          const fallbackName =
-            (lockedSigningSession && lockedSigningSession.fullName) ||
-            (lockedSigningSession && lockedSigningSession.email) ||
-            '';
+          const fallbackName = (lockedSigningSession && lockedSigningSession.fullName) || '';
           if (fallbackName) {
             sigInput.value = fallbackName;
             sigPreview.textContent = fallbackName;
@@ -1050,10 +1079,7 @@
             return;
           }
 
-          const fallbackName =
-            (lockedSigningSession && lockedSigningSession.fullName) ||
-            email ||
-            '';
+          const fallbackName = (lockedSigningSession && lockedSigningSession.fullName) || '';
           const effectiveSignature = rawSignature || (sigPayload.hasDrawnStrokes ? fallbackName : '');
           const printedName = effectiveSignature;
 
@@ -1074,11 +1100,10 @@
             stampExecutionOntoAgreement({
               typedName: effectiveSignature,
               drawnDataUrl: cappedPng,
-              signedAtLabel: new Date().toLocaleString('en-US', {
+              signedAtLabel: new Date().toLocaleDateString('en-US', {
                 timeZone: 'America/New_York',
-                dateStyle: 'medium',
-                timeStyle: 'short'
-              }) + ' EST',
+                dateStyle: 'medium'
+              }),
             });
 
             const termsBox = document.querySelector('#sign-card .terms-box, #sign-card .terms-richtext');
@@ -1236,18 +1261,7 @@
 
         const printBtn = document.getElementById('receipt-print-btn');
         if (printBtn) {
-          printBtn.addEventListener('click', () => {
-            document.body.classList.add('printing-contract-only');
-            let cleaned = false;
-            const cleanup = () => {
-              if (cleaned) return;
-              cleaned = true;
-              document.body.classList.remove('printing-contract-only');
-            };
-            window.addEventListener('afterprint', cleanup, { once: true });
-            setTimeout(cleanup, 15000);
-            window.print();
-          });
+          printBtn.addEventListener('click', triggerInstantPdfPrint);
         }
       } catch (err) {
         signCard.innerHTML = `
