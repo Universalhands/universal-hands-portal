@@ -284,6 +284,8 @@
 
     body.printing-contract-only #live-execution-stamp,
     body.printing-contract-only #live-execution-stamp *,
+    body.printing-contract-only #uh-locked-rep-signature,
+    body.printing-contract-only #uh-locked-rep-signature *,
     body.printing-contract-only #rep-execution-stamp,
     body.printing-contract-only #rep-execution-stamp * {
       color: #111111 !important;
@@ -322,6 +324,9 @@
       body.printing-contract-only #live-execution-stamp,
       body.printing-contract-only #live-execution-stamp *,
       body.printing-contract-only #live-execution-stamp img,
+      body.printing-contract-only #uh-locked-rep-signature,
+      body.printing-contract-only #uh-locked-rep-signature *,
+      body.printing-contract-only #uh-locked-rep-signature img,
       body.printing-contract-only #rep-execution-stamp,
       body.printing-contract-only #rep-execution-stamp *,
       body.printing-contract-only #rep-execution-stamp img { background: #ffffff !important; color: #111111 !important; border-color: #374151 !important; }
@@ -466,7 +471,13 @@
       }
 
       walk(doc.body);
-      doc.body.querySelectorAll('#rep-execution-stamp').forEach((repEl) => {
+      doc.body.querySelectorAll('[contenteditable], [data-locked]').forEach((el) => {
+        if (el.id !== 'uh-locked-rep-signature' && el.id !== 'rep-execution-stamp') {
+          el.removeAttribute('contenteditable');
+          el.removeAttribute('data-locked');
+        }
+      });
+      doc.body.querySelectorAll('#uh-locked-rep-signature, #rep-execution-stamp').forEach((repEl) => {
         repEl.setAttribute('data-locked', 'true');
         repEl.setAttribute('contenteditable', 'false');
         repEl.querySelectorAll('input, textarea, select, button, [contenteditable]').forEach((el) => {
@@ -512,7 +523,7 @@
       const stateText = getContractorStateFromSession();
       const safeDrawnSrc = sanitizeSafeImageSrc(drawnDataUrl);
 
-     const repStamp = termsBox.querySelector('#rep-execution-stamp');
+      const repStamp = termsBox.querySelector('#uh-locked-rep-signature, #rep-execution-stamp');
       if (repStamp) {
         repStamp.setAttribute('data-locked', 'true');
         repStamp.setAttribute('contenteditable', 'false');
