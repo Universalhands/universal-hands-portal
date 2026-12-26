@@ -527,6 +527,17 @@
         color: #111827 !important;
       }
 
+      body.printing-contract-only #live-execution-stamp {
+        background: #f9fafb !important;
+        color: #111827 !important;
+        border-color: #374151 !important;
+      }
+
+      body.printing-contract-only #live-execution-stamp img {
+        background: #ffffff !important;
+        border-color: #374151 !important;
+      }
+
       body.printing-contract-only .print-snapshot-footer {
         display: block !important;
         margin-top: 12px;
@@ -627,15 +638,23 @@
       }
     }
 
+    function sanitizeSafeImageSrc(rawSrc) {
+      const s = String(rawSrc || '').trim();
+      if (!s) return '';
+      if (/^data:image\/(png|jpeg|webp);base64,[a-zA-Z0-9+/=]+$/i.test(s)) return s;
+      return sanitizeSafeUrl(s);
+    }
+
     function sanitizeSnapshotHtml(rawHtml) {
       const parser = new DOMParser();
       const doc = parser.parseFromString(String(rawHtml || ''), 'text/html');
       const allowedTags = new Set([
         'H2', 'H3', 'H4', 'P', 'BR', 'UL', 'OL', 'LI', 'STRONG', 'EM', 'B', 'I', 'U',
-        'SPAN', 'DIV', 'FORM', 'LABEL', 'INPUT', 'BUTTON', 'HR'
+        'SPAN', 'DIV', 'FORM', 'LABEL', 'INPUT', 'BUTTON', 'HR', 'IMG'
       ]);
       const allowedAttrs = new Set([
-        'class', 'style', 'id', 'type', 'for', 'placeholder', 'required', 'data-title'
+        'class', 'style', 'id', 'type', 'for', 'placeholder', 'required', 'data-title',
+        'src', 'alt', 'width', 'height'
       ]);
 
       function walk(node) {
@@ -662,6 +681,19 @@
               child.removeAttribute(attr.name);
               continue;
             }
+            if (name === 'src') {
+              if (tag !== 'IMG') {
+                child.removeAttribute(attr.name);
+                continue;
+              }
+              const safeSrc = sanitizeSafeImageSrc(val);
+              if (!safeSrc) {
+                child.removeAttribute(attr.name);
+              } else {
+                child.setAttribute('src', safeSrc);
+              }
+              continue;
+            }
             if (name === 'style' && /expression\s*\(|javascript:|behavior\s*:|@import/i.test(val)) {
               child.removeAttribute(attr.name);
             }
@@ -672,6 +704,69 @@
 
       walk(doc.body);
       return doc.body.innerHTML;
+    }
+
+    function getDrawnSignatureDataUrl(canvas) {
+      if (!canvas) return '';
+      try {
+        return canvas.toDataURL('image/png');
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function hasDrawnStroke(canvas) {
+      if (!canvas) return false;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return false;
+      const { width, height } = canvas;
+      if (!width || !height) return false;
+      const data = ctx.getImageData(0, 0, width, height).data;
+      for (let i = 3; i < data.length; i += 16) {
+        if (data[i] > 10) return true;
+      }
+      return false;
+    }
+
+    function stampExecutionOntoAgreement({ typedName, drawnDataUrl, signedAtLabel, auditLabel }) {
+      const termsBox = document.querySelector('#sign-card .terms-box, #sign-card .terms-richtext');
+      if (!termsBox) return;
+
+      const fallbackName =
+        (lockedSigningSession && lockedSigningSession.fullName) ||
+        (lockedSigningSession && lockedSigningSession.email) ||
+        '';
+      const effectivePrintedName = String(typedName || '').trim() || fallbackName;
+      const safeDrawnSrc = sanitizeSafeImageSrc(drawnDataUrl);
+
+      let stampEl = termsBox.querySelector('#live-execution-stamp');
+      if (!stampEl) {
+        stampEl = document.createElement('div');
+        stampEl.id = 'live-execution-stamp';
+        stampEl.style.cssText =
+          'margin-top:18px;padding:14px 16px;border-radius:10px;border:1px solid rgba(196,181,253,0.45);background:rgba(15,13,36,0.9);color:#f8fafc;';
+        termsBox.appendChild(stampEl);
+      }
+
+      const printedRow = effectivePrintedName
+        ? `<div><strong>Printed / Typed Name:</strong> ${escapeHtmlClient(effectivePrintedName)}</div>`
+        : '';
+      const drawnRow = safeDrawnSrc
+        ? `<div style="margin-top:8px;"><strong>Drawn Signature:</strong><br><img src="${escapeHtmlClient(safeDrawnSrc)}" alt="Drawn signature" style="max-height:64px;max-width:260px;background:#14122b;padding:4px 8px;border-radius:6px;border:1px solid rgba(139,92,246,0.35);" /></div>`
+        : '';
+      const metaRow =
+        signedAtLabel || auditLabel
+          ? `<div style="margin-top:8px;font-size:0.8rem;color:#94a3b8;">${escapeHtmlClient(signedAtLabel || '')}${signedAtLabel && auditLabel ? ' &bull; ' : ''}${escapeHtmlClient(auditLabel || '')}</div>`
+          : '';
+
+      stampEl.innerHTML = `
+        <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#c4b5fd;margin-bottom:6px;">
+          Execution Preview
+        </div>
+        ${printedRow}
+        ${drawnRow}
+        ${metaRow}
+      `;
     }
 
     async function readJsonResponse(res) {
@@ -790,6 +885,20 @@
       let drawing = false;
       let lastPt = null;
 
+      function syncLiveStamp() {
+        const typedVal = sigInput.value.trim();
+        const drawnUrl = hasDrawnStrokes ? getDrawnSignatureDataUrl(canvas) : '';
+        const fallbackName =
+          (lockedSigningSession && lockedSigningSession.fullName) ||
+          (lockedSigningSession && lockedSigningSession.email) ||
+          '';
+        const effectiveName = typedVal || (hasDrawnStrokes ? fallbackName : '');
+        stampExecutionOntoAgreement({
+          typedName: effectiveName,
+          drawnDataUrl: drawnUrl,
+        });
+      }
+
       function sizeCanvas() {
         const rect = canvas.getBoundingClientRect();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -836,6 +945,17 @@
         if (e && canvas.hasPointerCapture(e.pointerId)) {
           canvas.releasePointerCapture(e.pointerId);
         }
+        if (hasDrawnStrokes && !sigInput.value.trim()) {
+          const fallbackName =
+            (lockedSigningSession && lockedSigningSession.fullName) ||
+            (lockedSigningSession && lockedSigningSession.email) ||
+            '';
+          if (fallbackName) {
+            sigInput.value = fallbackName;
+            sigPreview.textContent = fallbackName;
+          }
+        }
+        syncLiveStamp();
       }
 
       canvas.addEventListener('pointerup', stopDraw);
@@ -846,6 +966,7 @@
         hasDrawnStrokes = false;
         const st = document.getElementById('sig-pad-status');
         if (st) st.textContent = 'Cleared. Draw your signature with finger, stylus, or mouse.';
+        syncLiveStamp();
       });
 
       toggle.querySelectorAll('.sig-mode-btn').forEach((btn) => {
@@ -858,8 +979,11 @@
           } else {
             padWrap.style.display = 'none';
           }
+          syncLiveStamp();
         });
       });
+
+      sigInput.addEventListener('input', syncLiveStamp);
 
       signForm.dataset.signatureMode = 'typed';
       toggle.addEventListener('click', () => {
@@ -868,8 +992,8 @@
 
       signForm._getSignaturePayload = () => ({
         signatureMode,
-        signaturePngDataUrl: signatureMode === 'drawn' && hasDrawnStrokes ? canvas.toDataURL('image/png') : '',
-        hasDrawnStrokes
+        signaturePngDataUrl: hasDrawnStrokes ? getDrawnSignatureDataUrl(canvas) : '',
+        hasDrawnStrokes: hasDrawnStrokes && hasDrawnStroke(canvas)
       });
     }
 
@@ -901,7 +1025,7 @@
           const lockedEmail = (lockedSigningSession && lockedSigningSession.email) || document.getElementById('lookupEmail').value.trim();
           const email = lockedEmail;
           const token = (lockedSigningSession && lockedSigningSession.token) || document.getElementById('lookupToken').value.trim().toUpperCase();
-          const signature = document.getElementById('typedSignature').value.trim();
+          const rawSignature = document.getElementById('typedSignature').value.trim();
           const eligibilityEl = document.getElementById('eligibilityConsent');
           const esignEl = document.getElementById('esignConsent');
           const eligibilityAttested = Boolean(eligibilityEl && eligibilityEl.checked);
@@ -926,6 +1050,13 @@
             return;
           }
 
+          const fallbackName =
+            (lockedSigningSession && lockedSigningSession.fullName) ||
+            email ||
+            '';
+          const effectiveSignature = rawSignature || (sigPayload.hasDrawnStrokes ? fallbackName : '');
+          const printedName = effectiveSignature;
+
           if (statusEl) {
             statusEl.className = 'status-msg';
             statusEl.textContent = 'Executing agreement, generating signed PDF, and recording audit signature...';
@@ -940,6 +1071,19 @@
               ? sigPayload.signaturePngDataUrl
               : '';
 
+            stampExecutionOntoAgreement({
+              typedName: effectiveSignature,
+              drawnDataUrl: cappedPng,
+              signedAtLabel: new Date().toLocaleString('en-US', {
+                timeZone: 'America/New_York',
+                dateStyle: 'medium',
+                timeStyle: 'short'
+              }) + ' EST',
+            });
+
+            const termsBox = document.querySelector('#sign-card .terms-box, #sign-card .terms-richtext');
+            const stampedHtml = termsBox ? termsBox.outerHTML : '';
+
             const res = await fetch(APPS_SCRIPT_URL, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
@@ -947,11 +1091,13 @@
                 action: 'submit_esignature',
                 email: email,
                 token: token,
-                signature: signature,
-                typedSignature: signature,
+                printedName: printedName,
+                signature: effectiveSignature,
+                typedSignature: effectiveSignature,
                 signatureMode: sigPayload.signatureMode,
                 signaturePngDataUrl: cappedPng,
                 drawnSignatureSha256: drawnSha256,
+                stampedHtml: stampedHtml,
                 contentSha256: (lockedSigningSession && lockedSigningSession.contentSha256) || currentSnapshotMeta.contentSha256 || '',
                 eligibilityAttested: eligibilityAttested,
                 esignAttested: esignAttested,
@@ -1140,6 +1286,10 @@
           return;
         }
 
+        const contractorName = String(
+          data.fullName || data.full_name || data.contractorName || data.contractor?.full_name || ''
+        ).trim();
+
         currentSnapshotMeta = {
           signToken: token,
           contentSha256: data.contentSha256 || '',
@@ -1148,6 +1298,7 @@
         lockedSigningSession = {
           email: email,
           token: token,
+          fullName: contractorName,
           contentSha256: data.contentSha256 || ''
         };
 
