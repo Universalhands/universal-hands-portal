@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Contractor Affiliation &amp; Security Agreement | Universal Hands, LLC</title>
   <link rel="icon" type="image/x-icon" href="/assets/favicon.ico?v=3" />
-  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?v=3" />
+  <link rel="shortcut icon" href="/assets/favicon.ico?v=3" />
   <link rel="icon" type="image/png" href="/assets/logo.png?v=3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,9 +23,7 @@
       --text-dim: #94a3b8;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -120,10 +118,7 @@
       padding: 40px 20px 72px;
     }
 
-    .hero-header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
+    .hero-header { text-align: center; margin-bottom: 28px; }
 
     h1 {
       font-family: 'Space Grotesk', sans-serif;
@@ -133,12 +128,7 @@
       color: #ffffff;
     }
 
-    .lead {
-      font-size: 0.98rem;
-      color: var(--text-muted);
-      max-width: 720px;
-      margin: 0 auto;
-    }
+    .lead { font-size: 0.98rem; color: var(--text-muted); max-width: 720px; margin: 0 auto; }
 
     .glass-card {
       width: 100%;
@@ -153,12 +143,7 @@
       margin-bottom: 24px;
     }
 
-    .glass-card h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      margin: 0 0 14px;
-      font-size: 1.32rem;
-      color: #ffffff;
-    }
+    .glass-card h2 { font-family: 'Space Grotesk', sans-serif; margin: 0 0 14px; font-size: 1.32rem; color: #ffffff; }
 
     .form-grid {
       display: grid;
@@ -167,18 +152,8 @@
       margin-bottom: 16px;
     }
 
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
     .form-group input[type="text"],
     .form-group input[type="email"] {
       width: 100%;
@@ -207,46 +182,14 @@
       transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.34);
-    }
+    .btn-primary { background: var(--accent); color: #ffffff; box-shadow: 0 6px 20px rgba(139, 92, 246, 0.34); }
+    .btn-primary:hover:not(:disabled) { background: #7c3aed; transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-secondary { background: rgba(139, 92, 246, 0.16); color: var(--text-main); border: 1px solid rgba(196, 181, 253, 0.38); }
+    .btn-secondary:hover:not(:disabled) { background: rgba(139, 92, 246, 0.28); }
 
-    .btn-primary:hover:not(:disabled) {
-      background: #7c3aed;
-      transform: translateY(-1px);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-secondary {
-      background: rgba(139, 92, 246, 0.16);
-      color: var(--text-main);
-      border: 1px solid rgba(196, 181, 253, 0.38);
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      background: rgba(139, 92, 246, 0.28);
-    }
-
-    .doc-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .doc-meta {
-      font-size: 0.8rem;
-      color: var(--text-dim);
-      overflow-wrap: anywhere;
-    }
+    .doc-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .doc-meta { font-size: 0.8rem; color: var(--text-dim); overflow-wrap: anywhere; }
 
     .verified-identity-bar {
       display: flex;
@@ -261,39 +204,6 @@
       border: 1px solid rgba(196, 181, 253, 0.32);
       font-size: 0.84rem;
       color: #e2e8f0;
-    }
-
-    .sow-summary {
-      width: 100%;
-      background: rgba(10, 9, 26, 0.85);
-      border: 1px solid rgba(139, 92, 246, 0.32);
-      border-radius: 14px;
-      padding: 20px 22px;
-      margin-bottom: 20px;
-    }
-
-    .sow-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 9px 0;
-      border-bottom: 1px solid rgba(139, 92, 246, 0.16);
-      font-size: 0.92rem;
-    }
-
-    .sow-row:last-child {
-      border-bottom: none;
-    }
-
-    .sow-label {
-      color: var(--text-dim);
-      font-weight: 600;
-    }
-
-    .sow-val {
-      color: #ffffff;
-      font-weight: 600;
-      text-align: right;
     }
 
     .terms-box {
@@ -315,99 +225,19 @@
       margin-bottom: 20px;
     }
 
-    .terms-box.terms-richtext {
-      max-height: 540px;
-      overflow-x: hidden;
-      overflow-y: auto;
-      padding: 20px 22px;
-      white-space: normal;
-      line-height: 1.65;
-    }
+    .terms-box.terms-richtext { max-height: 540px; overflow-x: hidden; overflow-y: auto; padding: 20px 22px; white-space: normal; line-height: 1.65; }
+    .terms-box.terms-richtext .terms-heading { margin: 20px 0 8px; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.04em; color: #c4b5fd; }
+    .terms-box.terms-richtext .terms-p { margin: 0 0 14px; line-height: 1.65; }
+    .terms-box.terms-richtext .terms-list { margin: 0 0 16px; padding-left: 1.35rem; list-style-type: disc; }
+    .terms-box.terms-richtext .terms-li { margin: 0 0 10px; padding-left: 0.25rem; line-height: 1.65; }
+    .terms-box h3 { margin: 20px 0 8px; font-size: 0.96rem; font-weight: 700; letter-spacing: 0.03em; color: #ffffff; }
 
-    .terms-box.terms-richtext .terms-heading {
-      margin: 20px 0 8px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: #c4b5fd;
-    }
-
-    .terms-box.terms-richtext .terms-p {
-      margin: 0 0 14px;
-      line-height: 1.65;
-    }
-
-    .terms-box.terms-richtext .terms-list {
-      margin: 0 0 16px;
-      padding-left: 1.35rem;
-      list-style-type: disc;
-    }
-
-    .terms-box.terms-richtext .terms-li {
-      margin: 0 0 10px;
-      padding-left: 0.25rem;
-      line-height: 1.65;
-    }
-
-    .terms-box h3 {
-      margin: 20px 0 8px;
-      font-size: 0.96rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      color: #ffffff;
-    }
-
-    .sig-mode-toggle {
-      display: inline-flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .sig-mode-btn {
-      padding: 8px 14px;
-      border-radius: 9px;
-      border: 1px solid rgba(196, 181, 253, 0.35);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .sig-mode-btn.active {
-      background: rgba(139, 92, 246, 0.28);
-      border-color: var(--accent-soft);
-      color: #ffffff;
-    }
-
-    .sig-pad-wrap {
-      border: 1px dashed rgba(196, 181, 253, 0.45);
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      padding: 10px;
-      margin-bottom: 16px;
-    }
-
-    #sig-pad {
-      width: 100%;
-      height: 160px;
-      display: block;
-      touch-action: none;
-      background: rgba(8, 7, 20, 0.72);
-      border-radius: 8px;
-      cursor: crosshair;
-    }
-
-    .sig-pad-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 8px;
-      gap: 10px;
-      font-size: 0.8rem;
-      color: var(--text-dim);
-    }
+    .sig-mode-toggle { display: inline-flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .sig-mode-btn { padding: 8px 14px; border-radius: 9px; border: 1px solid rgba(196, 181, 253, 0.35); background: rgba(255, 255, 255, 0.05); color: var(--text-muted); font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+    .sig-mode-btn.active { background: rgba(139, 92, 246, 0.28); border-color: var(--accent-soft); color: #ffffff; }
+    .sig-pad-wrap { border: 1px dashed rgba(196, 181, 253, 0.45); border-radius: 10px; background: rgba(255, 255, 255, 0.04); padding: 10px; margin-bottom: 16px; }
+    #sig-pad { width: 100%; height: 160px; display: block; touch-action: none; background: rgba(8, 7, 20, 0.72); border-radius: 8px; cursor: crosshair; }
+    .sig-pad-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 10px; font-size: 0.8rem; color: var(--text-dim); }
 
     .consent-row {
       display: flex;
@@ -423,13 +253,7 @@
       cursor: pointer;
     }
 
-    .consent-row input[type="checkbox"] {
-      margin-top: 3px;
-      accent-color: var(--accent);
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-    }
+    .consent-row input[type="checkbox"] { margin-top: 3px; accent-color: var(--accent); width: 18px; height: 18px; flex-shrink: 0; }
 
     .sig-preview {
       width: 100%;
@@ -445,30 +269,11 @@
       min-height: 52px;
     }
 
-    .status-msg {
-      margin-top: 14px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #6ee7b7;
-    }
+    .status-msg { margin-top: 14px; font-size: 0.92rem; font-weight: 600; color: #6ee7b7; }
+    .status-msg.error { color: #fca5a5; }
+    .print-snapshot-footer { display: none; }
+    .site-footer { text-align: center; color: var(--text-dim); font-size: 0.82rem; padding-top: 18px; border-top: 1px solid rgba(139, 92, 246, 0.2); }
 
-    .status-msg.error {
-      color: #fca5a5;
-    }
-
-    .print-snapshot-footer {
-      display: none;
-    }
-
-    .site-footer {
-      text-align: center;
-      color: var(--text-dim);
-      font-size: 0.82rem;
-      padding-top: 18px;
-      border-top: 1px solid rgba(139, 92, 246, 0.2);
-    }
-
-    /* Instant black-on-white override when entering PDF/print view */
     body.printing-contract-only .terms-box,
     body.printing-contract-only .terms-box.terms-richtext,
     body.printing-contract-only .terms-box * {
@@ -487,8 +292,6 @@
     @media (max-width: 640px) {
       .glass-card { padding: 22px 16px; }
       .terms-box { padding: 16px 14px; }
-      .sow-row { flex-direction: column; gap: 4px; }
-      .sow-val { text-align: left; }
     }
 
     @media print {
@@ -501,73 +304,23 @@
       body.printing-contract-only #sign-card .verified-identity-bar,
       body.printing-contract-only #sign-form,
       body.printing-contract-only .doc-toolbar,
-      body.printing-contract-only .site-footer {
-        display: none !important;
-      }
+      body.printing-contract-only .site-footer { display: none !important; }
 
       body.printing-contract-only,
-      body.printing-contract-only html {
-        background: #ffffff !important;
-        color: #111111 !important;
-        overflow: visible !important;
-        margin: 0 !important;
-      }
-
-      body.printing-contract-only .container {
-        width: 100% !important;
-        max-width: none !important;
-        padding: 0 !important;
-      }
-
-      body.printing-contract-only .glass-card {
-        background: #ffffff !important;
-        border: none !important;
-        box-shadow: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-
+      body.printing-contract-only html { background: #ffffff !important; color: #111111 !important; overflow: visible !important; margin: 0 !important; }
+      body.printing-contract-only .container { width: 100% !important; max-width: none !important; padding: 0 !important; }
+      body.printing-contract-only .glass-card { background: #ffffff !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
       body.printing-contract-only .terms-box,
-      body.printing-contract-only .terms-box.terms-richtext {
-        max-height: none !important;
-        overflow: visible !important;
-        background: #ffffff !important;
-        color: #111111 !important;
-        border: 1px solid #d1d5db !important;
-        padding: 18px 20px !important;
-        margin: 0 !important;
-      }
-
+      body.printing-contract-only .terms-box.terms-richtext { max-height: none !important; overflow: visible !important; background: #ffffff !important; color: #111111 !important; border: 1px solid #d1d5db !important; padding: 18px 20px !important; margin: 0 !important; }
       body.printing-contract-only .terms-box,
       body.printing-contract-only .terms-box.terms-richtext,
       body.printing-contract-only .terms-box *,
       body.printing-contract-only .terms-box.terms-richtext .terms-heading,
-      body.printing-contract-only .terms-box h3 {
-        color: #111111 !important;
-        background: #ffffff !important;
-      }
-
+      body.printing-contract-only .terms-box h3 { color: #111111 !important; background: #ffffff !important; }
       body.printing-contract-only #live-execution-stamp,
-      body.printing-contract-only #live-execution-stamp * {
-        background: #ffffff !important;
-        color: #111111 !important;
-        border-color: #374151 !important;
-      }
-
-      body.printing-contract-only #live-execution-stamp img {
-        background: #ffffff !important;
-        border-color: #374151 !important;
-      }
-
-      body.printing-contract-only .print-snapshot-footer {
-        display: block !important;
-        margin-top: 12px;
-        padding-top: 8px;
-        border-top: 1px solid #9ca3af;
-        font-size: 0.78rem;
-        color: #111111 !important;
-        overflow-wrap: anywhere;
-      }
+      body.printing-contract-only #live-execution-stamp *,
+      body.printing-contract-only #live-execution-stamp img { background: #ffffff !important; color: #111111 !important; border-color: #374151 !important; }
+      body.printing-contract-only .print-snapshot-footer { display: block !important; margin-top: 12px; padding-top: 8px; border-top: 1px solid #9ca3af; font-size: 0.78rem; color: #111111 !important; overflow-wrap: anywhere; }
     }
   </style>
 </head>
@@ -593,7 +346,6 @@
       </p>
     </div>
 
-    <!-- Step 1: Lookup & Token Verification -->
     <section class="glass-card" id="lookup-card">
       <h2>Step 1: Load Your Agreement</h2>
       <form id="lookup-form">
@@ -607,14 +359,11 @@
             <input type="text" id="lookupToken" required placeholder="SIGN-XXXXXX" style="text-transform:uppercase;" />
           </div>
         </div>
-        <button type="submit" class="btn btn-primary" id="lookup-btn">
-          Retrieve Agreement
-        </button>
+        <button type="submit" class="btn btn-primary" id="lookup-btn">Retrieve Agreement</button>
         <div class="status-msg" id="lookup-status"></div>
       </form>
     </section>
 
-    <!-- Step 2: Review & E-Sign -->
     <section class="glass-card" id="sign-card" style="display:none;"></section>
 
     <footer class="site-footer">
@@ -624,6 +373,10 @@
 
   <script>
     const APPS_SCRIPT_URL = 'https://universalhands-api.jgray-4bd.workers.dev';
+    const ESIGN_CONSENT_DISCLOSURE_HTML =
+      'I agree to use electronic records and signatures under the federal ESIGN Act (15 U.S.C. &sect; 7001 et seq.) and Georgia UETA for this transaction. ' +
+      'I confirm I have a modern web browser and PDF/print viewer to access and retain my copy, may request a paper copy or withdraw electronic consent prior to execution by emailing ' +
+      '<a href="mailto:Support@universalhands.com" style="color:#c4b5fd;text-decoration:underline;">Support@universalhands.com</a>, and intend my electronic signature to bind me.';
 
     const params = new URLSearchParams(window.location.search);
     const paramEmail = (params.get('email') || '').trim();
@@ -633,13 +386,7 @@
     if (paramEmail) document.getElementById('lookupEmail').value = paramEmail;
     if (paramToken) document.getElementById('lookupToken').value = paramToken;
 
-    let currentSnapshotMeta = {
-      signToken: paramToken || '',
-      contentSha256: '',
-      issuedAt: ''
-    };
-
-    // Locked to the credentials that retrieved the snapshot so form edits cannot drift on submit
+    let currentSnapshotMeta = { signToken: paramToken || '', contentSha256: '', issuedAt: '' };
     let lockedSigningSession = null;
 
     function escapeHtmlClient(str) {
@@ -654,9 +401,7 @@
       try {
         const parsed = new URL(s, window.location.origin);
         return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
-      } catch (_) {
-        return '';
-      }
+      } catch (_) { return ''; }
     }
 
     function sanitizeSafeImageSrc(rawSrc) {
@@ -671,21 +416,17 @@
       const doc = parser.parseFromString(String(rawHtml || ''), 'text/html');
       const allowedTags = new Set([
         'H2', 'H3', 'H4', 'P', 'BR', 'UL', 'OL', 'LI', 'STRONG', 'EM', 'B', 'I', 'U',
-        'SPAN', 'DIV', 'FORM', 'LABEL', 'INPUT', 'BUTTON', 'HR', 'IMG'
+        'SPAN', 'DIV', 'FORM', 'LABEL', 'INPUT', 'BUTTON', 'HR', 'IMG', 'A'
       ]);
       const allowedAttrs = new Set([
         'class', 'style', 'id', 'type', 'for', 'placeholder', 'required', 'data-title',
-        'src', 'alt', 'width', 'height'
+        'src', 'alt', 'width', 'height', 'href'
       ]);
 
       function walk(node) {
         for (const child of Array.from(node.childNodes)) {
-          if (child.nodeType === Node.COMMENT_NODE) {
-            child.remove();
-            continue;
-          }
+          if (child.nodeType === Node.COMMENT_NODE) { child.remove(); continue; }
           if (child.nodeType !== Node.ELEMENT_NODE) continue;
-
           const tag = child.tagName.toUpperCase();
           if (!allowedTags.has(tag)) {
             const frag = document.createDocumentFragment();
@@ -694,25 +435,21 @@
             walk(node);
             continue;
           }
-
           for (const attr of Array.from(child.attributes)) {
             const name = attr.name.toLowerCase();
             const val = attr.value || '';
-            if (name.startsWith('on') || !allowedAttrs.has(name)) {
-              child.removeAttribute(attr.name);
+            if (name.startsWith('on') || !allowedAttrs.has(name)) { child.removeAttribute(attr.name); continue; }
+            if (name === 'src') {
+              if (tag !== 'IMG') { child.removeAttribute(attr.name); continue; }
+              const safeSrc = sanitizeSafeImageSrc(val);
+              if (safeSrc) child.setAttribute('src', safeSrc);
+              else child.removeAttribute(attr.name);
               continue;
             }
-            if (name === 'src') {
-              if (tag !== 'IMG') {
-                child.removeAttribute(attr.name);
-                continue;
-              }
-              const safeSrc = sanitizeSafeImageSrc(val);
-              if (!safeSrc) {
-                child.removeAttribute(attr.name);
-              } else {
-                child.setAttribute('src', safeSrc);
-              }
+            if (name === 'href') {
+              const safeHref = /^mailto:[^@\s]+@[^@\s]+\.[^@\s]+$/i.test(val.trim()) ? val.trim() : sanitizeSafeUrl(val);
+              if (safeHref) child.setAttribute('href', safeHref);
+              else child.removeAttribute(attr.name);
               continue;
             }
             if (name === 'style' && /expression\s*\(|javascript:|behavior\s*:|@import/i.test(val)) {
@@ -729,36 +466,18 @@
 
     function getDrawnSignatureDataUrl(canvas) {
       if (!canvas) return '';
-      try {
-        return canvas.toDataURL('image/png');
-      } catch (_) {
-        return '';
-      }
+      try { return canvas.toDataURL('image/png'); } catch (_) { return ''; }
     }
 
     function hasDrawnStroke(canvas) {
       if (!canvas) return false;
       const ctx = canvas.getContext('2d');
-      if (!ctx) return false;
-      const { width, height } = canvas;
-      if (!width || !height) return false;
-      const data = ctx.getImageData(0, 0, width, height).data;
+      if (!ctx || !canvas.width || !canvas.height) return false;
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
       for (let i = 3; i < data.length; i += 16) {
         if (data[i] > 10) return true;
       }
       return false;
-    }
-
-    function findUniversalHandsAnchor(termsBox) {
-      const candidates = termsBox.querySelectorAll('h3, p, li, div');
-      for (const el of candidates) {
-        if (el.id === 'live-execution-stamp') continue;
-        const txt = (el.textContent || '').trim();
-        if (/^UNIVERSAL HANDS,\s*LLC$/i.test(txt)) {
-          return el;
-        }
-      }
-      return null;
     }
 
     function getContractorStateFromSession() {
@@ -766,8 +485,7 @@
       const explicit = String(s.state || s.contractorState || '').trim().toUpperCase();
       if (explicit) return explicit;
       const termsBox = document.querySelector('#sign-card .terms-box, #sign-card .terms-richtext');
-      const txt = termsBox ? (termsBox.textContent || '') : '';
-      const m = txt.match(/\bState:\s*([A-Z]{2})\b/);
+      const m = (termsBox ? termsBox.textContent : '').match(/\bState:\s*([A-Z]{2})\b/);
       return m ? m[1].toUpperCase() : '';
     }
 
@@ -776,9 +494,8 @@
       if (!termsBox) return;
 
       const session = lockedSigningSession || {};
-      const fallbackName = String(session.fullName || '').trim();
-      const effectivePrintedName = String(typedName || '').trim() || fallbackName;
-      const emailText = String(session.email || document.getElementById('lookupEmail')?.value || '').trim();
+      const effectivePrintedName = String(typedName || '').trim() || String(session.fullName || '').trim();
+      const emailText = String(session.email || '').trim();
       const stateText = getContractorStateFromSession();
       const safeDrawnSrc = sanitizeSafeImageSrc(drawnDataUrl);
 
@@ -789,42 +506,34 @@
         stampEl.style.cssText =
           'margin:18px 0 4px;padding:14px 16px;border-radius:10px;border:1px solid rgba(196,181,253,0.45);background:rgba(15,13,36,0.9);color:#f8fafc;';
       }
-      // Always relocate to the bottom of .terms-box
       termsBox.appendChild(stampEl);
 
-      const dateText = signedAtLabel || new Date().toLocaleDateString('en-US', {
-        timeZone: 'America/New_York',
-        dateStyle: 'medium'
-      });
-
-      const contractorLine = effectivePrintedName
-        ? `<div><strong>INDEPENDENT CONTRACTOR:</strong> ${escapeHtmlClient(effectivePrintedName)}</div>`
-        : '';
-      const slashSigLine = effectivePrintedName
-        ? `<div style="margin-top:6px;">Signature: /s/ ${escapeHtmlClient(effectivePrintedName)}</div>`
-        : '';
+      const dateText = signedAtLabel || new Date().toLocaleDateString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium' });
+      const contractorLine = effectivePrintedName ? `<div><strong>INDEPENDENT CONTRACTOR:</strong> ${escapeHtmlClient(effectivePrintedName)}</div>` : '';
+      const slashSigLine = effectivePrintedName ? `<div style="margin-top:6px;">Signature: /s/ ${escapeHtmlClient(effectivePrintedName)}</div>` : '';
       const emailStateParts = [];
       if (emailText) emailStateParts.push(`Email: ${escapeHtmlClient(emailText)}`);
       if (stateText) emailStateParts.push(`State: ${escapeHtmlClient(stateText)}`);
-      const emailStateLine = emailStateParts.length
-        ? `<div style="margin-top:6px;">${emailStateParts.join(' | ')}</div>`
-        : '';
+      const emailStateLine = emailStateParts.length ? `<div style="margin-top:6px;">${emailStateParts.join(' | ')}</div>` : '';
       const drawnRow = safeDrawnSrc
         ? `<div style="margin-top:10px;"><strong>Drawn Signature:</strong><br><img src="${escapeHtmlClient(safeDrawnSrc)}" alt="Drawn signature" style="max-height:64px;max-width:260px;background:#14122b;padding:4px 8px;border-radius:6px;border:1px solid rgba(139,92,246,0.35);" /></div>`
         : '';
-      const metaRow = `<div style="margin-top:8px;font-size:0.8rem;color:#94a3b8;">Date: ${escapeHtmlClient(dateText)}${auditLabel ? ` &bull; ${escapeHtmlClient(auditLabel)}` : ''}</div>`;
+      const esignLine = `<div style="margin-top:8px;font-size:0.78rem;color:#cbd5e1;">ESIGN Act (15 U.S.C. &sect; 7001) &amp; Georgia UETA Electronic Execution Disclosure Acknowledged.</div>`;
+      const metaRow = `<div style="margin-top:6px;font-size:0.8rem;color:#94a3b8;">Date: ${escapeHtmlClient(dateText)}${auditLabel ? ` &bull; ${escapeHtmlClient(auditLabel)}` : ''}</div>`;
 
-      stampEl.innerHTML = `${contractorLine}${slashSigLine}${emailStateLine}${drawnRow}${metaRow}`;
+      stampEl.innerHTML = `${contractorLine}${slashSigLine}${emailStateLine}${drawnRow}${esignLine}${metaRow}`;
+    }
+
+    function applyEsignDisclosureCopy(signForm) {
+      const esignLabel = signForm?.querySelector('#esignConsent')?.closest('label')?.querySelector('span');
+      if (esignLabel) esignLabel.innerHTML = ESIGN_CONSENT_DISCLOSURE_HTML;
     }
 
     async function readJsonResponse(res) {
       const text = await res.text();
       let data = {};
-      try {
-        data = text ? JSON.parse(text) : {};
-      } catch (_) {
-        data = { status: 'error', message: `Unexpected server response (HTTP ${res.status}).` };
-      }
+      try { data = text ? JSON.parse(text) : {}; }
+      catch (_) { data = { status: 'error', message: `Unexpected server response (HTTP ${res.status}).` }; }
       if (!res.ok && data.status === undefined) {
         data.status = 'error';
         data.message = data.message || `Request failed (HTTP ${res.status}).`;
@@ -854,11 +563,7 @@
     function triggerInstantPdfPrint() {
       document.body.classList.add('printing-contract-only');
       let cleaned = false;
-      const cleanup = () => {
-        if (cleaned) return;
-        cleaned = true;
-        document.body.classList.remove('printing-contract-only');
-      };
+      const cleanup = () => { if (cleaned) return; cleaned = true; document.body.classList.remove('printing-contract-only'); };
       window.addEventListener('afterprint', cleanup, { once: true });
       setTimeout(cleanup, 15000);
       requestAnimationFrame(() => window.print());
@@ -895,10 +600,7 @@
         (currentSnapshotMeta.issuedAt ? ` | Issued: ${currentSnapshotMeta.issuedAt}` : '');
       termsBox.parentNode.insertBefore(printFooter, termsBox.nextSibling);
 
-      const pdfBtn = document.getElementById('view-pdf-btn');
-      if (pdfBtn) {
-        pdfBtn.addEventListener('click', triggerInstantPdfPrint);
-      }
+      document.getElementById('view-pdf-btn')?.addEventListener('click', triggerInstantPdfPrint);
     }
 
     function enhanceSignatureControls(signForm) {
@@ -939,14 +641,11 @@
         const typedVal = sigInput.value.trim();
         const drawnUrl = hasDrawnStrokes ? getDrawnSignatureDataUrl(canvas) : '';
         const fallbackName = (lockedSigningSession && lockedSigningSession.fullName) || '';
-        const effectiveName = typedVal || (hasDrawnStrokes ? fallbackName : '');
-        stampExecutionOntoAgreement({
-          typedName: effectiveName,
-          drawnDataUrl: drawnUrl,
-        });
+        stampExecutionOntoAgreement({ typedName: typedVal || (hasDrawnStrokes ? fallbackName : ''), drawnDataUrl: drawnUrl });
       }
 
-      function sizeCanvas() {
+      function sizeCanvas(preserveStrokes = false) {
+        const prevDataUrl = preserveStrokes && hasDrawnStrokes ? getDrawnSignatureDataUrl(canvas) : '';
         const rect = canvas.getBoundingClientRect();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const w = Math.max(260, Math.floor(rect.width || 520));
@@ -958,6 +657,11 @@
         ctx.lineJoin = 'round';
         ctx.lineWidth = 2.6;
         ctx.strokeStyle = '#ede9fe';
+        if (prevDataUrl) {
+          const img = new Image();
+          img.onload = () => { ctx.drawImage(img, 0, 0, w, h); };
+          img.src = prevDataUrl;
+        }
       }
 
       function getPoint(e) {
@@ -989,15 +693,10 @@
         if (!drawing) return;
         drawing = false;
         lastPt = null;
-        if (e && canvas.hasPointerCapture(e.pointerId)) {
-          canvas.releasePointerCapture(e.pointerId);
-        }
+        if (e && canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
         if (hasDrawnStrokes && !sigInput.value.trim()) {
           const fallbackName = (lockedSigningSession && lockedSigningSession.fullName) || '';
-          if (fallbackName) {
-            sigInput.value = fallbackName;
-            sigPreview.textContent = fallbackName;
-          }
+          if (fallbackName) { sigInput.value = fallbackName; sigPreview.textContent = fallbackName; }
         }
         syncLiveStamp();
       }
@@ -1017,23 +716,15 @@
         btn.addEventListener('click', () => {
           signatureMode = btn.dataset.mode;
           toggle.querySelectorAll('.sig-mode-btn').forEach((b) => b.classList.toggle('active', b === btn));
-          if (signatureMode === 'drawn') {
-            padWrap.style.display = 'block';
-            sizeCanvas();
-          } else {
-            padWrap.style.display = 'none';
-          }
+          if (signatureMode === 'drawn') { padWrap.style.display = 'block'; sizeCanvas(true); }
+          else { padWrap.style.display = 'none'; }
           syncLiveStamp();
         });
       });
 
       sigInput.addEventListener('input', syncLiveStamp);
-
       signForm.dataset.signatureMode = 'typed';
-      toggle.addEventListener('click', () => {
-        signForm.dataset.signatureMode = signatureMode;
-      });
-
+      toggle.addEventListener('click', () => { signForm.dataset.signatureMode = signatureMode; });
       signForm._getSignaturePayload = () => ({
         signatureMode,
         signaturePngDataUrl: hasDrawnStrokes ? getDrawnSignatureDataUrl(canvas) : '',
@@ -1043,8 +734,7 @@
 
     async function sha256DataUrl(dataUrl) {
       if (!dataUrl || !window.crypto || !window.crypto.subtle) return '';
-      const bytes = new TextEncoder().encode(dataUrl);
-      const digest = await window.crypto.subtle.digest('SHA-256', bytes);
+      const digest = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(dataUrl));
       return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
     }
 
@@ -1059,159 +749,116 @@
       }
 
       const signForm = document.getElementById('sign-form');
-      if (signForm) {
-        enhanceSignatureControls(signForm);
+      if (!signForm) return;
+      applyEsignDisclosureCopy(signForm);
+      enhanceSignatureControls(signForm);
 
-        signForm.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const statusEl = document.getElementById('sign-status');
-          const submitBtn = document.getElementById('sign-submit-btn');
-          const lockedEmail = (lockedSigningSession && lockedSigningSession.email) || document.getElementById('lookupEmail').value.trim();
-          const email = lockedEmail;
-          const token = (lockedSigningSession && lockedSigningSession.token) || document.getElementById('lookupToken').value.trim().toUpperCase();
-          const rawSignature = document.getElementById('typedSignature').value.trim();
-          const eligibilityEl = document.getElementById('eligibilityConsent');
-          const esignEl = document.getElementById('esignConsent');
-          const eligibilityAttested = Boolean(eligibilityEl && eligibilityEl.checked);
-          const esignAttested = Boolean(esignEl && esignEl.checked);
-          const sigPayload = signForm._getSignaturePayload
-            ? signForm._getSignaturePayload()
-            : { signatureMode: 'typed', signaturePngDataUrl: '', hasDrawnStrokes: false };
+      signForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const statusEl = document.getElementById('sign-status');
+        const submitBtn = document.getElementById('sign-submit-btn');
+        const lockedEmail = (lockedSigningSession && lockedSigningSession.email) || document.getElementById('lookupEmail').value.trim();
+        const token = (lockedSigningSession && lockedSigningSession.token) || document.getElementById('lookupToken').value.trim().toUpperCase();
+        const rawSignature = document.getElementById('typedSignature').value.trim();
+        const eligibilityAttested = Boolean(document.getElementById('eligibilityConsent')?.checked);
+        const esignAttested = Boolean(document.getElementById('esignConsent')?.checked);
+        const sigPayload = signForm._getSignaturePayload
+          ? signForm._getSignaturePayload()
+          : { signatureMode: 'typed', signaturePngDataUrl: '', hasDrawnStrokes: false };
 
-          if (!eligibilityAttested || !esignAttested) {
+        if (!eligibilityAttested || !esignAttested) {
+          if (statusEl) { statusEl.className = 'status-msg error'; statusEl.textContent = 'Please check both required consent boxes before executing.'; }
+          return;
+        }
+        if (sigPayload.signatureMode === 'drawn' && !sigPayload.hasDrawnStrokes) {
+          if (statusEl) { statusEl.className = 'status-msg error'; statusEl.textContent = 'Please draw your signature in the pad or switch to Type Signature.'; }
+          return;
+        }
+
+        const fallbackName = (lockedSigningSession && lockedSigningSession.fullName) || '';
+        const effectiveSignature = rawSignature || (sigPayload.hasDrawnStrokes ? fallbackName : '');
+        if (!effectiveSignature) {
+          if (statusEl) { statusEl.className = 'status-msg error'; statusEl.textContent = 'Please enter your full legal name on file before executing.'; }
+          return;
+        }
+
+        if (statusEl) { statusEl.className = 'status-msg'; statusEl.textContent = 'Executing agreement, generating signed PDF, and recording audit signature...'; }
+        if (submitBtn) submitBtn.disabled = true;
+
+        try {
+          const drawnSha256 = sigPayload.signaturePngDataUrl ? await sha256DataUrl(sigPayload.signaturePngDataUrl) : '';
+          const cappedPng = sigPayload.signaturePngDataUrl && sigPayload.signaturePngDataUrl.length <= 250000 ? sigPayload.signaturePngDataUrl : '';
+
+          stampExecutionOntoAgreement({
+            typedName: effectiveSignature,
+            drawnDataUrl: cappedPng,
+            signedAtLabel: new Date().toLocaleDateString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium' }),
+          });
+
+          const termsBox = document.querySelector('#sign-card .terms-box, #sign-card .terms-richtext');
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'submit_esignature',
+              email: lockedEmail,
+              token: token,
+              code: token,
+              printedName: effectiveSignature,
+              signature: effectiveSignature,
+              typedSignature: effectiveSignature,
+              signatureMode: sigPayload.signatureMode,
+              signaturePngDataUrl: cappedPng,
+              drawnSignatureSha256: drawnSha256,
+              stampedHtml: termsBox ? termsBox.outerHTML : '',
+              contentSha256: (lockedSigningSession && lockedSigningSession.contentSha256) || currentSnapshotMeta.contentSha256 || '',
+              eligibilityAttested: eligibilityAttested,
+              esignAttested: esignAttested,
+              userAgent: navigator.userAgent
+            })
+          });
+          const data = await readJsonResponse(res);
+
+          if (data.status === 'success') {
+            const safeAuditId = escapeHtmlClient(data.auditId || 'Recorded');
+            const isPreCert = Boolean(data.isPreCertMaster);
+            const safePdfUrl = sanitizeSafeUrl(data.pdfDownloadUrl);
+            const safeCopyUrl = sanitizeSafeUrl(data.copyUrl);
+            const trackUrl = `https://universalhands-api.jgray-4bd.workers.dev/portal?email=${encodeURIComponent(lockedEmail)}`;
+            const trackStatusBtn = `<a href="${escapeHtmlClient(trackUrl)}" style="display:inline-flex;align-items:center;gap:6px;background:#8b5cf6;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">Track Your Status &#8599;</a>`;
+            const downloadBtn = safePdfUrl ? `<a href="${escapeHtmlClient(safePdfUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#10b981;color:#052e16;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">&#11015; Download Signed Copy (PDF)</a>` : '';
+            const receiptBtn = isPreCert && safeCopyUrl ? `<a href="${escapeHtmlClient(safeCopyUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#8b5cf6;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">View / Download Executed Copy &#8599;</a>` : '';
+
             if (statusEl) {
-              statusEl.className = 'status-msg error';
-              statusEl.textContent = 'Please check both required consent boxes before executing.';
+              statusEl.textContent = isPreCert
+                ? `Affiliation & Security Agreement Executed! Audit ID: ${safeAuditId}.`
+                : `Agreement & Schedule A Executed! Audit ID: ${safeAuditId}.`;
             }
-            return;
-          }
+            if (submitBtn) submitBtn.textContent = 'Agreement Executed ✓';
+            lockedSigningSession = null;
+            scrubSensitiveQueryParams();
 
-          if (sigPayload.signatureMode === 'drawn' && !sigPayload.hasDrawnStrokes) {
-            if (statusEl) {
-              statusEl.className = 'status-msg error';
-              statusEl.textContent = 'Please draw your signature in the pad or switch to Type Signature.';
-            }
-            return;
-          }
-
-          const fallbackName = (lockedSigningSession && lockedSigningSession.fullName) || '';
-          const effectiveSignature = rawSignature || (sigPayload.hasDrawnStrokes ? fallbackName : '');
-          const printedName = effectiveSignature;
-
-          if (statusEl) {
-            statusEl.className = 'status-msg';
-            statusEl.textContent = 'Executing agreement, generating signed PDF, and recording audit signature...';
-          }
-          if (submitBtn) submitBtn.disabled = true;
-
-          try {
-            const drawnSha256 = sigPayload.signaturePngDataUrl
-              ? await sha256DataUrl(sigPayload.signaturePngDataUrl)
-              : '';
-            const cappedPng = sigPayload.signaturePngDataUrl && sigPayload.signaturePngDataUrl.length <= 250000
-              ? sigPayload.signaturePngDataUrl
-              : '';
-
-            stampExecutionOntoAgreement({
-              typedName: effectiveSignature,
-              drawnDataUrl: cappedPng,
-              signedAtLabel: new Date().toLocaleDateString('en-US', {
-                timeZone: 'America/New_York',
-                dateStyle: 'medium'
-              }),
-            });
-
-            const termsBox = document.querySelector('#sign-card .terms-box, #sign-card .terms-richtext');
-            const stampedHtml = termsBox ? termsBox.outerHTML : '';
-
-            const res = await fetch(APPS_SCRIPT_URL, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                action: 'submit_esignature',
-                email: email,
-                token: token,
-                printedName: printedName,
-                signature: effectiveSignature,
-                typedSignature: effectiveSignature,
-                signatureMode: sigPayload.signatureMode,
-                signaturePngDataUrl: cappedPng,
-                drawnSignatureSha256: drawnSha256,
-                stampedHtml: stampedHtml,
-                contentSha256: (lockedSigningSession && lockedSigningSession.contentSha256) || currentSnapshotMeta.contentSha256 || '',
-                eligibilityAttested: eligibilityAttested,
-                esignAttested: esignAttested,
-                userAgent: navigator.userAgent
-              })
-            });
-            const data = await readJsonResponse(res);
-
-            if (data.status === 'success') {
-              const safeAuditId = escapeHtmlClient(data.auditId || 'Recorded');
-              const isPreCert = Boolean(data.isPreCertMaster);
-              const safePdfUrl = sanitizeSafeUrl(data.pdfDownloadUrl);
-              const safeCopyUrl = sanitizeSafeUrl(data.copyUrl);
-              const trackUrl = `https://universalhands-api.jgray-4bd.workers.dev/portal?email=${encodeURIComponent(lockedEmail)}`;
-              const trackStatusBtn = `<a href="${escapeHtmlClient(trackUrl)}"
-                style="display:inline-flex;align-items:center;gap:6px;background:#8b5cf6;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">
-                Track Your Status &#8599;
-              </a>`;
-              const nextStepBtn = trackStatusBtn;
-
-              const downloadBtn = safePdfUrl
-                ? `<a href="${escapeHtmlClient(safePdfUrl)}" target="_blank" rel="noopener noreferrer"
-                      style="display:inline-flex;align-items:center;gap:6px;background:#10b981;color:#052e16;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">
-                     &#11015; Download Signed Copy (PDF)
-                   </a>`
-                : '';
-              const receiptBtn = isPreCert && safeCopyUrl
-                ? `<a href="${escapeHtmlClient(safeCopyUrl)}" target="_blank" rel="noopener noreferrer"
-                      style="display:inline-flex;align-items:center;gap:6px;background:#8b5cf6;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">
-                     View / Download Executed Copy &#8599;
-                   </a>`
-                : '';
-              const actionRowHtml = `<div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:12px;">
-                     ${downloadBtn}
-                     ${receiptBtn}
-                     ${nextStepBtn}
-                   </div>`;
-
-              if (statusEl) {
-                statusEl.textContent = isPreCert
-                  ? `Affiliation & Security Agreement Executed! Audit ID: ${safeAuditId}.`
-                  : `You can close this window Agreement & Schedule A Executed! Audit ID: ${safeAuditId}.`;
-              }
-              if (submitBtn) submitBtn.textContent = 'Agreement Executed ✓';
-              lockedSigningSession = null;
-
-              setTimeout(() => {
-                const lookupCard = document.getElementById('lookup-card');
-                if (lookupCard) lookupCard.style.display = 'none';
-                const signCard = document.getElementById('sign-card');
-                signCard.innerHTML = `
-                  <h2>Agreement Executed (${safeAuditId})</h2>
-                  <p style="color:#cbd5e1; line-height:1.65;">
-                    This single-use signing session is now closed and locked. Your executed copy has been sent to your email and you can safely close this tab.
-                  </p>
-                  ${actionRowHtml}
-                `;
-              }, 900);
-            } else {
-              if (statusEl) {
-                statusEl.className = 'status-msg error';
-                statusEl.textContent = data.message || 'Unable to execute signature. Please verify your name and token.';
-              }
-              if (submitBtn) submitBtn.disabled = false;
-            }
-          } catch (err) {
-            if (statusEl) {
-              statusEl.className = 'status-msg error';
-              statusEl.textContent = 'Connection error submitting signature. Please try again.';
-            }
+            setTimeout(() => {
+              const lookupCard = document.getElementById('lookup-card');
+              if (lookupCard) lookupCard.style.display = 'none';
+              const signCard = document.getElementById('sign-card');
+              signCard.innerHTML = `
+                <h2>Agreement Executed (${safeAuditId})</h2>
+                <p style="color:#cbd5e1; line-height:1.65;">
+                  This single-use signing session is now closed and locked. Your executed copy has been sent to your email and you can safely close this tab.
+                </p>
+                <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:12px;">${downloadBtn}${receiptBtn}${trackStatusBtn}</div>
+              `;
+            }, 900);
+          } else {
+            if (statusEl) { statusEl.className = 'status-msg error'; statusEl.textContent = data.message || 'Unable to execute signature. Please verify your name and token.'; }
             if (submitBtn) submitBtn.disabled = false;
           }
-        });
-      }
+        } catch (_) {
+          if (statusEl) { statusEl.className = 'status-msg error'; statusEl.textContent = 'Connection error submitting signature. Please try again.'; }
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
     }
 
     async function loadSignedReceipt(receiptToken) {
@@ -1220,39 +867,23 @@
       if (lookupCard) lookupCard.style.display = 'none';
       lockedSigningSession = null;
       signCard.style.display = 'block';
-      signCard.innerHTML = `
-        <h2>Loading Executed Agreement Copy...</h2>
-        <p style="color:#cbd5e1;">Verifying your 72-hour receipt token...</p>
-      `;
+      signCard.innerHTML = `<h2>Loading Executed Agreement Copy...</h2><p style="color:#cbd5e1;">Verifying your 72-hour receipt token...</p>`;
 
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: 'get_signed_receipt',
-            receipt: receiptToken
-          })
+          body: JSON.stringify({ action: 'get_signed_receipt', receipt: receiptToken })
         });
         const data = await readJsonResponse(res);
-
         if (data.status !== 'success' || !data.html) {
-          signCard.innerHTML = `
-            <h2>Receipt Unavailable</h2>
-            <p class="status-msg error">${escapeHtmlClient(data.message || 'This receipt link has expired or is invalid.')}</p>
-          `;
+          signCard.innerHTML = `<h2>Receipt Unavailable</h2><p class="status-msg error">${escapeHtmlClient(data.message || 'This receipt link has expired or is invalid.')}</p>`;
           return;
         }
-
         if (data.title) applyDocumentHeading(data.title);
         const signedAtDisplay = data.signedAt
-          ? new Date(data.signedAt).toLocaleString('en-US', {
-              timeZone: 'America/New_York',
-              dateStyle: 'medium',
-              timeStyle: 'short'
-            }) + ' EST'
+          ? new Date(data.signedAt).toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' }) + ' EST'
           : 'On File';
-
         const safeHtml = sanitizeSnapshotHtml(data.html);
         signCard.innerHTML = `
           <div class="verified-identity-bar">
@@ -1261,28 +892,15 @@
             <span><strong>Executed:</strong> ${escapeHtmlClient(signedAtDisplay)}</span>
           </div>
           <div class="doc-toolbar">
-            <div class="doc-meta">
-              Receipt Token: ${escapeHtmlClient(receiptToken)}
-              ${data.contentSha256 ? ` &bull; SHA-256: ${escapeHtmlClient(data.contentSha256)}` : ''}
-            </div>
+            <div class="doc-meta">Receipt Token: ${escapeHtmlClient(receiptToken)}${data.contentSha256 ? ` &bull; SHA-256: ${escapeHtmlClient(data.contentSha256)}` : ''}</div>
             <button type="button" class="btn btn-secondary" id="receipt-print-btn">View / Print PDF</button>
           </div>
           <div class="terms-box terms-richtext">${safeHtml}</div>
-          <div class="print-snapshot-footer">
-            Audit ID: ${escapeHtmlClient(data.auditId || 'N/A')} | Receipt: ${escapeHtmlClient(receiptToken)}
-            ${data.contentSha256 ? ` | SHA-256: ${escapeHtmlClient(data.contentSha256)}` : ''}
-          </div>
+          <div class="print-snapshot-footer">Audit ID: ${escapeHtmlClient(data.auditId || 'N/A')} | Receipt: ${escapeHtmlClient(receiptToken)}${data.contentSha256 ? ` | SHA-256: ${escapeHtmlClient(data.contentSha256)}` : ''}</div>
         `;
-
-        const printBtn = document.getElementById('receipt-print-btn');
-        if (printBtn) {
-          printBtn.addEventListener('click', triggerInstantPdfPrint);
-        }
-      } catch (err) {
-        signCard.innerHTML = `
-          <h2>Receipt Unavailable</h2>
-          <p class="status-msg error">Connection error retrieving your executed agreement copy.</p>
-        `;
+        document.getElementById('receipt-print-btn')?.addEventListener('click', triggerInstantPdfPrint);
+      } catch (_) {
+        signCard.innerHTML = `<h2>Receipt Unavailable</h2><p class="status-msg error">Connection error retrieving your executed agreement copy.</p>`;
       }
     }
 
@@ -1298,14 +916,9 @@
         const res = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: 'fetch_contract_for_sign',
-            email: email,
-            token: token
-          })
+          body: JSON.stringify({ action: 'fetch_contract_for_sign', email: email, token: token, code: token })
         });
         const data = await readJsonResponse(res);
-
         if (data.status !== 'success' || !data.html) {
           lockedSigningSession = null;
           signCard.style.display = 'none';
@@ -1315,45 +928,15 @@
           return;
         }
 
-        const contractorName = String(
-          data.fullName ||
-            data.full_name ||
-            data.contractorName ||
-            data.contractor?.full_name ||
-            data.contractor?.fullName ||
-            ''
-        ).trim();
-        const contractorState = String(
-          data.state ||
-            data.contractorState ||
-            data.contractor?.state ||
-            ''
-        )
-          .trim()
-          .toUpperCase();
+        const contractorName = String(data.fullName || data.full_name || data.contractorName || data.contractor?.full_name || data.contractor?.fullName || '').trim();
+        const contractorState = String(data.state || data.contractorState || data.contractor?.state || '').trim().toUpperCase();
+        currentSnapshotMeta = { signToken: token, contentSha256: data.contentSha256 || '', issuedAt: data.issuedAt || data.issued_at || '' };
+        lockedSigningSession = { email, token, fullName: contractorName, state: contractorState, contentSha256: data.contentSha256 || '' };
 
-        currentSnapshotMeta = {
-          signToken: token,
-          contentSha256: data.contentSha256 || '',
-          issuedAt: data.issuedAt || data.issued_at || ''
-        };
-        lockedSigningSession = {
-          email: email,
-          token: token,
-          fullName: contractorName,
-          state: contractorState,
-          contentSha256: data.contentSha256 || ''
-        };
+        if (data.title) applyDocumentHeading(data.title);
+        else if (data.isPreCertMaster) applyDocumentHeading('Contractor Affiliation & Security Agreement');
 
-        if (data.title) {
-          applyDocumentHeading(data.title);
-        } else if (data.isPreCertMaster) {
-          applyDocumentHeading('Contractor Affiliation & Security Agreement');
-        }
-
-        const lookupCard = document.getElementById('lookup-card');
-        if (lookupCard) lookupCard.style.display = 'none';
-
+        document.getElementById('lookup-card').style.display = 'none';
         signCard.innerHTML = sanitizeSnapshotHtml(data.html);
         signCard.style.display = 'block';
         enhanceAgreementControls(signCard, token, Boolean(data.isPreCertMaster), email);
@@ -1361,7 +944,7 @@
         scrubSensitiveQueryParams();
         statusEl.textContent = 'Verified. Review your full agreement below and execute your signature.';
         signCard.scrollIntoView({ behavior: 'smooth' });
-      } catch (err) {
+      } catch (_) {
         statusEl.className = 'status-msg error';
         statusEl.textContent = 'Connection error retrieving agreement. Please try again.';
       } finally {
@@ -1371,63 +954,36 @@
 
     document.getElementById('lookup-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const email = document.getElementById('lookupEmail').value.trim();
-      const token = document.getElementById('lookupToken').value.trim().toUpperCase();
-      fetchAgreement(email, token);
+      fetchAgreement(document.getElementById('lookupEmail').value.trim(), document.getElementById('lookupToken').value.trim().toUpperCase());
     });
 
-    if (paramReceipt) {
-      loadSignedReceipt(paramReceipt);
-    } else if (paramEmail && paramToken) {
-      fetchAgreement(paramEmail, paramToken);
-    }
+    if (paramReceipt) loadSignedReceipt(paramReceipt);
+    else if (paramEmail && paramToken) fetchAgreement(paramEmail, paramToken);
 
-    /* Ambient Cosmic Starfield */
     (function () {
       const canvas = document.getElementById('space-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      let width = window.innerWidth;
-      let height = window.innerHeight;
-      let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
+      let width = window.innerWidth, height = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
       function resize() {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
+        width = window.innerWidth; height = window.innerHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-      window.addEventListener('resize', resize);
-      resize();
-
+      window.addEventListener('resize', resize); resize();
       const stars = Array.from({ length: 220 }, () => ({
-        x: (Math.random() - 0.5) * 2.4,
-        y: (Math.random() - 0.5) * 2.4,
-        z: Math.random() * 1.0 + 0.05,
-        size: Math.random() * 1.6 + 0.4,
-        tint: Math.random() > 0.75 ? '#a5b4fc' : Math.random() > 0.85 ? '#f9a8d4' : '#ffffff'
+        x: (Math.random() - 0.5) * 2.4, y: (Math.random() - 0.5) * 2.4, z: Math.random() * 1.0 + 0.05,
+        size: Math.random() * 1.6 + 0.4, tint: Math.random() > 0.75 ? '#a5b4fc' : Math.random() > 0.85 ? '#f9a8d4' : '#ffffff'
       }));
-
       let last = performance.now();
       function draw(now) {
-        const dt = Math.min((now - last) / 1000, 0.05);
-        last = now;
+        const dt = Math.min((now - last) / 1000, 0.05); last = now;
         ctx.clearRect(0, 0, width, height);
-        const cx = width * 0.5;
-        const cy = height * 0.5;
-        const focal = Math.min(width, height) * 0.75;
-
+        const cx = width * 0.5, cy = height * 0.5, focal = Math.min(width, height) * 0.75;
         for (const s of stars) {
           s.z -= dt * 0.024;
-          if (s.z <= 0.03) {
-            s.x = (Math.random() - 0.5) * 2.4;
-            s.y = (Math.random() - 0.5) * 2.4;
-            s.z = 1.0;
-          }
-          const sx = cx + (s.x / s.z) * focal;
-          const sy = cy + (s.y / s.z) * focal;
+          if (s.z <= 0.03) { s.x = (Math.random() - 0.5) * 2.4; s.y = (Math.random() - 0.5) * 2.4; s.z = 1.0; }
+          const sx = cx + (s.x / s.z) * focal, sy = cy + (s.y / s.z) * focal;
           if (sx < -40 || sx > width + 40 || sy < -40 || sy > height + 40) continue;
           const depthFactor = 1 - s.z;
           ctx.globalAlpha = Math.min(0.95, depthFactor * 1.15);
