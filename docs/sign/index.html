@@ -282,20 +282,39 @@
       border-color: #d1d5db !important;
     }
 
-    body.printing-contract-only #live-execution-stamp,
-    body.printing-contract-only #live-execution-stamp *,
-    body.printing-contract-only #live-execution-stamp img,
     body.printing-contract-only #uh-locked-rep-signature,
     body.printing-contract-only #uh-locked-rep-signature *,
-    body.printing-contract-only #uh-locked-rep-signature img,
     body.printing-contract-only #rep-execution-stamp,
-    body.printing-contract-only #rep-execution-stamp *,
+    body.printing-contract-only #rep-execution-stamp * {
+      background-color: #000000 !important;
+      color: #ffffff !important;
+      border-color: #8b5cf6 !important;
+      font-weight: 600 !important;
+      -webkit-font-smoothing: antialiased;
+      text-shadow: none !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body.printing-contract-only #uh-locked-rep-signature > div:first-child {
+      color: #ede9fe !important;
+      font-weight: 700 !important;
+    }
+
+    body.printing-contract-only #live-execution-stamp,
+    body.printing-contract-only #live-execution-stamp * {
+      color: #111111 !important;
+      background: #ffffff !important;
+      border-color: #374151 !important;
+    }
+
+    body.printing-contract-only #live-execution-stamp img,
+    body.printing-contract-only #uh-locked-rep-signature img,
     body.printing-contract-only #rep-execution-stamp img {
-      background: #e5e7eb !important;
-      border: 1px solid #4b5563 !important;
+      background: #f3f4f6 !important;
+      border: 1px solid #111827 !important;
       padding: 6px 10px !important;
-      border-radius: 6px !important;
-      filter: contrast(1.45) brightness(0.85) !important;
+      filter: contrast(1.35) !important;
     }
 
     @media (max-width: 640px) {
@@ -326,16 +345,17 @@
       body.printing-contract-only .terms-box *,
       body.printing-contract-only .terms-box.terms-richtext .terms-heading,
       body.printing-contract-only .terms-box h3 { color: #111111 !important; background: #ffffff !important; }
-      body.printing-contract-only #live-execution-stamp,
-      body.printing-contract-only #live-execution-stamp *,
-      body.printing-contract-only #live-execution-stamp img,
       body.printing-contract-only #uh-locked-rep-signature,
       body.printing-contract-only #uh-locked-rep-signature *,
-      body.printing-contract-only #uh-locked-rep-signature img,
       body.printing-contract-only #rep-execution-stamp,
-      body.printing-contract-only #rep-execution-stamp *,
-      body.printing-contract-only #rep-execution-stamp img { background: #ffffff !important; color: #111111 !important; border-color: #374151 !important; }
+      body.printing-contract-only #rep-execution-stamp * { background-color: #000000 !important; color: #ffffff !important; border-color: #8b5cf6 !important; font-weight: 600 !important; text-shadow: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body.printing-contract-only #uh-locked-rep-signature > div:first-child { color: #ede9fe !important; font-weight: 700 !important; }
+      body.printing-contract-only #live-execution-stamp,
+      body.printing-contract-only #live-execution-stamp * { background: #ffffff !important; color: #111111 !important; border-color: #374151 !important; }
       body.printing-contract-only .print-snapshot-footer { display: block !important; margin-top: 12px; padding-top: 8px; border-top: 1px solid #9ca3af; font-size: 0.78rem; color: #111111 !important; overflow-wrap: anywhere; }
+      body.printing-contract-only #live-execution-stamp img,
+      body.printing-contract-only #uh-locked-rep-signature img,
+      body.printing-contract-only #rep-execution-stamp img { background: #f3f4f6 !important; border: 1px solid #111827 !important; padding: 6px 10px !important; filter: contrast(1.35) !important; }
     }
   </style>
 </head>
@@ -455,7 +475,7 @@
       }
       return repEl;
     }
- 
+
     function sanitizeSnapshotHtml(rawHtml) {
       const parser = new DOMParser();
       const doc = parser.parseFromString(String(rawHtml || ''), 'text/html');
@@ -593,7 +613,7 @@
         if (stateText) emailStateParts.push(`State: ${escapeHtmlClient(stateText)}`);
         const emailStateLine = emailStateParts.length ? `<div style="margin-top:6px;">${emailStateParts.join(' | ')}</div>` : '';
         const drawnRow = safeDrawnSrc
-          ? `<div style="margin-top:10px;"><strong>Drawn Signature:</strong><br><img src="${escapeHtmlClient(safeDrawnSrc)}" alt="Drawn signature" style="max-height:64px;max-width:260px;background:#ffffff;padding:4px 8px;border-radius:6px;border:1px solid rgba(139,92,246,0.35);" /></div>`
+          ? `<div style="margin-top:10px;"><strong>Drawn Signature:</strong><br><img src="${escapeHtmlClient(safeDrawnSrc)}" alt="Drawn signature" style="max-height:64px;max-width:260px;background:#f3f4f6;padding:6px 10px;border-radius:6px;border:1px solid #111827;filter:contrast(1.35);" /></div>`
           : '';
         const esignLine = `<div style="margin-top:8px;font-size:0.78rem;color:#cbd5e1;">ESIGN Act (15 U.S.C. &sect; 7001) &amp; Georgia UETA Electronic Execution Disclosure Acknowledged.</div>`;
         const metaRow = `<div style="margin-top:6px;font-size:0.8rem;color:#94a3b8;">Date: ${escapeHtmlClient(dateText)}${auditLabel ? ` &bull; ${escapeHtmlClient(auditLabel)}` : ''}</div>`;
@@ -738,8 +758,8 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.lineWidth = 2.6;
-        ctx.strokeStyle = '#ede9fe';
+        ctx.lineWidth = 3.2;
+        ctx.strokeStyle = '#ffffff';
         if (prevDataUrl) {
           const img = new Image();
           img.onload = () => { ctx.drawImage(img, 0, 0, w, h); };
