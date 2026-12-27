@@ -453,32 +453,7 @@
       }
       return repEl;
     }
-
-    function installRepGuardObserver(signCard) {
-      if (repGuardObserver) {
-        repGuardObserver.disconnect();
-        repGuardObserver = null;
-      }
-      if (!signCard || typeof MutationObserver === 'undefined') return;
-      repGuardObserver = new MutationObserver((mutations) => {
-        if (isApplyingRepLock) return;
-        const termsBox = signCard.querySelector('.terms-box, .terms-richtext');
-        if (!termsBox) return;
-        const repEl = termsBox.querySelector('#uh-locked-rep-signature, #rep-execution-stamp');
-        if (!repEl) return;
-        const relevant = mutations.some((m) =>
-          repEl.contains(m.target) || m.target === termsBox || m.target === signCard
-        );
-        if (relevant) lockRepresentativeBlockInDom(termsBox);
-      });
-      repGuardObserver.observe(signCard, {
-        subtree: true,
-        childList: true,
-        attributes: true,
-        attributeFilter: ['contenteditable', 'data-locked'],
-      });
-    }
-
+ 
     function sanitizeSnapshotHtml(rawHtml) {
       const parser = new DOMParser();
       const doc = parser.parseFromString(String(rawHtml || ''), 'text/html');
@@ -1059,7 +1034,6 @@
         signCard.innerHTML = sanitizeSnapshotHtml(data.html);
         signCard.style.display = 'block';
         lockRepresentativeBlockInDom(signCard);
-        installRepGuardObserver(signCard);
         enhanceAgreementControls(signCard, token, Boolean(data.isPreCertMaster), email);
         bindSignFormEvents();
         scrubSensitiveQueryParams();
