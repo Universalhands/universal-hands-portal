@@ -386,6 +386,7 @@
 
   <script>
     const APPS_SCRIPT_URL = 'https://universalhands-api.jgray-4bd.workers.dev';
+    const FETCH_TIMEOUT_MS = 15000;
     const ESIGN_CONSENT_DISCLOSURE_HTML =
       'I agree to use electronic records and signatures under the federal ESIGN Act (15 U.S.C. &sect; 7001 et seq.) and Georgia UETA for this transaction. ' +
       'I confirm I have a modern web browser and PDF/print viewer to access and retain my copy, may request a paper copy or withdraw electronic consent prior to execution by emailing ' +
@@ -402,6 +403,7 @@
     let currentSnapshotMeta = { signToken: paramToken || '', contentSha256: '', issuedAt: '' };
     let lockedSigningSession = null;
     let repGuardObserver = null;
+    let isApplyingRepLock = false;
 
     function escapeHtmlClient(str) {
       return String(str || '').replace(/[<>"'&]/g, (ch) => ({
@@ -426,15 +428,29 @@
     }
 
     function lockRepresentativeBlockInDom(root) {
-      if (!root) return null;
+      if (!root || isApplyingRepLock) return null;
       const repEl = root.querySelector('#uh-locked-rep-signature, #rep-execution-stamp');
       if (!repEl) return null;
-      repEl.setAttribute('data-locked', 'true');
-      repEl.setAttribute('contenteditable', 'false');
-      repEl.querySelectorAll('input, textarea, select, button, [contenteditable]').forEach((el) => {
-        if (el.hasAttribute('contenteditable')) el.setAttribute('contenteditable', 'false');
-        else el.remove();
-      });
+      isApplyingRepLock = true;
+      try {
+        if (repEl.getAttribute('data-locked') !== 'true') {
+          repEl.setAttribute('data-locked', 'true');
+        }
+        if (repEl.getAttribute('contenteditable') !== 'false') {
+          repEl.setAttribute('contenteditable', 'false');
+        }
+        repEl.querySelectorAll('input, textarea, select, button, [contenteditable]').forEach((el) => {
+          if (el.hasAttribute('contenteditable')) {
+            if (el.getAttribute('contenteditable') !== 'false') {
+              el.setAttribute('contenteditable', 'false');
+            }
+          } else {
+            el.remove();
+          }
+        });
+      } finally {
+        isApplyingRepLock = false;
+      }
       return repEl;
     }
 
@@ -444,9 +460,16 @@
         repGuardObserver = null;
       }
       if (!signCard || typeof MutationObserver === 'undefined') return;
-      repGuardObserver = new MutationObserver(() => {
+      repGuardObserver = new MutationObserver((mutations) => {
+        if (isApplyingRepLock) return;
         const termsBox = signCard.querySelector('.terms-box, .terms-richtext');
-        if (termsBox) lockRepresentativeBlockInDom(termsBox);
+        if (!termsBox) return;
+        const repEl = termsBox.querySelector('#uh-locked-rep-signature, #rep-execution-stamp');
+        if (!repEl) return;
+        const relevant = mutations.some((m) =>
+          repEl.contains(m.target) || m.target === termsBox || m.target === signCard
+        );
+        if (relevant) lockRepresentativeBlockInDom(termsBox);
       });
       repGuardObserver.observe(signCard, {
         subtree: true,
@@ -469,15 +492,19 @@
       ]);
 
       function walk(node) {
-        for (const child of Array.from(node.childNodes)) {
+        const children = Array.from(node.childNodes);
+        for (const child of children) {
           if (child.nodeType === Node.COMMENT_NODE) { child.remove(); continue; }
           if (child.nodeType !== Node.ELEMENT_NODE) continue;
           const tag = child.tagName.toUpperCase();
           if (!allowedTags.has(tag)) {
             const frag = document.createDocumentFragment();
             while (child.firstChild) frag.appendChild(child.firstChild);
+            const fragNodes = Array.from(frag.childNodes);
             child.replaceWith(frag);
-            walk(node);
+            for (const fn of fragNodes) {
+              if (fn.nodeType === Node.ELEMENT_NODE) walk(fn);
+            }
             continue;
           }
           for (const attr of Array.from(child.attributes)) {
@@ -519,6 +546,16 @@
       return doc.body.innerHTML;
     }
 
+    async function fetchWithTimeout(url, options = {}, timeoutMs = FETCH_TIMEOUT_MS) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     function getDrawnSignatureDataUrl(canvas) {
       if (!canvas) return '';
       try { return canvas.toDataURL('image/png'); } catch (_) { return ''; }
@@ -548,41 +585,46 @@
       const termsBox = document.querySelector('#sign-card .terms-box, #sign-card .terms-richtext');
       if (!termsBox) return;
 
-      const session = lockedSigningSession || {};
-      const effectivePrintedName = String(typedName || '').trim() || String(session.fullName || '').trim();
-      const emailText = String(session.email || '').trim();
-      const stateText = getContractorStateFromSession();
-      const safeDrawnSrc = sanitizeSafeImageSrc(drawnDataUrl);
+      isApplyingRepLock = true;
+      try {
+        const session = lockedSigningSession || {};
+        const effectivePrintedName = String(typedName || '').trim() || String(session.fullName || '').trim();
+        const emailText = String(session.email || '').trim();
+        const stateText = getContractorStateFromSession();
+        const safeDrawnSrc = sanitizeSafeImageSrc(drawnDataUrl);
 
-      const repStamp = lockRepresentativeBlockInDom(termsBox);
+        const repStamp = lockRepresentativeBlockInDom(termsBox);
 
-      let stampEl = termsBox.querySelector('#live-execution-stamp');
-      if (!stampEl) {
-        stampEl = document.createElement('div');
-        stampEl.id = 'live-execution-stamp';
-        stampEl.style.cssText =
-          'margin:18px 0 4px;padding:14px 16px;border-radius:10px;border:1px solid rgba(196,181,253,0.45);background:rgba(15,13,36,0.9);color:#f8fafc;';
+        let stampEl = termsBox.querySelector('#live-execution-stamp');
+        if (!stampEl) {
+          stampEl = document.createElement('div');
+          stampEl.id = 'live-execution-stamp';
+          stampEl.style.cssText =
+            'margin:18px 0 4px;padding:14px 16px;border-radius:10px;border:1px solid rgba(196,181,253,0.45);background:rgba(15,13,36,0.9);color:#f8fafc;';
+        }
+        if (repStamp && repStamp.parentNode === termsBox) {
+          repStamp.insertAdjacentElement('afterend', stampEl);
+        } else {
+          termsBox.appendChild(stampEl);
+        }
+
+        const dateText = signedAtLabel || new Date().toLocaleDateString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium' });
+        const contractorLine = effectivePrintedName ? `<div><strong>INDEPENDENT CONTRACTOR:</strong> ${escapeHtmlClient(effectivePrintedName)}</div>` : '';
+        const slashSigLine = effectivePrintedName ? `<div style="margin-top:6px;">Signature: /s/ ${escapeHtmlClient(effectivePrintedName)}</div>` : '';
+        const emailStateParts = [];
+        if (emailText) emailStateParts.push(`Email: ${escapeHtmlClient(emailText)}`);
+        if (stateText) emailStateParts.push(`State: ${escapeHtmlClient(stateText)}`);
+        const emailStateLine = emailStateParts.length ? `<div style="margin-top:6px;">${emailStateParts.join(' | ')}</div>` : '';
+        const drawnRow = safeDrawnSrc
+          ? `<div style="margin-top:10px;"><strong>Drawn Signature:</strong><br><img src="${escapeHtmlClient(safeDrawnSrc)}" alt="Drawn signature" style="max-height:64px;max-width:260px;background:#ffffff;padding:4px 8px;border-radius:6px;border:1px solid rgba(139,92,246,0.35);" /></div>`
+          : '';
+        const esignLine = `<div style="margin-top:8px;font-size:0.78rem;color:#cbd5e1;">ESIGN Act (15 U.S.C. &sect; 7001) &amp; Georgia UETA Electronic Execution Disclosure Acknowledged.</div>`;
+        const metaRow = `<div style="margin-top:6px;font-size:0.8rem;color:#94a3b8;">Date: ${escapeHtmlClient(dateText)}${auditLabel ? ` &bull; ${escapeHtmlClient(auditLabel)}` : ''}</div>`;
+
+        stampEl.innerHTML = `${contractorLine}${slashSigLine}${emailStateLine}${drawnRow}${esignLine}${metaRow}`;
+      } finally {
+        isApplyingRepLock = false;
       }
-      if (repStamp && repStamp.parentNode === termsBox) {
-        repStamp.insertAdjacentElement('afterend', stampEl);
-      } else {
-        termsBox.appendChild(stampEl);
-      }
-
-      const dateText = signedAtLabel || new Date().toLocaleDateString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium' });
-      const contractorLine = effectivePrintedName ? `<div><strong>INDEPENDENT CONTRACTOR:</strong> ${escapeHtmlClient(effectivePrintedName)}</div>` : '';
-      const slashSigLine = effectivePrintedName ? `<div style="margin-top:6px;">Signature: /s/ ${escapeHtmlClient(effectivePrintedName)}</div>` : '';
-      const emailStateParts = [];
-      if (emailText) emailStateParts.push(`Email: ${escapeHtmlClient(emailText)}`);
-      if (stateText) emailStateParts.push(`State: ${escapeHtmlClient(stateText)}`);
-      const emailStateLine = emailStateParts.length ? `<div style="margin-top:6px;">${emailStateParts.join(' | ')}</div>` : '';
-      const drawnRow = safeDrawnSrc
-        ? `<div style="margin-top:10px;"><strong>Drawn Signature:</strong><br><img src="${escapeHtmlClient(safeDrawnSrc)}" alt="Drawn signature" style="max-height:64px;max-width:260px;background:#ffffff;padding:4px 8px;border-radius:6px;border:1px solid rgba(139,92,246,0.35);" /></div>`
-        : '';
-      const esignLine = `<div style="margin-top:8px;font-size:0.78rem;color:#cbd5e1;">ESIGN Act (15 U.S.C. &sect; 7001) &amp; Georgia UETA Electronic Execution Disclosure Acknowledged.</div>`;
-      const metaRow = `<div style="margin-top:6px;font-size:0.8rem;color:#94a3b8;">Date: ${escapeHtmlClient(dateText)}${auditLabel ? ` &bull; ${escapeHtmlClient(auditLabel)}` : ''}</div>`;
-
-      stampEl.innerHTML = `${contractorLine}${slashSigLine}${emailStateLine}${drawnRow}${esignLine}${metaRow}`;
       lockRepresentativeBlockInDom(termsBox);
     }
 
@@ -862,7 +904,7 @@
           const termsBox = document.querySelector('#sign-card .terms-box, #sign-card .terms-richtext');
           if (termsBox) lockRepresentativeBlockInDom(termsBox);
 
-          const res = await fetch(APPS_SCRIPT_URL, {
+          const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -921,8 +963,14 @@
             if (statusEl) { statusEl.className = 'status-msg error'; statusEl.textContent = data.message || 'Unable to execute signature. Please verify your name and token.'; }
             if (submitBtn) submitBtn.disabled = false;
           }
-        } catch (_) {
-          if (statusEl) { statusEl.className = 'status-msg error'; statusEl.textContent = 'Connection error submitting signature. Please try again.'; }
+        } catch (err) {
+          const isTimeout = err && err.name === 'AbortError';
+          if (statusEl) {
+            statusEl.className = 'status-msg error';
+            statusEl.textContent = isTimeout
+              ? 'Request timed out while submitting signature. Please try again.'
+              : 'Connection error submitting signature. Please try again.';
+          }
           if (submitBtn) submitBtn.disabled = false;
         }
       });
@@ -938,7 +986,7 @@
       signCard.innerHTML = `<h2>Loading Executed Agreement Copy...</h2><p style="color:#cbd5e1;">Verifying your 72-hour receipt token...</p>`;
 
       try {
-        const res = await fetch(APPS_SCRIPT_URL, {
+        const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'get_signed_receipt', receipt: receiptToken })
@@ -968,8 +1016,9 @@
         `;
         lockRepresentativeBlockInDom(signCard);
         document.getElementById('receipt-print-btn')?.addEventListener('click', triggerInstantPdfPrint);
-      } catch (_) {
-        signCard.innerHTML = `<h2>Receipt Unavailable</h2><p class="status-msg error">Connection error retrieving your executed agreement copy.</p>`;
+      } catch (err) {
+        const isTimeout = err && err.name === 'AbortError';
+        signCard.innerHTML = `<h2>Receipt Unavailable</h2><p class="status-msg error">${isTimeout ? 'Request timed out retrieving your executed agreement copy.' : 'Connection error retrieving your executed agreement copy.'}</p>`;
       }
     }
 
@@ -982,7 +1031,7 @@
       btn.disabled = true;
 
       try {
-        const res = await fetch(APPS_SCRIPT_URL, {
+        const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'fetch_contract_for_sign', email: email, token: token, code: token })
@@ -1016,9 +1065,12 @@
         scrubSensitiveQueryParams();
         statusEl.textContent = 'Verified. Review your full agreement below and execute your signature.';
         signCard.scrollIntoView({ behavior: 'smooth' });
-      } catch (_) {
+      } catch (err) {
+        const isTimeout = err && err.name === 'AbortError';
         statusEl.className = 'status-msg error';
-        statusEl.textContent = 'Connection error retrieving agreement. Please try again.';
+        statusEl.textContent = isTimeout
+          ? 'Request timed out retrieving agreement. Please try again.'
+          : 'Connection error retrieving agreement. Please try again.';
       } finally {
         btn.disabled = false;
       }
