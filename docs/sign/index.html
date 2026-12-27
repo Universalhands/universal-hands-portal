@@ -291,9 +291,11 @@
     body.printing-contract-only #rep-execution-stamp,
     body.printing-contract-only #rep-execution-stamp *,
     body.printing-contract-only #rep-execution-stamp img {
-      color: #111111 !important;
-      background: #ffffff !important;
-      border-color: #374151 !important;
+      background: #e5e7eb !important;
+      border: 1px solid #4b5563 !important;
+      padding: 6px 10px !important;
+      border-radius: 6px !important;
+      filter: contrast(1.45) brightness(0.85) !important;
     }
 
     @media (max-width: 640px) {
@@ -585,7 +587,7 @@
 
         const dateText = signedAtLabel || new Date().toLocaleDateString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium' });
         const contractorLine = effectivePrintedName ? `<div><strong>INDEPENDENT CONTRACTOR:</strong> ${escapeHtmlClient(effectivePrintedName)}</div>` : '';
-        const slashSigLine = effectivePrintedName ? `<div style="margin-top:6px;">Signature: /s/ ${escapeHtmlClient(effectivePrintedName)}</div>` : '';
+        const slashSigLine = effectivePrintedName ? `<div style="margin-top:6px;">Signature: ${escapeHtmlClient(effectivePrintedName)}</div>` : '';
         const emailStateParts = [];
         if (emailText) emailStateParts.push(`Email: ${escapeHtmlClient(emailText)}`);
         if (stateText) emailStateParts.push(`State: ${escapeHtmlClient(stateText)}`);
