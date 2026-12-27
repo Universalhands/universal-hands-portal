@@ -278,10 +278,14 @@
     body.printing-contract-only .terms-box.terms-richtext,
     body.printing-contract-only .terms-box * {
       color: #111111 !important;
+      -webkit-text-fill-color: #111111 !important;
       background: #ffffff !important;
+      background-clip: border-box !important;
+      -webkit-background-clip: border-box !important;
       border-color: #d1d5db !important;
+      text-shadow: none !important;
+      filter: none !important;
     }
-
     body.printing-contract-only #uh-locked-rep-signature,
     body.printing-contract-only #uh-locked-rep-signature *,
     body.printing-contract-only #rep-execution-stamp,
@@ -344,7 +348,15 @@
       body.printing-contract-only .terms-box.terms-richtext,
       body.printing-contract-only .terms-box *,
       body.printing-contract-only .terms-box.terms-richtext .terms-heading,
-      body.printing-contract-only .terms-box h3 { color: #111111 !important; background: #ffffff !important; }
+      body.printing-contract-only .terms-box h3 {
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+        background: #ffffff !important;
+        background-clip: border-box !important;
+        -webkit-background-clip: border-box !important;
+        text-shadow: none !important;
+        filter: none !important;
+      }
       body.printing-contract-only #uh-locked-rep-signature,
       body.printing-contract-only #uh-locked-rep-signature *,
       body.printing-contract-only #rep-execution-stamp,
