@@ -596,8 +596,31 @@
     }
 
     function getDrawnSignatureDataUrl(canvas) {
-      if (!canvas) return '';
-      try { return canvas.toDataURL('image/png'); } catch (_) { return ''; }
+      if (!canvas || !canvas.width || !canvas.height) return '';
+      try {
+        const exportCanvas = document.createElement('canvas');
+        exportCanvas.width = canvas.width;
+        exportCanvas.height = canvas.height;
+        const ectx = exportCanvas.getContext('2d');
+        if (!ectx) return canvas.toDataURL('image/png');
+
+        // Copy the dark-pad strokes, then turn bright/white ink into #111111 on transparent.
+        ectx.drawImage(canvas, 0, 0);
+        const imgData = ectx.getImageData(0, 0, exportCanvas.width, exportCanvas.height);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const alpha = d[i + 3];
+          if (alpha > 10) {
+            d[i] = 17;     // #111111
+            d[i + 1] = 17;
+            d[i + 2] = 17;
+          }
+        }
+        ectx.putImageData(imgData, 0, 0);
+        return exportCanvas.toDataURL('image/png');
+      } catch (_) {
+        try { return canvas.toDataURL('image/png'); } catch (__) { return ''; }
+      }
     }
 
     function hasDrawnStroke(canvas) {
