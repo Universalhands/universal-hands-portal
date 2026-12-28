@@ -226,10 +226,7 @@
     }
 
     .terms-box.terms-richtext { max-height: 540px; overflow-x: hidden; overflow-y: auto; padding: 20px 22px; white-space: normal; line-height: 1.65; }
-    .terms-box { --sig-block-margin-top: 24px; }
     .terms-box.terms-richtext .terms-heading { margin: 20px 0 8px; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.04em; color: #c4b5fd; }
-    .terms-box #uh-locked-rep-signature,
-    .terms-box #rep-execution-stamp { margin-top: var(--sig-block-margin-top) !important; }
     .terms-box.terms-richtext .terms-p { margin: 0 0 14px; line-height: 1.65; }
     .terms-box.terms-richtext .terms-list { margin: 0 0 16px; padding-left: 1.35rem; list-style-type: disc; }
     .terms-box.terms-richtext .terms-li { margin: 0 0 10px; padding-left: 0.25rem; line-height: 1.65; }
@@ -239,7 +236,7 @@
     .sig-mode-btn { padding: 8px 14px; border-radius: 9px; border: 1px solid rgba(196, 181, 253, 0.35); background: rgba(255, 255, 255, 0.05); color: var(--text-muted); font-size: 0.85rem; font-weight: 700; cursor: pointer; }
     .sig-mode-btn.active { background: rgba(139, 92, 246, 0.28); border-color: var(--accent-soft); color: #ffffff; }
     .sig-pad-wrap { border: 1px dashed rgba(196, 181, 253, 0.45); border-radius: 10px; background: rgba(255, 255, 255, 0.04); padding: 10px; margin-bottom: 16px; }
-    #sig-pad { width: 100%; height: 160px; display: block; touch-action: none; background: rgba(8, 7, 20, 0.72); border-radius: 8px; cursor: crosshair; }
+    #sig-pad { width: 100%; height: 160px; display: block; touch-action: none; background: #f8fafc; border-radius: 8px; cursor: crosshair; }
     .sig-pad-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 10px; font-size: 0.8rem; color: var(--text-dim); }
 
     .consent-row {
@@ -289,6 +286,7 @@
       text-shadow: none !important;
       filter: none !important;
     }
+
     body.printing-contract-only #uh-locked-rep-signature,
     body.printing-contract-only #rep-execution-stamp {
       background: #ffffff !important;
@@ -372,7 +370,6 @@
         background-color: #ffffff !important;
         color: #111111 !important;
         border: 1px solid #374151 !important;
-        margin-top: var(--sig-block-margin-top, 24px) !important;
         break-inside: avoid;
         page-break-inside: avoid;
       }
@@ -384,20 +381,18 @@
         -webkit-text-fill-color: #111111 !important;
         text-shadow: none !important;
       }
-      body.printing-contract-only #uh-locked-rep-signature > div:first-child {
-        color: #111111 !important;
-        font-weight: 700 !important;
-      }
-      body.printing-contract-only #live-execution-stamp {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
+      body.printing-contract-only #uh-locked-rep-signature > div:first-child { color: #111111 !important; font-weight: 700 !important; }
       body.printing-contract-only #live-execution-stamp,
       body.printing-contract-only #live-execution-stamp * { background: #ffffff !important; color: #111111 !important; border-color: #374151 !important; }
       body.printing-contract-only .print-snapshot-footer { display: block !important; margin-top: 12px; padding-top: 8px; border-top: 1px solid #9ca3af; font-size: 0.78rem; color: #111111 !important; overflow-wrap: anywhere; }
       body.printing-contract-only #live-execution-stamp img,
       body.printing-contract-only #uh-locked-rep-signature img,
-      body.printing-contract-only #rep-execution-stamp img { background: #f3f4f6 !important; border: 1px solid #111827 !important; padding: 6px 10px !important; filter: contrast(1.35) !important; }
+      body.printing-contract-only #rep-execution-stamp img {
+        background: #f3f4f6 !important;
+        border: 1px solid #111827 !important;
+        padding: 6px 10px !important;
+        filter: grayscale(1) contrast(1.35) !important;
+      }
     }
   </style>
 </head>
@@ -596,31 +591,8 @@
     }
 
     function getDrawnSignatureDataUrl(canvas) {
-      if (!canvas || !canvas.width || !canvas.height) return '';
-      try {
-        const exportCanvas = document.createElement('canvas');
-        exportCanvas.width = canvas.width;
-        exportCanvas.height = canvas.height;
-        const ectx = exportCanvas.getContext('2d');
-        if (!ectx) return canvas.toDataURL('image/png');
-
-        // Copy the dark-pad strokes, then turn bright/white ink into #111111 on transparent.
-        ectx.drawImage(canvas, 0, 0);
-        const imgData = ectx.getImageData(0, 0, exportCanvas.width, exportCanvas.height);
-        const d = imgData.data;
-        for (let i = 0; i < d.length; i += 4) {
-          const alpha = d[i + 3];
-          if (alpha > 10) {
-            d[i] = 17;     // #111111
-            d[i + 1] = 17;
-            d[i + 2] = 17;
-          }
-        }
-        ectx.putImageData(imgData, 0, 0);
-        return exportCanvas.toDataURL('image/png');
-      } catch (_) {
-        try { return canvas.toDataURL('image/png'); } catch (__) { return ''; }
-      }
+      if (!canvas) return '';
+      try { return canvas.toDataURL('image/png'); } catch (_) { return ''; }
     }
 
     function hasDrawnStroke(canvas) {
@@ -726,35 +698,9 @@
       if (h1) h1.textContent = clean;
     }
 
-    function adjustSignatureBlockSpacing(termsBox) {
-      if (!termsBox) return;
-      const sigBlock = termsBox.querySelector('#uh-locked-rep-signature, #rep-execution-stamp');
-      if (!sigBlock) return;
-
-      const prevMaxHeight = termsBox.style.maxHeight;
-      const prevOverflowY = termsBox.style.overflowY;
-      termsBox.style.maxHeight = 'none';
-      termsBox.style.overflowY = 'visible';
-
-      const boxRect = termsBox.getBoundingClientRect();
-      const sigRect = sigBlock.getBoundingClientRect();
-      const currentMarginTop = parseFloat(getComputedStyle(sigBlock).marginTop) || 0;
-      const contentBottom = Math.max(boxRect.top, sigRect.top - currentMarginTop);
-      const remainingSpace = Math.max(0, boxRect.bottom - contentBottom);
-
-      const clampedGap = Math.max(12, Math.min(64, Math.round(remainingSpace * 0.25)));
-      termsBox.style.setProperty('--sig-block-margin-top', `${clampedGap}px`);
-
-      termsBox.style.maxHeight = prevMaxHeight;
-      termsBox.style.overflowY = prevOverflowY;
-    }
-
     function triggerInstantPdfPrint() {
       const termsBox = document.querySelector('#sign-card .terms-box, #sign-card .terms-richtext');
-      if (termsBox) {
-        lockRepresentativeBlockInDom(termsBox);
-        adjustSignatureBlockSpacing(termsBox);
-      }
+      if (termsBox) lockRepresentativeBlockInDom(termsBox);
       document.body.classList.add('printing-contract-only');
       let cleaned = false;
       const cleanup = () => { if (cleaned) return; cleaned = true; document.body.classList.remove('printing-contract-only'); };
@@ -850,7 +796,7 @@
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         ctx.lineWidth = 3.2;
-        ctx.strokeStyle = '#ffffff';
+        ctx.strokeStyle = '#111111';
         if (prevDataUrl) {
           const img = new Image();
           img.onload = () => { ctx.drawImage(img, 0, 0, w, h); };
@@ -1042,7 +988,7 @@
               signCard.innerHTML = `
                 <h2>Agreement Executed (${safeAuditId})</h2>
                 <p style="color:#cbd5e1; line-height:1.65;">
-                  This single-use signing session is now closed and locked. You can access them via your status check.
+                  This single-use signing session is now closed and locked. Google Drive PDF archiving is disabled—use your receipt or portal link to download/print your PDF for offsite storage, then safely close this tab.
                 </p>
                 <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:12px;">${downloadBtn}${receiptBtn}${trackStatusBtn}</div>
               `;
