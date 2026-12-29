@@ -274,6 +274,16 @@
     .print-snapshot-footer { display: none; }
     .site-footer { text-align: center; color: var(--text-dim); font-size: 0.82rem; padding-top: 18px; border-top: 1px solid rgba(139, 92, 246, 0.2); }
 
+    #live-execution-stamp,
+    #uh-locked-rep-signature,
+    #rep-execution-stamp,
+    #live-execution-stamp img,
+    #uh-locked-rep-signature img,
+    #rep-execution-stamp img {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
     body.printing-contract-only .terms-box,
     body.printing-contract-only .terms-box.terms-richtext,
     body.printing-contract-only .terms-box * {
@@ -294,8 +304,8 @@
       color: #111111 !important;
       border: 1px solid #374151 !important;
       margin-top: var(--sig-block-margin-top, 24px) !important;
-      break-inside: avoid;
-      page-break-inside: avoid;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
     }
 
     body.printing-contract-only #uh-locked-rep-signature *,
@@ -370,8 +380,8 @@
         background-color: #ffffff !important;
         color: #111111 !important;
         border: 1px solid #374151 !important;
-        break-inside: avoid;
-        page-break-inside: avoid;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
       body.printing-contract-only #uh-locked-rep-signature *,
       body.printing-contract-only #rep-execution-stamp * {
@@ -393,16 +403,12 @@
         padding: 6px 10px !important;
         filter: grayscale(1) contrast(1.35) !important;
       }
-    } #live-execution-stamp,
-  #uh-locked-rep-signature,
-  #rep-execution-stamp,
-  #live-execution-stamp img,
-  #uh-locked-rep-signature img,
-  #rep-execution-stamp img {
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-}
+      body.printing-contract-only #live-execution-stamp,
+      body.printing-contract-only #live-execution-stamp img {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -520,6 +526,21 @@
         isApplyingRepLock = false;
       }
       return repEl;
+    }
+
+    function armRepresentativeGuard(container) {
+      if (repGuardObserver) { repGuardObserver.disconnect(); repGuardObserver = null; }
+      if (!container || typeof MutationObserver === 'undefined') return;
+      repGuardObserver = new MutationObserver(() => {
+        if (isApplyingRepLock) return;
+        lockRepresentativeBlockInDom(container);
+      });
+      repGuardObserver.observe(container, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['data-locked', 'contenteditable'],
+      });
     }
 
     function sanitizeSnapshotHtml(rawHtml) {
@@ -1058,6 +1079,7 @@
           <div class="print-snapshot-footer">Audit ID: ${escapeHtmlClient(data.auditId || 'N/A')} | Receipt: ${escapeHtmlClient(receiptToken)}${data.contentSha256 ? ` | SHA-256: ${escapeHtmlClient(data.contentSha256)}` : ''}</div>
         `;
         lockRepresentativeBlockInDom(signCard);
+        armRepresentativeGuard(signCard);
         document.getElementById('receipt-print-btn')?.addEventListener('click', triggerInstantPdfPrint);
       } catch (err) {
         const isTimeout = err && err.name === 'AbortError';
@@ -1102,6 +1124,7 @@
         signCard.innerHTML = sanitizeSnapshotHtml(data.html);
         signCard.style.display = 'block';
         lockRepresentativeBlockInDom(signCard);
+        armRepresentativeGuard(signCard);
         enhanceAgreementControls(signCard, token, Boolean(data.isPreCertMaster), email);
         bindSignFormEvents();
         scrubSensitiveQueryParams();
