@@ -207,6 +207,8 @@
     }
 
     .terms-box {
+      --agreed-gap-top: 24px;
+      --sig-block-margin-top: 24px;
       width: 100%;
       max-width: 100%;
       min-width: 0;
@@ -231,6 +233,7 @@
     .terms-box.terms-richtext .terms-list { margin: 0 0 16px; padding-left: 1.35rem; list-style-type: disc; }
     .terms-box.terms-richtext .terms-li { margin: 0 0 10px; padding-left: 0.25rem; line-height: 1.65; }
     .terms-box h3 { margin: 20px 0 8px; font-size: 0.96rem; font-weight: 700; letter-spacing: 0.03em; color: #ffffff; }
+    .terms-box .agreed-executed-block { margin-top: var(--agreed-gap-top, 24px); }
 
     .sig-mode-toggle { display: inline-flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .sig-mode-btn { padding: 8px 14px; border-radius: 9px; border: 1px solid rgba(196, 181, 253, 0.35); background: rgba(255, 255, 255, 0.05); color: var(--text-muted); font-size: 0.85rem; font-weight: 700; cursor: pointer; }
@@ -302,7 +305,7 @@
       background: #ffffff !important;
       background-color: #ffffff !important;
       color: #111111 !important;
-      border: 1px solid #374151 !important;
+      border: 1px solid #9ca3af !important;
       margin-top: var(--sig-block-margin-top, 24px) !important;
       break-inside: avoid !important;
       page-break-inside: avoid !important;
@@ -332,10 +335,11 @@
     body.printing-contract-only #live-execution-stamp img,
     body.printing-contract-only #uh-locked-rep-signature img,
     body.printing-contract-only #rep-execution-stamp img {
-      background: #f3f4f6 !important;
-      border: 1px solid #111827 !important;
+      background: #e5e7eb !important;
+      border: 1px solid #4b5563 !important;
+      border-radius: 6px !important;
       padding: 6px 10px !important;
-      filter: contrast(1.35) !important;
+      filter: grayscale(1) contrast(1.45) brightness(0.85) !important;
     }
 
     @media (max-width: 640px) {
@@ -379,7 +383,7 @@
         background: #ffffff !important;
         background-color: #ffffff !important;
         color: #111111 !important;
-        border: 1px solid #374151 !important;
+        border: 1px solid #9ca3af !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
@@ -398,10 +402,11 @@
       body.printing-contract-only #live-execution-stamp img,
       body.printing-contract-only #uh-locked-rep-signature img,
       body.printing-contract-only #rep-execution-stamp img {
-        background: #f3f4f6 !important;
-        border: 1px solid #111827 !important;
+        background: #e5e7eb !important;
+        border: 1px solid #4b5563 !important;
+        border-radius: 6px !important;
         padding: 6px 10px !important;
-        filter: grayscale(1) contrast(1.35) !important;
+        filter: grayscale(1) contrast(1.45) brightness(0.85) !important;
       }
       body.printing-contract-only #live-execution-stamp,
       body.printing-contract-only #live-execution-stamp img {
@@ -459,7 +464,7 @@
   </main>
 
   <script>
-    const APPS_SCRIPT_URL = 'https://universalhands-api.jgray-4bd.workers.dev';
+    const WORKER_API_URL = 'https://universalhands-api.jgray-4bd.workers.dev';
     const FETCH_TIMEOUT_MS = 15000;
     const ESIGN_CONSENT_DISCLOSURE_HTML =
       'I agree to use electronic records and signatures under the federal ESIGN Act (15 U.S.C. &sect; 7001 et seq.) and Georgia UETA for this transaction. ' +
@@ -507,17 +512,11 @@
       if (!repEl) return null;
       isApplyingRepLock = true;
       try {
-        if (repEl.getAttribute('data-locked') !== 'true') {
-          repEl.setAttribute('data-locked', 'true');
-        }
-        if (repEl.getAttribute('contenteditable') !== 'false') {
-          repEl.setAttribute('contenteditable', 'false');
-        }
+        if (repEl.getAttribute('data-locked') !== 'true') repEl.setAttribute('data-locked', 'true');
+        if (repEl.getAttribute('contenteditable') !== 'false') repEl.setAttribute('contenteditable', 'false');
         repEl.querySelectorAll('input, textarea, select, button, [contenteditable]').forEach((el) => {
           if (el.hasAttribute('contenteditable')) {
-            if (el.getAttribute('contenteditable') !== 'false') {
-              el.setAttribute('contenteditable', 'false');
-            }
+            if (el.getAttribute('contenteditable') !== 'false') el.setAttribute('contenteditable', 'false');
           } else {
             el.remove();
           }
@@ -659,7 +658,9 @@
 
         const repStamp = lockRepresentativeBlockInDom(termsBox);
 
-        let stampEl = termsBox.querySelector('#live-execution-stamp');
+        const existingStamps = Array.from(termsBox.querySelectorAll('#live-execution-stamp'));
+        let stampEl = existingStamps[0] || null;
+        for (let i = 1; i < existingStamps.length; i++) existingStamps[i].remove();
         if (!stampEl) {
           stampEl = document.createElement('div');
           stampEl.id = 'live-execution-stamp';
@@ -680,7 +681,7 @@
         if (stateText) emailStateParts.push(`State: ${escapeHtmlClient(stateText)}`);
         const emailStateLine = emailStateParts.length ? `<div style="margin-top:6px;">${emailStateParts.join(' | ')}</div>` : '';
         const drawnRow = safeDrawnSrc
-          ? `<div style="margin-top:10px;"><strong>Drawn Signature:</strong><br><img src="${escapeHtmlClient(safeDrawnSrc)}" alt="Drawn signature" style="max-height:64px;max-width:260px;background:#f3f4f6;padding:6px 10px;border-radius:6px;border:1px solid #111827;filter:contrast(1.35);" /></div>`
+          ? `<div style="margin-top:10px;"><strong>Drawn Signature:</strong><br><img src="${escapeHtmlClient(safeDrawnSrc)}" alt="Drawn signature" style="max-height:64px;max-width:260px;background:#e5e7eb;padding:6px 10px;border-radius:6px;border:1px solid #4b5563;filter:contrast(1.35);" /></div>`
           : '';
         const esignLine = `<div style="margin-top:8px;font-size:0.78rem;color:#cbd5e1;">ESIGN Act (15 U.S.C. &sect; 7001) &amp; Georgia UETA Electronic Execution Disclosure Acknowledged.</div>`;
         const metaRow = `<div style="margin-top:6px;font-size:0.8rem;color:#94a3b8;">Date: ${escapeHtmlClient(dateText)}${auditLabel ? ` &bull; ${escapeHtmlClient(auditLabel)}` : ''}</div>`;
@@ -728,9 +729,21 @@
       if (h1) h1.textContent = clean;
     }
 
+    function adjustSignatureBlockSpacing() {
+      const termsBox = document.querySelector('#sign-card .terms-box, #sign-card .terms-richtext');
+      const sigBlock = termsBox?.querySelector('#uh-locked-rep-signature, #rep-execution-stamp');
+      if (!termsBox || !sigBlock) return;
+      const boxRect = termsBox.getBoundingClientRect();
+      const sigRect = sigBlock.getBoundingClientRect();
+      const remaining = Math.max(24, Math.min(64, Math.round(boxRect.bottom - sigRect.bottom)));
+      termsBox.style.setProperty('--agreed-gap-top', `${remaining}px`);
+      termsBox.style.setProperty('--sig-block-margin-top', `${remaining}px`);
+    }
+
     function triggerInstantPdfPrint() {
       const termsBox = document.querySelector('#sign-card .terms-box, #sign-card .terms-richtext');
       if (termsBox) lockRepresentativeBlockInDom(termsBox);
+      adjustSignatureBlockSpacing();
       document.body.classList.add('printing-contract-only');
       let cleaned = false;
       const cleanup = () => { if (cleaned) return; cleaned = true; document.body.classList.remove('printing-contract-only'); };
@@ -968,7 +981,7 @@
           const termsBox = document.querySelector('#sign-card .terms-box, #sign-card .terms-richtext');
           if (termsBox) lockRepresentativeBlockInDom(termsBox);
 
-          const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
+          const res = await fetchWithTimeout(WORKER_API_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -997,7 +1010,7 @@
             const isPreCert = Boolean(data.isPreCertMaster);
             const safePdfUrl = sanitizeSafeUrl(data.pdfDownloadUrl);
             const safeCopyUrl = sanitizeSafeUrl(data.copyUrl);
-            const trackUrl = `https://universalhands-api.jgray-4bd.workers.dev/portal?email=${encodeURIComponent(lockedEmail)}`;
+            const trackUrl = `${WORKER_API_URL}/portal?email=${encodeURIComponent(lockedEmail)}`;
             const trackStatusBtn = `<a href="${escapeHtmlClient(trackUrl)}" style="display:inline-flex;align-items:center;gap:6px;background:#8b5cf6;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">Track Your Status &#8599;</a>`;
             const downloadBtn = safePdfUrl ? `<a href="${escapeHtmlClient(safePdfUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#10b981;color:#052e16;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">&#11015; Download Signed Copy (PDF)</a>` : '';
             const receiptBtn = isPreCert && safeCopyUrl ? `<a href="${escapeHtmlClient(safeCopyUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#8b5cf6;color:#ffffff;font-weight:700;padding:12px 20px;border-radius:11px;text-decoration:none;">View / Download Executed Copy &#8599;</a>` : '';
@@ -1050,7 +1063,7 @@
       signCard.innerHTML = `<h2>Loading Executed Agreement Copy...</h2><p style="color:#cbd5e1;">Verifying your 72-hour receipt token...</p>`;
 
       try {
-        const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
+        const res = await fetchWithTimeout(WORKER_API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'get_signed_receipt', receipt: receiptToken })
@@ -1096,7 +1109,7 @@
       btn.disabled = true;
 
       try {
-        const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
+        const res = await fetchWithTimeout(WORKER_API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'fetch_contract_for_sign', email: email, token: token, code: token })
