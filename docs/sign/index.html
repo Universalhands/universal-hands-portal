@@ -481,6 +481,7 @@
 
     let currentSnapshotMeta = { signToken: paramToken || '', contentSha256: '', issuedAt: '' };
     let lockedSigningSession = null;
+    let pendingNameCorrection = null;
     let repGuardObserver = null;
     let isApplyingRepLock = false;
 
@@ -999,6 +1000,8 @@
               contentSha256: (lockedSigningSession && lockedSigningSession.contentSha256) || currentSnapshotMeta.contentSha256 || '',
               eligibilityAttested: eligibilityAttested,
               esignAttested: esignAttested,
+              nameCorrectionAttested: Boolean(pendingNameCorrection?.attested),
+              nameCorrectionReason: String(pendingNameCorrection?.reason || '').trim(),
               userAgent: navigator.userAgent
             })
           });
@@ -1037,6 +1040,26 @@
               `;
             }, 900);
           } else {
+            if (data.code === 'name_mismatch_review_required' && Number(data.editDistance) <= 3 && !signForm.querySelector('#typo-correction-box')) {
+              const box = document.createElement('div');
+              box.id = 'typo-correction-box';
+              box.className = 'consent-row';
+              box.style.flexDirection = 'column';
+              box.innerHTML = `
+                <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;">
+                  <input type="checkbox" id="typoAttestCheck" />
+                  <span>I attest that the name I typed is a minor spelling correction to my registration record.</span>
+                </label>
+                <input type="text" id="typoReasonInput" placeholder="Short reason (e.g., Added middle initial to match ID)" style="margin-top:8px;width:100%;padding:10px 12px;border-radius:8px;border:1px solid rgba(196,181,253,0.4);background:#090814;color:#fff;" />
+              `;
+              submitBtn?.parentNode?.insertBefore(box, submitBtn);
+              box.querySelector('#typoAttestCheck')?.addEventListener('change', (ev) => {
+                pendingNameCorrection = { ...(pendingNameCorrection || {}), attested: ev.target.checked };
+              });
+              box.querySelector('#typoReasonInput')?.addEventListener('input', (ev) => {
+                pendingNameCorrection = { ...(pendingNameCorrection || {}), reason: ev.target.value };
+              });
+            }
             if (statusEl) { statusEl.className = 'status-msg error'; statusEl.textContent = data.message || 'Unable to execute signature. Please verify your name and token.'; }
             if (submitBtn) submitBtn.disabled = false;
           }
@@ -1115,7 +1138,9 @@
           body: JSON.stringify({ action: 'fetch_contract_for_sign', email: email, token: token, code: token })
         });
         const data = await readJsonResponse(res);
-        if (data.status !== 'success' || !data.html) {
+        const contractHtml = data.html || data.contract?.renderedHtml || '';
+        const isLoadedOk = data.ok === true || data.status === 'success';
+        if (!isLoadedOk || !contractHtml) {
           lockedSigningSession = null;
           if (repGuardObserver) { repGuardObserver.disconnect(); repGuardObserver = null; }
           signCard.style.display = 'none';
@@ -1134,7 +1159,7 @@
         else if (data.isPreCertMaster) applyDocumentHeading('Contractor Affiliation & Security Agreement');
 
         document.getElementById('lookup-card').style.display = 'none';
-        signCard.innerHTML = sanitizeSnapshotHtml(data.html);
+        signCard.innerHTML = sanitizeSnapshotHtml(contractHtml);
         signCard.style.display = 'block';
         lockRepresentativeBlockInDom(signCard);
         armRepresentativeGuard(signCard);
