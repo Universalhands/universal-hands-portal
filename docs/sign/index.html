@@ -787,6 +787,19 @@
       document.getElementById('view-pdf-btn')?.addEventListener('click', triggerInstantPdfPrint);
     }
 
+    document.getElementById('view-pdf-btn')?.addEventListener('click', triggerInstantPdfPrint);
+
+      const toolbarEl = signCard.querySelector('.doc-toolbar');
+      if (toolbarEl && !toolbarEl.querySelector('#back-to-portal-link')) {
+        const portalLink = document.createElement('a');
+        portalLink.id = 'back-to-portal-link';
+        portalLink.className = 'btn btn-secondary';
+        portalLink.href = `${WORKER_API_URL}/portal?email=${encodeURIComponent(verifiedEmail || '')}`;
+        portalLink.textContent = 'Portal / Request Code';
+        toolbarEl.appendChild(portalLink);
+      }
+    }
+    
     function enhanceSignatureControls(signForm) {
       const sigInput = document.getElementById('typedSignature');
       const sigPreview = document.getElementById('sig-preview');
