@@ -658,6 +658,20 @@
     }
 
     function stampExecutionOntoAgreement({ typedName, drawnDataUrl, signedAtLabel, auditLabel }) {
+    function pruneOrphanSignatureBoxes(root) {
+      if (!root) return;
+      root.querySelectorAll('img').forEach((img) => {
+        if (img.closest('#live-execution-stamp, #uh-locked-rep-signature, #rep-execution-stamp')) return;
+        const container = img.closest('div, p, figure, section') || img;
+        if (container === root) { img.remove(); return; }
+        const text = (container.textContent || '').trim();
+        if (!text || /^drawn\s*signature:?$/i.test(text)) {
+          container.remove();
+        } else {
+          img.remove();
+        }
+      });
+    }
       const termsBox = document.querySelector('#sign-card .terms-box, #sign-card .terms-richtext');
       if (!termsBox) return;
 
