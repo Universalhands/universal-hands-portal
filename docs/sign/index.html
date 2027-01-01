@@ -278,6 +278,14 @@
     .print-snapshot-footer { display: none; }
     .site-footer { text-align: center; color: var(--text-dim); font-size: 0.82rem; padding-top: 18px; border-top: 1px solid rgba(139, 92, 246, 0.2); }
 
+    .terms-box .drawn-signature-block,
+    .terms-box [data-signature-block="top"],
+    .terms-box .sig-top-box,
+    .terms-box img[alt*="Drawn signature" i]:not(#live-execution-stamp img):not(#uh-locked-rep-signature img):not(#rep-execution-stamp img) {
+      display: none !important;
+    }
+    #live-execution-stamp { margin-top: 8px !important; }
+    
     #live-execution-stamp,
     #uh-locked-rep-signature,
     #rep-execution-stamp,
