@@ -784,52 +784,6 @@
 
       const actionsEl = toolbar.querySelector('.doc-actions') || toolbar;
 
-      if (!toolbar.querySelector('#back-to-portal-link')) {
-        const portalLink = document.createElement('a');
-        portalLink.id = 'back-to-portal-link';
-        portalLink.className = 'btn btn-secondary';
-        portalLink.href = `${WORKER_API_URL}/portal?email=${encodeURIComponent(verifiedEmail || '')}`;
-        portalLink.textContent = 'Portal / Request Code';
-        actionsEl.appendChild(portalLink);
-      }
-
-      if (!toolbar.querySelector('#email-code-btn')) {
-        const emailCodeBtn = document.createElement('button');
-        emailCodeBtn.type = 'button';
-        emailCodeBtn.id = 'email-code-btn';
-        emailCodeBtn.className = 'btn btn-secondary';
-        emailCodeBtn.textContent = 'Email Me a Code';
-        emailCodeBtn.addEventListener('click', async () => {
-          const targetEmail = (
-            (lockedSigningSession && lockedSigningSession.email) ||
-            verifiedEmail ||
-            document.getElementById('lookupEmail')?.value ||
-            ''
-          ).trim().toLowerCase();
-          if (!targetEmail) return;
-          emailCodeBtn.disabled = true;
-          const prevLabel = emailCodeBtn.textContent;
-          emailCodeBtn.textContent = 'Sending...';
-          try {
-            const res = await fetchWithTimeout(WORKER_API_URL, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ action: 'portal_request_code', email: targetEmail }),
-            });
-            const data = await readJsonResponse(res);
-            emailCodeBtn.textContent = data.ok || data.status === 'success' ? 'Code Sent ✓' : 'Retry Code';
-          } catch (_) {
-            emailCodeBtn.textContent = 'Retry Code';
-          } finally {
-            setTimeout(() => {
-              emailCodeBtn.textContent = prevLabel;
-              emailCodeBtn.disabled = false;
-            }, 3000);
-          }
-        });
-        actionsEl.appendChild(emailCodeBtn);
-      }
-
       const printFooter = document.createElement('div');
       printFooter.className = 'print-snapshot-footer';
       printFooter.textContent =
