@@ -657,7 +657,6 @@
       return m ? m[1].toUpperCase() : '';
     }
 
-    function stampExecutionOntoAgreement({ typedName, drawnDataUrl, signedAtLabel, auditLabel }) {
     function pruneOrphanSignatureBoxes(root) {
       if (!root) return;
       root.querySelectorAll('img').forEach((img) => {
@@ -671,7 +670,64 @@
           img.remove();
         }
       });
+
+      const liveStamp = root.querySelector('#live-execution-stamp');
+      if (liveStamp) {
+        let prev = liveStamp.previousElementSibling;
+        let hops = 0;
+        while (prev && hops < 6) {
+          const earlier = prev.previousElementSibling;
+          const t = (prev.textContent || '').replace(/\s+/g, ' ').trim();
+          const isOrphanLine =
+            /^drawn\s*signature:?$/i.test(t) ||
+            /^signature:\s*\/s\//i.test(t) ||
+            /^date:\s*[A-Z][a-z]+\s+\d{1,2},\s+\d{4}$/i.test(t) ||
+            (/^email:\s*\S+@\S+/i.test(t) && t.length < 90);
+          if (!isOrphanLine && prev.querySelector('img')) {
+            prev.remove();
+          } else if (isOrphanLine) {
+            prev.remove();
+          } else {
+            break;
+          }
+          prev = earlier;
+          hops += 1;
+        }
+      }
+
+      const liveStampNode = root.querySelector('#live-execution-stamp');
+      const auditCards = Array.from(
+        root.querySelectorAll('[id*="execution-record"], .execution-record')
+      ).filter((el) => el.id !== 'live-execution-stamp');
+
+      if (liveStampNode && auditCards.length) {
+        const primaryAudit = auditCards[auditCards.length - 1];
+        const auditText = (primaryAudit.textContent || '').replace(/\s+/g, ' ').trim();
+        const auditId = (auditText.match(/Audit ID:\s*([A-Z0-9-]+)/i) || [])[1] || '';
+        const sha256 = (auditText.match(/SHA-256:\s*([a-f0-9]+)/i) || [])[1] || '';
+        const mode = (auditText.match(/Signature Mode:\s*([a-z]+)/i) || [])[1] || '';
+        const executedAt = (auditText.match(/Executed At:\s*([^]+?)(?=Audit ID:|SHA-256:|ESIGN|$)/i) || [])[1]?.trim() || '';
+
+        if (!liveStampNode.querySelector('.merged-audit-meta') && (auditId || sha256 || mode || executedAt)) {
+          const metaDiv = document.createElement('div');
+          metaDiv.className = 'merged-audit-meta';
+          metaDiv.style.marginTop = '10px';
+          metaDiv.style.fontSize = '0.82rem';
+          metaDiv.style.opacity = '0.9';
+          metaDiv.innerHTML = [
+            mode ? `<div><strong>Signature Mode:</strong> ${escapeHtmlClient(mode)}</div>` : '',
+            executedAt ? `<div><strong>Executed At:</strong> ${escapeHtmlClient(executedAt)}</div>` : '',
+            auditId ? `<div><strong>Audit ID:</strong> ${escapeHtmlClient(auditId)}</div>` : '',
+            sha256 ? `<div style="word-break:break-all;"><strong>SHA-256:</strong> ${escapeHtmlClient(sha256)}</div>` : '',
+          ].join('');
+          liveStampNode.appendChild(metaDiv);
+        }
+      }
+
+      auditCards.forEach((el) => el.remove());
     }
+
+    function stampExecutionOntoAgreement({ typedName, drawnDataUrl, signedAtLabel, auditLabel }) {
       const termsBox = document.querySelector('#sign-card .terms-box, #sign-card .terms-richtext');
       if (!termsBox) return;
 
@@ -714,6 +770,7 @@
         const metaRow = `<div style="margin-top:6px;font-size:0.8rem;color:#94a3b8;">Date: ${escapeHtmlClient(dateText)}${auditLabel ? ` &bull; ${escapeHtmlClient(auditLabel)}` : ''}</div>`;
 
         stampEl.innerHTML = `${contractorLine}${slashSigLine}${emailStateLine}${drawnRow}${esignLine}${metaRow}`;
+        pruneOrphanSignatureBoxes(termsBox);
       } finally {
         isApplyingRepLock = false;
       }
@@ -769,7 +826,10 @@
 
     function triggerInstantPdfPrint() {
       const termsBox = document.querySelector('#sign-card .terms-box, #sign-card .terms-richtext');
-      if (termsBox) lockRepresentativeBlockInDom(termsBox);
+      if (termsBox) {
+        pruneOrphanSignatureBoxes(termsBox);
+        lockRepresentativeBlockInDom(termsBox);
+      }
       adjustSignatureBlockSpacing();
       document.body.classList.add('printing-contract-only');
       let cleaned = false;
@@ -803,8 +863,6 @@
         </div>
       `;
       termsBox.parentNode.insertBefore(toolbar, termsBox);
-
-      const actionsEl = toolbar.querySelector('.doc-actions') || toolbar;
 
       const printFooter = document.createElement('div');
       printFooter.className = 'print-snapshot-footer';
@@ -956,9 +1014,14 @@
       const sigInput = document.getElementById('typedSignature');
       const sigPreview = document.getElementById('sig-preview');
       if (sigInput && sigPreview) {
+        sigInput.setAttribute('autocomplete', 'name');
         sigInput.addEventListener('input', (e) => {
           const val = e.target.value.trim();
-          sigPreview.textContent = val || 'Your electronic signature preview will appear here';
+          if (/@|https?:\/\/|www\./i.test(val)) {
+            sigPreview.textContent = 'Enter your full legal name (not an email address)';
+          } else {
+            sigPreview.textContent = val || 'Your electronic signature preview will appear here';
+          }
         });
       }
 
@@ -1041,7 +1104,7 @@
             return;
           }
         }
-        
+
         if (!effectiveSignature) {
           if (statusEl) { statusEl.className = 'status-msg error'; statusEl.textContent = 'Please enter your full legal name on file before executing.'; }
           return;
@@ -1061,7 +1124,10 @@
           });
 
           const termsBox = document.querySelector('#sign-card .terms-box, #sign-card .terms-richtext');
-          if (termsBox) lockRepresentativeBlockInDom(termsBox);
+          if (termsBox) {
+            pruneOrphanSignatureBoxes(termsBox);
+            lockRepresentativeBlockInDom(termsBox);
+          }
 
           const res = await fetchWithTimeout(WORKER_API_URL, {
             method: 'POST',
@@ -1195,6 +1261,8 @@
           <div class="terms-box terms-richtext">${safeHtml}</div>
           <div class="print-snapshot-footer">Audit ID: ${escapeHtmlClient(data.auditId || 'N/A')} | Receipt: ${escapeHtmlClient(receiptToken)}${data.contentSha256 ? ` | SHA-256: ${escapeHtmlClient(data.contentSha256)}` : ''}</div>
         `;
+        const receiptTermsBox = signCard.querySelector('.terms-box');
+        if (receiptTermsBox) pruneOrphanSignatureBoxes(receiptTermsBox);
         lockRepresentativeBlockInDom(signCard);
         armRepresentativeGuard(signCard);
         document.getElementById('receipt-print-btn')?.addEventListener('click', triggerInstantPdfPrint);
@@ -1242,6 +1310,8 @@
         document.getElementById('lookup-card').style.display = 'none';
         signCard.innerHTML = sanitizeSnapshotHtml(contractHtml);
         signCard.style.display = 'block';
+        const loadedTermsBox = signCard.querySelector('.terms-box, .terms-richtext');
+        if (loadedTermsBox) pruneOrphanSignatureBoxes(loadedTermsBox);
         lockRepresentativeBlockInDom(signCard);
         armRepresentativeGuard(signCard);
         enhanceAgreementControls(signCard, token, Boolean(data.isPreCertMaster), email);
