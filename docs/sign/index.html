@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />const toolbarEl = signCard.querySelector('.doc-toolbar');
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Contractor Affiliation &amp; Security Agreement | Universal Hands, LLC</title>
   <link rel="icon" type="image/x-icon" href="/assets/favicon.ico?v=3" />
@@ -178,6 +178,7 @@
       font-size: 0.94rem;
       font-weight: 700;
       border: none;
+      text-decoration: none;
       cursor: pointer;
       transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
@@ -451,7 +452,10 @@
             <input type="text" id="lookupToken" required placeholder="SIGN-XXXXXX" style="text-transform:uppercase;" />
           </div>
         </div>
-        <button type="submit" class="btn btn-primary" id="lookup-btn">Retrieve Agreement</button>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <button type="submit" class="btn btn-primary" id="lookup-btn">Retrieve Agreement</button>
+          <button type="button" class="btn btn-secondary" id="lookup-email-code-btn">Email Me a Code</button>
+        </div>
         <div class="status-msg" id="lookup-status"></div>
       </form>
     </section>
@@ -548,7 +552,7 @@
       const doc = parser.parseFromString(String(rawHtml || ''), 'text/html');
       const allowedTags = new Set([
         'H2', 'H3', 'H4', 'P', 'BR', 'UL', 'OL', 'LI', 'STRONG', 'EM', 'B', 'I', 'U',
-        'SPAN', 'DIV', 'FORM', 'LABEL', 'INPUT', 'BUTTON', 'HR', 'IMG', 'A'
+        'SPAN', 'DIV', 'FORM', 'LABEL', 'INPUT', 'BUTTON', 'HR', 'IMG', 'A', 'PRE', 'MAIN'
       ]);
       const allowedAttrs = new Set([
         'class', 'style', 'id', 'type', 'for', 'placeholder', 'required', 'data-title',
@@ -754,7 +758,7 @@
     }
 
     function enhanceAgreementControls(signCard, token, isAffiliation, verifiedEmail = '') {
-      const termsBox = signCard.querySelector('.terms-box');
+      const termsBox = signCard.querySelector('.terms-box, .terms-richtext, main, pre') || signCard.firstElementChild;
       if (!termsBox || signCard.querySelector('.doc-toolbar')) return;
 
       const identityBar = document.createElement('div');
@@ -772,36 +776,24 @@
           Token: ${escapeHtmlClient(token || currentSnapshotMeta.signToken || 'N/A')}
           ${currentSnapshotMeta.contentSha256 ? ` &bull; SHA-256: ${escapeHtmlClient(currentSnapshotMeta.contentSha256)}` : ''}
         </div>
-        ${isAffiliation ? '<button type="button" class="btn btn-secondary" id="view-pdf-btn">View / Print PDF</button>' : ''}
+        <div class="doc-actions" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          ${isAffiliation ? '<button type="button" class="btn btn-secondary" id="view-pdf-btn">View / Print PDF</button>' : ''}
+        </div>
       `;
       termsBox.parentNode.insertBefore(toolbar, termsBox);
 
-      const printFooter = document.createElement('div');
-      printFooter.className = 'print-snapshot-footer';
-      printFooter.textContent =
-        `Snapshot Token: ${token || currentSnapshotMeta.signToken || 'N/A'}` +
-        (currentSnapshotMeta.contentSha256 ? ` | SHA-256: ${currentSnapshotMeta.contentSha256}` : '') +
-        (currentSnapshotMeta.issuedAt ? ` | Issued: ${currentSnapshotMeta.issuedAt}` : '');
-      termsBox.parentNode.insertBefore(printFooter, termsBox.nextSibling);
+      const actionsEl = toolbar.querySelector('.doc-actions') || toolbar;
 
-      document.getElementById('view-pdf-btn')?.addEventListener('click', triggerInstantPdfPrint);
-    }
-
-    document.getElementById('view-pdf-btn')?.addEventListener('click', triggerInstantPdfPrint);
-
-      const toolbarEl = signCard.querySelector('.doc-toolbar');
-      if (toolbarEl && !toolbarEl.querySelector('#back-to-portal-link')) {
+      if (!toolbar.querySelector('#back-to-portal-link')) {
         const portalLink = document.createElement('a');
         portalLink.id = 'back-to-portal-link';
         portalLink.className = 'btn btn-secondary';
         portalLink.href = `${WORKER_API_URL}/portal?email=${encodeURIComponent(verifiedEmail || '')}`;
         portalLink.textContent = 'Portal / Request Code';
-        toolbarEl.appendChild(portalLink);
+        actionsEl.appendChild(portalLink);
       }
-    }
 
-      toolbarEl.appendChild(portalLink);
-
+      if (!toolbar.querySelector('#email-code-btn')) {
         const emailCodeBtn = document.createElement('button');
         emailCodeBtn.type = 'button';
         emailCodeBtn.id = 'email-code-btn';
@@ -835,10 +827,20 @@
             }, 3000);
           }
         });
-        toolbarEl.appendChild(emailCodeBtn);
+        actionsEl.appendChild(emailCodeBtn);
       }
+
+      const printFooter = document.createElement('div');
+      printFooter.className = 'print-snapshot-footer';
+      printFooter.textContent =
+        `Snapshot Token: ${token || currentSnapshotMeta.signToken || 'N/A'}` +
+        (currentSnapshotMeta.contentSha256 ? ` | SHA-256: ${currentSnapshotMeta.contentSha256}` : '') +
+        (currentSnapshotMeta.issuedAt ? ` | Issued: ${currentSnapshotMeta.issuedAt}` : '');
+      termsBox.parentNode.insertBefore(printFooter, termsBox.nextSibling);
+
+      document.getElementById('view-pdf-btn')?.addEventListener('click', triggerInstantPdfPrint);
     }
-    
+
     function enhanceSignatureControls(signForm) {
       const sigInput = document.getElementById('typedSignature');
       const sigPreview = document.getElementById('sig-preview');
@@ -1234,6 +1236,34 @@
     document.getElementById('lookup-form').addEventListener('submit', (e) => {
       e.preventDefault();
       fetchAgreement(document.getElementById('lookupEmail').value.trim(), document.getElementById('lookupToken').value.trim().toUpperCase());
+    });
+
+    document.getElementById('lookup-email-code-btn')?.addEventListener('click', async () => {
+      const statusEl = document.getElementById('lookup-status');
+      const btn = document.getElementById('lookup-email-code-btn');
+      const email = (document.getElementById('lookupEmail')?.value || '').trim().toLowerCase();
+      if (!email) {
+        if (statusEl) { statusEl.className = 'status-msg error'; statusEl.textContent = 'Enter your registered email address first.'; }
+        return;
+      }
+      btn.disabled = true;
+      if (statusEl) { statusEl.className = 'status-msg'; statusEl.textContent = 'Requesting portal code...'; }
+      try {
+        const res = await fetchWithTimeout(WORKER_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'portal_request_code', email }),
+        });
+        const data = await readJsonResponse(res);
+        if (statusEl) {
+          statusEl.className = data.ok || data.status === 'success' ? 'status-msg' : 'status-msg error';
+          statusEl.textContent = data.message || (data.ok || data.status === 'success' ? 'Portal code sent if eligible.' : 'Unable to send code.');
+        }
+      } catch (_) {
+        if (statusEl) { statusEl.className = 'status-msg error'; statusEl.textContent = 'Connection error requesting code.'; }
+      } finally {
+        btn.disabled = false;
+      }
     });
 
     if (paramReceipt) loadSignedReceipt(paramReceipt);
