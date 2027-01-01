@@ -969,6 +969,57 @@
 
         const fallbackName = (lockedSigningSession && lockedSigningSession.fullName) || '';
         const effectiveSignature = rawSignature || (sigPayload.hasDrawnStrokes ? fallbackName : '');
+        const normalizeSigName = (s) =>
+          String(s || '')
+            .toLowerCase()
+            .replace(/[^a-z\s'-]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+
+        const looksLikeEmailOrUrl = /@|https?:\/\/|www\./i.test(effectiveSignature);
+        const nameTokens = normalizeSigName(effectiveSignature).split(' ').filter(Boolean);
+        if (looksLikeEmailOrUrl || nameTokens.length < 2) {
+          if (statusEl) {
+            statusEl.className = 'status-msg error';
+            statusEl.textContent = 'Enter your full legal name (first and last)—not an email address.';
+          }
+          sigInput?.focus();
+          return;
+        }
+
+        const expectedName = String(lockedSigningSession?.fullName || '').trim();
+        if (expectedName && normalizeSigName(effectiveSignature) !== normalizeSigName(expectedName)) {
+          const attested = Boolean(pendingNameCorrection?.attested);
+          const reason = String(pendingNameCorrection?.reason || '').trim();
+          if (!attested || reason.length < 4) {
+            if (statusEl) {
+              statusEl.className = 'status-msg error';
+              statusEl.textContent = `Signature must match your registered name (${expectedName}), or submit a minor spelling-correction attestation below.`;
+            }
+            if (!signForm.querySelector('#typo-correction-box') && submitBtn) {
+              const box = document.createElement('div');
+              box.id = 'typo-correction-box';
+              box.className = 'consent-row';
+              box.style.flexDirection = 'column';
+              box.innerHTML = `
+                <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;">
+                  <input type="checkbox" id="typoAttestCheck" />
+                  <span>I attest that this is a minor spelling correction to my registered name on file.</span>
+                </label>
+                <input type="text" id="typoReasonInput" placeholder="Short reason (e.g., Added middle initial to match ID)" style="margin-top:8px;width:100%;padding:10px 12px;border-radius:8px;border:1px solid rgba(196,181,253,0.4);background:#090814;color:#fff;" />
+              `;
+              submitBtn.parentNode.insertBefore(box, submitBtn);
+              box.querySelector('#typoAttestCheck')?.addEventListener('change', (ev) => {
+                pendingNameCorrection = { ...(pendingNameCorrection || {}), attested: ev.target.checked };
+              });
+              box.querySelector('#typoReasonInput')?.addEventListener('input', (ev) => {
+                pendingNameCorrection = { ...(pendingNameCorrection || {}), reason: ev.target.value };
+              });
+            }
+            return;
+          }
+        }
+        
         if (!effectiveSignature) {
           if (statusEl) { statusEl.className = 'status-msg error'; statusEl.textContent = 'Please enter your full legal name on file before executing.'; }
           return;
